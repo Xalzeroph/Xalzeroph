@@ -2,6 +2,117 @@
   "contract": "profile-project-graph-v3",
   "nodes": [
     {
+      "id": "LivingVillages",
+      "label": "LivingVillages",
+      "language": "Java",
+      "topics": [
+        "agent-based-modeling",
+        "artificial-life",
+        "java",
+        "minecraft",
+        "minecraft-mod",
+        "simulation"
+      ],
+      "technologies": [
+        "Gradle",
+        "JVM",
+        "Java"
+      ],
+      "dependencies": [
+        "net.fabricmc.fabric-api:fabric-api",
+        "net.fabricmc:fabric-loader"
+      ],
+      "sourceTree": {
+        "sha": "ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
+        "files": 72,
+        "bytes": 271527,
+        "groups": [
+          {
+            "path": "core",
+            "files": 31,
+            "bytes": 78127
+          },
+          {
+            "path": "fabric",
+            "files": 31,
+            "bytes": 127736
+          },
+          {
+            "path": ".",
+            "files": 7,
+            "bytes": 16405
+          },
+          {
+            "path": "gradle",
+            "files": 2,
+            "bytes": 47991
+          },
+          {
+            "path": "docs",
+            "files": 1,
+            "bytes": 1268
+          }
+        ]
+      },
+      "references": {
+        "tree": "ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
+        "languages": {},
+        "edges": [],
+        "partitions": []
+      },
+      "manifests": [
+        {
+          "path": "build.gradle",
+          "sha": "a77a6c59c5c3b593790ca42914b115ccf3e2bf1c",
+          "size": 175,
+          "ecosystem": "maven",
+          "package": "",
+          "parsed": true
+        },
+        {
+          "path": "core/build.gradle",
+          "sha": "0f9a0689fb1472effc9a17e6586e95d36c92ae78",
+          "size": 273,
+          "ecosystem": "maven",
+          "package": "",
+          "parsed": true
+        },
+        {
+          "path": "fabric/build.gradle",
+          "sha": "809090a54a01e9ed08b4d59a2910b0325eef45b5",
+          "size": 785,
+          "ecosystem": "maven",
+          "package": "",
+          "parsed": true
+        }
+      ],
+      "stars": 1,
+      "forks": 1,
+      "subscribers": 0,
+      "openIssues": 0,
+      "workflowHealth": {
+        "sample": 0,
+        "completed": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": null,
+        "latestStatus": "",
+        "latestConclusion": "",
+        "latestAt": "",
+        "latestUrl": ""
+      },
+      "createdAt": "2026-12-08T18:08:13Z",
+      "pushedAt": "2026-12-17T09:39:25Z",
+      "physics": {
+        "mass": 2.386294,
+        "luminosity": 0.999934,
+        "orbitRadius": 0.507784,
+        "orbitPhase": 0.53409,
+        "spectralClass": "Java",
+        "halo": 0.267949
+      }
+    },
+    {
       "id": "AnchorBell",
       "label": "AnchorBell",
       "language": "Rust",
@@ -1036,8 +1147,8 @@
       "pushedAt": "2026-12-09T14:34:39Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.939193,
-        "orbitRadius": 0.480784,
+        "luminosity": 0.937045,
+        "orbitRadius": 0.48099,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -3165,92 +3276,11 @@
       "pushedAt": "2026-12-09T14:15:34Z",
       "physics": {
         "mass": 3.639057,
-        "luminosity": 0.939089,
-        "orbitRadius": 0.432845,
+        "luminosity": 0.936941,
+        "orbitRadius": 0.43302,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.5
-      }
-    },
-    {
-      "id": "LivingVillages",
-      "label": "LivingVillages",
-      "language": "Java",
-      "topics": [
-        "agent-based-modeling",
-        "artificial-life",
-        "java",
-        "minecraft",
-        "minecraft-mod",
-        "simulation"
-      ],
-      "technologies": [
-        "Java"
-      ],
-      "dependencies": [],
-      "sourceTree": {
-        "sha": "21967e65b652ee791c7709998873031eef4482df",
-        "files": 34,
-        "bytes": 83533,
-        "groups": [
-          {
-            "path": "src",
-            "files": 30,
-            "bytes": 77854
-          },
-          {
-            "path": ".",
-            "files": 2,
-            "bytes": 3028
-          },
-          {
-            "path": "docs",
-            "files": 1,
-            "bytes": 1205
-          },
-          {
-            "path": "tools",
-            "files": 1,
-            "bytes": 1446
-          }
-        ]
-      },
-      "references": {
-        "tree": "21967e65b652ee791c7709998873031eef4482df",
-        "languages": {
-          "Python": {
-            "files": 1,
-            "references": 5
-          }
-        },
-        "edges": [],
-        "partitions": []
-      },
-      "manifests": [],
-      "stars": 1,
-      "forks": 1,
-      "subscribers": 0,
-      "openIssues": 0,
-      "workflowHealth": {
-        "sample": 0,
-        "completed": 0,
-        "successes": 0,
-        "failures": 0,
-        "successRate": null,
-        "latestStatus": "",
-        "latestConclusion": "",
-        "latestAt": "",
-        "latestUrl": ""
-      },
-      "createdAt": "2026-12-08T18:08:13Z",
-      "pushedAt": "2026-12-09T12:58:51Z",
-      "physics": {
-        "mass": 2.386294,
-        "luminosity": 0.938672,
-        "orbitRadius": 0.514076,
-        "orbitPhase": 0.53409,
-        "spectralClass": "Java",
-        "halo": 0.267949
       }
     },
     {
@@ -4385,8 +4415,8 @@
       "pushedAt": "2026-12-08T18:03:47Z",
       "physics": {
         "mass": 2.609438,
-        "luminosity": 0.932526,
-        "orbitRadius": 0.49584,
+        "luminosity": 0.930394,
+        "orbitRadius": 0.496054,
         "orbitPhase": 0.30184,
         "spectralClass": "JavaScript",
         "halo": 0.333333
@@ -4597,8 +4627,8 @@
       "pushedAt": "2026-12-04T19:20:31Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.902355,
-        "orbitRadius": 0.544832,
+        "luminosity": 0.900292,
+        "orbitRadius": 0.545067,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -5232,8 +5262,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.386294,
-        "luminosity": 0.886177,
-        "orbitRadius": 0.519658,
+        "luminosity": 0.88415,
+        "orbitRadius": 0.519878,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.267949
@@ -58038,8 +58068,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.584761,
-        "orbitRadius": 0.585048,
+        "luminosity": 0.583424,
+        "orbitRadius": 0.585237,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -58166,8 +58196,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.177115,
-        "orbitRadius": 0.657285,
+        "luminosity": 0.17671,
+        "orbitRadius": 0.657381,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -59068,6 +59098,16 @@
     }
   ],
   "dependencyDeclarations": [
+    {
+      "source": "LivingVillages",
+      "target": "maven:net.fabricmc:fabric-loader",
+      "manifest": "fabric/build.gradle"
+    },
+    {
+      "source": "LivingVillages",
+      "target": "maven:net.fabricmc.fabric-api:fabric-api",
+      "manifest": "fabric/build.gradle"
+    },
     {
       "source": "AnchorBell",
       "target": "cargo:futures-util",

@@ -508,7 +508,7 @@
         "stars": 14,
         "forks": 7,
         "active30": 6,
-        "contributions365": 2023,
+        "contributions365": 2167,
         "activeDays365": 59,
         "releases": 6,
         "externalPullRequests": 5,
@@ -516,6 +516,12 @@
         "languageCount": 14,
         "topicCount": 141,
         "repositorySignals": {
+          "LivingVillages": {
+            "stars": 1,
+            "forks": 1,
+            "subscribers": 0,
+            "openIssues": 0
+          },
           "AnchorBell": {
             "stars": 3,
             "forks": 0,
@@ -525,12 +531,6 @@
           "Charterion": {
             "stars": 5,
             "forks": 3,
-            "subscribers": 0,
-            "openIssues": 0
-          },
-          "LivingVillages": {
-            "stars": 1,
-            "forks": 1,
             "subscribers": 0,
             "openIssues": 0
           },
@@ -566,20 +566,20 @@
           }
         },
         "languageShares": {
-          "Python": 82.605835,
-          "Rust": 6.99091,
-          "TypeScript": 4.78212,
-          "JavaScript": 4.264065,
-          "TeX": 0.471682,
-          "Shell": 0.337438,
-          "Java": 0.30904,
-          "Dockerfile": 0.065176,
-          "PowerShell": 0.058812,
-          "CSS": 0.035852,
-          "HTML": 0.031109,
-          "C#": 0.028713,
-          "C": 0.014649,
-          "Batchfile": 0.004598
+          "Python": 82.279429,
+          "Rust": 6.963749,
+          "TypeScript": 4.763541,
+          "JavaScript": 4.247498,
+          "Java": 0.701824,
+          "TeX": 0.46985,
+          "Shell": 0.336127,
+          "Dockerfile": 0.064923,
+          "PowerShell": 0.058584,
+          "CSS": 0.035712,
+          "HTML": 0.030988,
+          "C#": 0.028602,
+          "C": 0.014592,
+          "Batchfile": 0.00458
         },
         "researchSignals": {
           "ai-agents": 39.562242,
@@ -921,7 +921,7 @@
         "stars": 14,
         "forks": 7,
         "active30": 6,
-        "contributions365": 2023,
+        "contributions365": 2167,
         "activeDays365": 59,
         "releases": 6,
         "externalPullRequests": 5,
@@ -929,6 +929,12 @@
         "languageCount": 14,
         "topicCount": 141,
         "repositorySignals": {
+          "LivingVillages": {
+            "stars": 1,
+            "forks": 1,
+            "subscribers": 0,
+            "openIssues": 0
+          },
           "AnchorBell": {
             "stars": 3,
             "forks": 0,
@@ -938,12 +944,6 @@
           "Charterion": {
             "stars": 5,
             "forks": 3,
-            "subscribers": 0,
-            "openIssues": 0
-          },
-          "LivingVillages": {
-            "stars": 1,
-            "forks": 1,
             "subscribers": 0,
             "openIssues": 0
           },
@@ -979,20 +979,20 @@
           }
         },
         "languageShares": {
-          "Python": 82.605835,
-          "Rust": 6.99091,
-          "TypeScript": 4.78212,
-          "JavaScript": 4.264065,
-          "TeX": 0.471682,
-          "Shell": 0.337438,
-          "Java": 0.30904,
-          "Dockerfile": 0.065176,
-          "PowerShell": 0.058812,
-          "CSS": 0.035852,
-          "HTML": 0.031109,
-          "C#": 0.028713,
-          "C": 0.014649,
-          "Batchfile": 0.004598
+          "Python": 82.279429,
+          "Rust": 6.963749,
+          "TypeScript": 4.763541,
+          "JavaScript": 4.247498,
+          "Java": 0.701824,
+          "TeX": 0.46985,
+          "Shell": 0.336127,
+          "Dockerfile": 0.064923,
+          "PowerShell": 0.058584,
+          "CSS": 0.035712,
+          "HTML": 0.030988,
+          "C#": 0.028602,
+          "C": 0.014592,
+          "Batchfile": 0.00458
         },
         "researchSignals": {
           "ai-agents": 39.562242,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 15,
-  "snapshotHash": "1f2c303b4efd6c3129842be27e7d6b7f04f4d00be9249f1d1c7c8dc50506be72",
+  "snapshotHash": "b21d2afa70a731c26f7e15c2ebbd48644981e82c2924b817dc05d7493df79527",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -117,11 +117,11 @@
   },
   "now": {
     "building": {
-      "repository": "AnchorBell",
-      "url": "https://github.com/Xalzeroph/AnchorBell",
-      "pushedAt": "2026-12-09T14:34:39Z",
-      "language": "Rust",
-      "stars": 3
+      "repository": "LivingVillages",
+      "url": "https://github.com/Xalzeroph/LivingVillages",
+      "pushedAt": "2026-12-17T09:39:25Z",
+      "language": "Java",
+      "stars": 1
     },
     "shipping": {
       "repository": "AnchorBell",
@@ -146,12 +146,12 @@
   },
   "visualModel": {
     "signals": {
-      "languageDiversity": 0.2670298465545583,
+      "languageDiversity": 0.27392074210394257,
       "repositoryConcentration": 0.3103448275862069,
       "repositoryActivity": 0.75,
-      "contributionBurstiness": 0.7615734000374199,
-      "contributionMomentum": 0.9996324230078028,
-      "activityIntensity": 0.6749866072009173,
+      "contributionBurstiness": 0.7500059025371484,
+      "contributionMomentum": 0.9996601811236492,
+      "activityIntensity": 0.6999748243125862,
       "continuity": 0.16164383561643836,
       "collaborationBreadth": 0.8646647167633873,
       "collaborationIntensity": 0.9069855107893365,
@@ -161,149 +161,149 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.749386,
-        "amplitudeScale": 1.135767,
-        "durationScale": 0.890144,
+        "energy": 0.75721,
+        "amplitudeScale": 1.137801,
+        "durationScale": 0.888188,
         "composition": {
           "centerX": 0.4966,
           "centerY": 0.4964,
           "rotationDirection": -1,
-          "baseRotation": 5.866,
-          "eccentricity": 0.6764,
-          "dustDensity": 0.7667,
-          "starDensity": 0.8292,
-          "glow": 0.6824,
-          "armTwist": 0.5807
+          "baseRotation": 5.92,
+          "eccentricity": 0.678,
+          "dustDensity": 0.7694,
+          "starDensity": 0.8316,
+          "glow": 0.6846,
+          "armTwist": 0.5821
         }
       },
       "galaxy": {
         "seed": "6dd0bfb4",
-        "energy": 0.66769,
-        "amplitudeScale": 1.030673,
-        "durationScale": 0.956687,
+        "energy": 0.669068,
+        "amplitudeScale": 1.031032,
+        "durationScale": 0.956342,
         "composition": {
           "centerX": 0.5054,
           "centerY": 0.504,
           "rotationDirection": 1,
-          "baseRotation": 25.369,
-          "eccentricity": 0.562,
-          "dustDensity": 0.7293,
-          "starDensity": 0.7419,
-          "glow": 0.6159,
-          "armTwist": 0.6465
+          "baseRotation": 25.378,
+          "eccentricity": 0.5623,
+          "dustDensity": 0.7298,
+          "starDensity": 0.7423,
+          "glow": 0.6162,
+          "armTwist": 0.6468
         }
       },
       "research": {
         "seed": "88e54e31",
-        "energy": 0.768406,
-        "amplitudeScale": 1.101941,
-        "durationScale": 0.906713,
+        "energy": 0.769784,
+        "amplitudeScale": 1.102299,
+        "durationScale": 0.906369,
         "composition": {
           "centerX": 0.4877,
           "centerY": 0.49,
           "rotationDirection": -1,
-          "baseRotation": 26.164,
-          "eccentricity": 0.586,
-          "dustDensity": 0.8418,
-          "starDensity": 0.7511,
-          "glow": 0.6351,
-          "armTwist": 0.5727
+          "baseRotation": 26.174,
+          "eccentricity": 0.5862,
+          "dustDensity": 0.8422,
+          "starDensity": 0.7516,
+          "glow": 0.6355,
+          "armTwist": 0.5729
         }
       },
       "systems": {
         "seed": "bc327112",
-        "energy": 0.500071,
-        "amplitudeScale": 1.006393,
-        "durationScale": 0.987977,
+        "energy": 0.503379,
+        "amplitudeScale": 1.007252,
+        "durationScale": 0.98715,
         "composition": {
           "centerX": 0.4963,
           "centerY": 0.4962,
           "rotationDirection": -1,
-          "baseRotation": 19.138,
-          "eccentricity": 0.5293,
-          "dustDensity": 0.7314,
-          "starDensity": 0.7972,
-          "glow": 0.654,
-          "armTwist": 0.5313
+          "baseRotation": 19.161,
+          "eccentricity": 0.5299,
+          "dustDensity": 0.7326,
+          "starDensity": 0.7982,
+          "glow": 0.6549,
+          "armTwist": 0.5319
         }
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.835632,
-        "amplitudeScale": 1.104632,
-        "durationScale": 0.89804,
+        "energy": 0.841129,
+        "amplitudeScale": 1.106061,
+        "durationScale": 0.896665,
         "composition": {
-          "centerX": 0.5905,
-          "centerY": 0.5778,
+          "centerX": 0.5903,
+          "centerY": 0.5777,
           "rotationDirection": 1,
-          "baseRotation": -11.221,
-          "eccentricity": 0.684,
-          "dustDensity": 0.8841,
-          "starDensity": 0.7685,
-          "glow": 0.671,
-          "armTwist": 0.6178
+          "baseRotation": -11.183,
+          "eccentricity": 0.6851,
+          "dustDensity": 0.886,
+          "starDensity": 0.7701,
+          "glow": 0.6726,
+          "armTwist": 0.6188
         }
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.649148,
-        "amplitudeScale": 1.064708,
-        "durationScale": 0.939952,
+        "energy": 0.655395,
+        "amplitudeScale": 1.066333,
+        "durationScale": 0.93839,
         "composition": {
-          "centerX": 0.4042,
-          "centerY": 0.4171,
+          "centerX": 0.4044,
+          "centerY": 0.4172,
           "rotationDirection": 1,
-          "baseRotation": 22.52,
-          "eccentricity": 0.6223,
-          "dustDensity": 0.8113,
-          "starDensity": 0.7624,
-          "glow": 0.5848,
-          "armTwist": 0.6547
+          "baseRotation": 22.564,
+          "eccentricity": 0.6235,
+          "dustDensity": 0.8134,
+          "starDensity": 0.7642,
+          "glow": 0.5866,
+          "armTwist": 0.6558
         }
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.821733,
-        "amplitudeScale": 1.115294,
-        "durationScale": 0.893663,
+        "energy": 0.822881,
+        "amplitudeScale": 1.115593,
+        "durationScale": 0.893376,
         "composition": {
           "centerX": 0.4107,
-          "centerY": 0.4232,
+          "centerY": 0.4233,
           "rotationDirection": -1,
-          "baseRotation": -15.074,
-          "eccentricity": 0.7081,
-          "dustDensity": 0.7533,
-          "starDensity": 0.8239,
-          "glow": 0.6838,
-          "armTwist": 0.6107
+          "baseRotation": -15.066,
+          "eccentricity": 0.7084,
+          "dustDensity": 0.7537,
+          "starDensity": 0.8242,
+          "glow": 0.6842,
+          "armTwist": 0.6109
         }
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.353073,
-        "amplitudeScale": 0.987051,
-        "durationScale": 1.014343,
+        "energy": 0.364113,
+        "amplitudeScale": 0.989922,
+        "durationScale": 1.011583,
         "composition": {
-          "centerX": 0.6072,
-          "centerY": 0.59,
+          "centerX": 0.6069,
+          "centerY": 0.5898,
           "rotationDirection": -1,
-          "baseRotation": 2.978,
-          "eccentricity": 0.5099,
-          "dustDensity": 0.7139,
-          "starDensity": 0.6586,
-          "glow": 0.5276,
-          "armTwist": 0.5566
+          "baseRotation": 3.055,
+          "eccentricity": 0.5121,
+          "dustDensity": 0.7176,
+          "starDensity": 0.662,
+          "glow": 0.5306,
+          "armTwist": 0.5586
         }
       }
     },
     "focus": {
       "policy": "relative-domain-energy-v1",
       "weights": {
-        "research": 0.9331,
-        "systems": 0.6662,
+        "research": 0.9282,
+        "systems": 0.6601,
         "open": 1,
-        "observatory": 0.8145,
-        "activity": 0.9862,
+        "observatory": 0.8131,
+        "activity": 0.9816,
         "long": 0.52
       }
     },
@@ -316,9 +316,9 @@
         "Rust": "#dea584",
         "TypeScript": "#3178c6",
         "JavaScript": "#f1e05a",
+        "Java": "#b07219",
         "TeX": "#3D6117",
         "Shell": "#89e051",
-        "Java": "#b07219",
         "Dockerfile": "#384d54",
         "PowerShell": "#012456",
         "CSS": "#663399",
@@ -333,15 +333,15 @@
       "diagnostics": {
         "systems": {
           "count": 6,
-          "coverage": 0.8190061973504773,
-          "entropy": 0.9842232059990934,
-          "targetCoverage": 0.937475712959855
+          "coverage": 0.819297294940582,
+          "entropy": 0.984287792627464,
+          "targetCoverage": 0.9374860468203943
         },
         "languages": {
-          "count": 1,
-          "coverage": 0.8260583500263438,
-          "entropy": 0.2670298465545583,
-          "targetCoverage": 0.8227247754487294
+          "count": 2,
+          "coverage": 0.8924317824530434,
+          "entropy": 0.27392074210394257,
+          "targetCoverage": 0.8238273187366308
         },
         "researchSignals": {
           "count": 10,
@@ -351,27 +351,27 @@
         },
         "recentRepositories": {
           "count": 7,
-          "coverage": 0.9847115166213581,
-          "entropy": 0.9508280544556256,
-          "targetCoverage": 0.9321324887129001
+          "coverage": 0.984932566514243,
+          "entropy": 0.9498044719885327,
+          "targetCoverage": 0.9319687155181653
         },
         "contributorProjects": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9932814404286165,
-          "targetCoverage": 0.9389250304685787
+          "entropy": 0.9932820587238911,
+          "targetCoverage": 0.9389251293958226
         },
         "collaborationRepositories": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9919779139264797,
-          "targetCoverage": 0.9387164662282368
+          "entropy": 0.9919782058651283,
+          "targetCoverage": 0.9387165129384205
         },
         "collaborationPullRequests": {
           "count": 5,
-          "coverage": 0.9210821795146955,
-          "entropy": 0.7506817105164727,
-          "targetCoverage": 0.9001090736826357
+          "coverage": 0.921081513221683,
+          "entropy": 0.7506830585780307,
+          "targetCoverage": 0.9001092893724849
         },
         "releases": {
           "count": 6,
@@ -404,7 +404,8 @@
         "Structologics"
       ],
       "languages": [
-        "Python"
+        "Python",
+        "Rust"
       ],
       "researchSignals": [
         "ai-agents",
@@ -419,9 +420,9 @@
         "scientific-computing"
       ],
       "recentRepositories": [
+        "LivingVillages",
         "AnchorBell",
         "Charterion",
-        "LivingVillages",
         "MilkyFrogs",
         "Structologics",
         "MCFig",
@@ -661,7 +662,7 @@
         "license": "Apache-2.0",
         "homepage": "https://xalzeroph.github.io/",
         "createdAt": "2026-12-05T19:46:04Z",
-        "pushedAt": "2026-12-16T23:07:14Z",
+        "pushedAt": "2026-12-17T03:18:35Z",
         "stars": 1,
         "forks": 0,
         "archived": false,
@@ -678,7 +679,7 @@
         "license": "Apache-2.0",
         "homepage": "https://xalzeroph.github.io/",
         "createdAt": "2026-09-19T17:17:16Z",
-        "pushedAt": "2026-12-17T00:35:24Z",
+        "pushedAt": "2026-12-17T06:35:50Z",
         "stars": 1,
         "forks": 0,
         "archived": false,
@@ -688,6 +689,38 @@
       }
     ],
     "source": [
+      {
+        "languageBytes": {
+          "Java": 182020
+        },
+        "name": "LivingVillages",
+        "fullName": "Xalzeroph/LivingVillages",
+        "url": "https://github.com/Xalzeroph/LivingVillages",
+        "description": "Autonomous settlements and emergent civilizations for Minecraft.",
+        "topics": [
+          "agent-based-modeling",
+          "artificial-life",
+          "java",
+          "minecraft",
+          "minecraft-mod",
+          "simulation"
+        ],
+        "language": "Java",
+        "stars": 1,
+        "forks": 1,
+        "subscribers": 0,
+        "openIssues": 0,
+        "sizeKiB": 300,
+        "defaultBranch": "main",
+        "hasIssues": true,
+        "hasDiscussions": false,
+        "isTemplate": false,
+        "createdAt": "2026-12-08T18:08:13Z",
+        "pushedAt": "2026-12-17T09:39:25Z",
+        "updatedAt": "2026-12-11T05:30:56Z",
+        "homepage": "",
+        "license": ""
+      },
       {
         "languageBytes": {
           "Rust": 1837431,
@@ -774,39 +807,6 @@
         "updatedAt": "2026-12-04T04:00:13Z",
         "homepage": "",
         "license": "Apache-2.0"
-      },
-      {
-        "languageBytes": {
-          "Java": 77854,
-          "Python": 1446
-        },
-        "name": "LivingVillages",
-        "fullName": "Xalzeroph/LivingVillages",
-        "url": "https://github.com/Xalzeroph/LivingVillages",
-        "description": "Autonomous settlements and emergent civilizations for Minecraft.",
-        "topics": [
-          "agent-based-modeling",
-          "artificial-life",
-          "java",
-          "minecraft",
-          "minecraft-mod",
-          "simulation"
-        ],
-        "language": "Java",
-        "stars": 1,
-        "forks": 1,
-        "subscribers": 0,
-        "openIssues": 0,
-        "sizeKiB": 195,
-        "defaultBranch": "main",
-        "hasIssues": true,
-        "hasDiscussions": false,
-        "isTemplate": false,
-        "createdAt": "2026-12-08T18:08:13Z",
-        "pushedAt": "2026-12-09T12:58:51Z",
-        "updatedAt": "2026-12-11T05:30:56Z",
-        "homepage": "",
-        "license": ""
       },
       {
         "languageBytes": {
@@ -1013,9 +1013,9 @@
       "Structologics"
     ],
     "recent": [
+      "LivingVillages",
       "AnchorBell",
       "Charterion",
-      "LivingVillages",
       "MilkyFrogs",
       "Structologics",
       "MCFig",
@@ -1033,7 +1033,7 @@
       "from": "2025-12-18T00:00:00.000Z",
       "to": "2026-12-17T23:59:59.000Z",
       "summary": {
-        "total": 2023,
+        "total": 2167,
         "activeDays": 59,
         "maxDay": 340,
         "longestStreak": 16
@@ -2497,7 +2497,7 @@
         ],
         [
           "2026-12-17",
-          1
+          145
         ]
       ]
     },
@@ -3994,8 +3994,8 @@
             "url": "https://github.com/HKUDS/nanobot",
             "description": "Your lightweight open-source personal agent.",
             "language": "Python",
-            "stars": 50804,
-            "forks": 8828,
+            "stars": 50823,
+            "forks": 8831,
             "topics": [
               "agent-framework",
               "ai-agent",
@@ -4019,15 +4019,15 @@
               "workflow-automation"
             ],
             "archived": false,
-            "pushedAt": "2026-12-17T03:15:01Z",
+            "pushedAt": "2026-12-17T09:19:44Z",
             "mergedPullRequests": 2,
             "firstMergedAt": "2026-09-22T16:04:20Z",
             "lastMergedAt": "2026-09-22T16:29:52Z",
             "lastPullRequestNumber": 5867,
             "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
             "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-            "adoptionSignal": 59632,
-            "impactScore": 621.301427
+            "adoptionSignal": 59654,
+            "impactScore": 621.256551
           },
           {
             "repository": "OpenHands/OpenHands",
@@ -4036,8 +4036,8 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "description": "🙌 OpenHands: AI-Driven Development",
             "language": "TypeScript",
-            "stars": 95716,
-            "forks": 12861,
+            "stars": 95749,
+            "forks": 12867,
             "topics": [
               "agent",
               "artificial-intelligence",
@@ -4050,15 +4050,15 @@
               "openai"
             ],
             "archived": false,
-            "pushedAt": "2026-12-17T02:09:08Z",
+            "pushedAt": "2026-12-17T09:48:14Z",
             "mergedPullRequests": 1,
             "firstMergedAt": "2026-10-20T15:19:54Z",
             "lastMergedAt": "2026-10-20T15:19:54Z",
             "lastPullRequestNumber": 17544,
             "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
             "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-            "adoptionSignal": 108577,
-            "impactScore": 542.309271
+            "adoptionSignal": 108616,
+            "impactScore": 542.264335
           },
           {
             "repository": "isaac-sim/IsaacLab",
@@ -4067,7 +4067,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "description": "Unified framework for robot learning with multi-physics/renderer support",
             "language": "Python",
-            "stars": 8880,
+            "stars": 8885,
             "forks": 4059,
             "topics": [
               "isaac-sim",
@@ -4076,15 +4076,15 @@
               "robotics"
             ],
             "archived": false,
-            "pushedAt": "2026-12-17T03:09:24Z",
+            "pushedAt": "2026-12-17T09:02:46Z",
             "mergedPullRequests": 2,
             "firstMergedAt": "2026-09-21T07:06:59Z",
             "lastMergedAt": "2026-09-22T07:44:12Z",
             "lastPullRequestNumber": 7893,
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
             "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
-            "adoptionSignal": 12939,
-            "impactScore": 460.552372
+            "adoptionSignal": 12944,
+            "impactScore": 460.525825
           }
         ]
       },
@@ -4105,7 +4105,7 @@
           "url": "https://github.com/isaac-sim/IsaacLab",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 8880,
+          "stars": 8885,
           "commits": 3,
           "pullRequests": 5,
           "reviews": 0,
@@ -4116,7 +4116,7 @@
           "url": "https://github.com/HKUDS/nanobot",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 50804,
+          "stars": 50823,
           "commits": 6,
           "pullRequests": 2,
           "reviews": 0,
@@ -4127,7 +4127,7 @@
           "url": "https://github.com/huggingface/lerobot",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 29523,
+          "stars": 29534,
           "commits": 0,
           "pullRequests": 4,
           "reviews": 0,
@@ -4138,7 +4138,7 @@
           "url": "https://github.com/browser-use/browser-harness",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 19516,
+          "stars": 19517,
           "commits": 0,
           "pullRequests": 3,
           "reviews": 0,
@@ -4149,7 +4149,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 95716,
+          "stars": 95749,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -4160,7 +4160,7 @@
           "url": "https://github.com/zai-org/Open-AutoGLM",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 26795,
+          "stars": 26799,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -4171,7 +4171,7 @@
           "url": "https://github.com/browser-use/jev-ultrafast",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 25086,
+          "stars": 25090,
           "commits": 0,
           "pullRequests": 1,
           "reviews": 0,
@@ -4562,73 +4562,73 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 21755380,
-      "percent": 82.605835
+      "bytes": 21753934,
+      "percent": 82.279429
     },
     {
       "name": "Rust",
       "bytes": 1841152,
-      "percent": 6.99091
+      "percent": 6.963749
     },
     {
       "name": "TypeScript",
       "bytes": 1259437,
-      "percent": 4.78212
+      "percent": 4.763541
     },
     {
       "name": "JavaScript",
       "bytes": 1123000,
-      "percent": 4.264065
+      "percent": 4.247498
+    },
+    {
+      "name": "Java",
+      "bytes": 185556,
+      "percent": 0.701824
     },
     {
       "name": "TeX",
       "bytes": 124224,
-      "percent": 0.471682
+      "percent": 0.46985
     },
     {
       "name": "Shell",
       "bytes": 88869,
-      "percent": 0.337438
-    },
-    {
-      "name": "Java",
-      "bytes": 81390,
-      "percent": 0.30904
+      "percent": 0.336127
     },
     {
       "name": "Dockerfile",
       "bytes": 17165,
-      "percent": 0.065176
+      "percent": 0.064923
     },
     {
       "name": "PowerShell",
       "bytes": 15489,
-      "percent": 0.058812
+      "percent": 0.058584
     },
     {
       "name": "CSS",
       "bytes": 9442,
-      "percent": 0.035852
+      "percent": 0.035712
     },
     {
       "name": "HTML",
       "bytes": 8193,
-      "percent": 0.031109
+      "percent": 0.030988
     },
     {
       "name": "C#",
       "bytes": 7562,
-      "percent": 0.028713
+      "percent": 0.028602
     },
     {
       "name": "C",
       "bytes": 3858,
-      "percent": 0.014649
+      "percent": 0.014592
     },
     {
       "name": "Batchfile",
       "bytes": 1211,
-      "percent": 0.004598
+      "percent": 0.00458
     }
   ],
   "researchSignals": [
@@ -4699,7 +4699,7 @@
       "score": 21.669925,
       "repositoryCount": 2,
       "stars": 4,
-      "latest": 1796821131000,
+      "latest": 1797500365000,
       "repositories": [
         "LivingVillages",
         "MCFig"
@@ -4783,7 +4783,7 @@
       "score": 19.169925,
       "repositoryCount": 2,
       "stars": 2,
-      "latest": 1796821131000,
+      "latest": 1797500365000,
       "repositories": [
         "LivingVillages",
         "MilkyFrogs"
@@ -5313,7 +5313,7 @@
       "score": 9.584963,
       "repositoryCount": 1,
       "stars": 1,
-      "latest": 1796821131000,
+      "latest": 1797500365000,
       "repositories": [
         "LivingVillages"
       ],
@@ -5329,7 +5329,7 @@
       "score": 9.584963,
       "repositoryCount": 1,
       "stars": 1,
-      "latest": 1796821131000,
+      "latest": 1797500365000,
       "repositories": [
         "LivingVillages"
       ],
@@ -5345,7 +5345,7 @@
       "score": 9.584963,
       "repositoryCount": 1,
       "stars": 1,
-      "latest": 1796821131000,
+      "latest": 1797500365000,
       "repositories": [
         "LivingVillages"
       ],
@@ -6209,7 +6209,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
-      "latest": 1796821131000,
+      "latest": 1797500365000,
       "repositories": [
         "LivingVillages"
       ],
@@ -6225,7 +6225,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
-      "latest": 1796821131000,
+      "latest": 1797500365000,
       "repositories": [
         "LivingVillages"
       ],
@@ -6241,7 +6241,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
-      "latest": 1796821131000,
+      "latest": 1797500365000,
       "repositories": [
         "LivingVillages"
       ],
@@ -6257,7 +6257,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
-      "latest": 1796821131000,
+      "latest": 1797500365000,
       "repositories": [
         "LivingVillages"
       ],
@@ -6273,7 +6273,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
-      "latest": 1796821131000,
+      "latest": 1797500365000,
       "repositories": [
         "LivingVillages"
       ],
@@ -7698,6 +7698,16 @@
       "publicRepos": 17,
       "repositories": [
         {
+          "name": "LivingVillages",
+          "stars": 1,
+          "forks": 1,
+          "subscribers": 0,
+          "openIssues": 0,
+          "pushedAt": "2026-12-17T09:39:25Z",
+          "updatedAt": "2026-12-11T05:30:56Z",
+          "createdAt": "2026-12-08T18:08:13Z"
+        },
+        {
           "name": "AnchorBell",
           "stars": 3,
           "forks": 0,
@@ -7716,16 +7726,6 @@
           "pushedAt": "2026-12-09T14:15:34Z",
           "updatedAt": "2026-12-04T04:00:13Z",
           "createdAt": "2026-08-29T16:31:53Z"
-        },
-        {
-          "name": "LivingVillages",
-          "stars": 1,
-          "forks": 1,
-          "subscribers": 0,
-          "openIssues": 0,
-          "pushedAt": "2026-12-09T12:58:51Z",
-          "updatedAt": "2026-12-11T05:30:56Z",
-          "createdAt": "2026-12-08T18:08:13Z"
         },
         {
           "name": "MilkyFrogs",
@@ -7783,7 +7783,7 @@
         "stars": 14,
         "forks": 7,
         "active30": 6,
-        "contributions365": 2023,
+        "contributions365": 2167,
         "activeDays365": 59,
         "releases": 6,
         "externalPullRequests": 5
@@ -7820,20 +7820,20 @@
         "TypeScript"
       ],
       "languageShares": {
-        "Python": 82.605835,
-        "Rust": 6.99091,
-        "TypeScript": 4.78212,
-        "JavaScript": 4.264065,
-        "TeX": 0.471682,
-        "Shell": 0.337438,
-        "Java": 0.30904,
-        "Dockerfile": 0.065176,
-        "PowerShell": 0.058812,
-        "CSS": 0.035852,
-        "HTML": 0.031109,
-        "C#": 0.028713,
-        "C": 0.014649,
-        "Batchfile": 0.004598
+        "Python": 82.279429,
+        "Rust": 6.963749,
+        "TypeScript": 4.763541,
+        "JavaScript": 4.247498,
+        "Java": 0.701824,
+        "TeX": 0.46985,
+        "Shell": 0.336127,
+        "Dockerfile": 0.064923,
+        "PowerShell": 0.058584,
+        "CSS": 0.035712,
+        "HTML": 0.030988,
+        "C#": 0.028602,
+        "C": 0.014592,
+        "Batchfile": 0.00458
       },
       "topics": [
         "agent",
@@ -8212,10 +8212,10 @@
               }
             ],
             "treeCoverage": 8,
-            "files": 6141,
-            "treeBytes": 2271680756,
-            "dependencies": 64,
-            "declarations": 70,
+            "files": 6179,
+            "treeBytes": 2271868750,
+            "dependencies": 66,
+            "declarations": 72,
             "internalReferences": 0,
             "ecosystems": [
               {
@@ -8233,6 +8233,10 @@
               {
                 "name": "oci",
                 "count": 9
+              },
+              {
+                "name": "maven",
+                "count": 2
               }
             ],
             "languageMatrix": {
@@ -8399,15 +8403,11 @@
                 },
                 {
                   "name": "LivingVillages",
-                  "total": 79300,
+                  "total": 182020,
                   "bytes": [
                     [
                       "Java",
-                      77854
-                    ],
-                    [
-                      "Python",
-                      1446
+                      182020
                     ]
                   ]
                 }
@@ -8436,14 +8436,14 @@
             "current": {
               "from": "2025-12-18",
               "to": "2026-12-17",
-              "total": 2023,
+              "total": 2167,
               "observed": 365,
               "activeDays": 59,
               "activeDayRatio": 0.16164383561643836,
-              "contributionsPerDay": 5.542465753424658,
-              "activeDayMedian": 10,
+              "contributionsPerDay": 5.936986301369863,
+              "activeDayMedian": 11,
               "maxDay": 340,
-              "burstiness": 0.8355179326544145,
+              "burstiness": 0.8304601744516782,
               "months": [
                 {
                   "date": "2025-12",
@@ -8519,7 +8519,7 @@
                 },
                 {
                   "date": "2026-12",
-                  "total": 759,
+                  "total": 903,
                   "observed": 17,
                   "active": 16
                 }
@@ -8545,9 +8545,9 @@
                 },
                 {
                   "index": 3,
-                  "total": 127,
+                  "total": 271,
                   "observed": 53,
-                  "mean": 2.3962264150943398
+                  "mean": 5.113207547169812
                 },
                 {
                   "index": 4,
@@ -9321,21 +9321,21 @@
         "forksPerDay": 0
       },
       "activity": {
-        "contributionDensity": 5.542465753424658,
+        "contributionDensity": 5.936986301369863,
         "activeDayRatio": 0.16164383561643836,
-        "burstiness": 0.8355179326544145,
+        "burstiness": 0.8304601744516782,
         "activeRepositoryRatio": 0.75,
-        "medianRepositoryInactivityDays": 10.356
+        "medianRepositoryInactivityDays": 10.631
       },
       "diversity": {
-        "languageEntropy": 0.26703,
+        "languageEntropy": 0.273921,
         "researchTopicEntropy": 0.910323,
-        "technologyEntropy": 0.924417
+        "technologyEntropy": 0.928138
       },
       "portfolio": {
         "starGini": 0.339286,
         "topRepositoryStarShare": 0.357143,
-        "weightedAgeDays": 68.753,
+        "weightedAgeDays": 69.027,
         "repositories": 8,
         "nextStarMilestone": 25,
         "epochs": [
@@ -9433,11 +9433,19 @@
           "count": 1
         },
         {
+          "name": "Gradle",
+          "count": 1
+        },
+        {
           "name": "Java",
           "count": 1
         },
         {
           "name": "JavaScript",
+          "count": 1
+        },
+        {
+          "name": "JVM",
           "count": 1
         },
         {
@@ -9448,41 +9456,152 @@
       "repositoryMomentum": [
         {
           "repository": "Charterion",
-          "score": 0.753432
-        },
-        {
-          "repository": "AnchorBell",
-          "score": 0.715452
-        },
-        {
-          "repository": "MilkyFrogs",
-          "score": 0.710559
+          "score": 0.752251
         },
         {
           "repository": "LivingVillages",
-          "score": 0.650323
+          "score": 0.717177
+        },
+        {
+          "repository": "AnchorBell",
+          "score": 0.714271
+        },
+        {
+          "repository": "MilkyFrogs",
+          "score": 0.709386
         },
         {
           "repository": "Structologics",
-          "score": 0.6388
+          "score": 0.637665
         },
         {
           "repository": "MCFig",
-          "score": 0.621451
+          "score": 0.620336
         },
         {
           "repository": "Noetrium",
-          "score": 0.496103
+          "score": 0.495368
         },
         {
           "repository": "math_modeling-agent",
-          "score": 0.248347
+          "score": 0.248124
         }
       ]
     },
     "projectGraph": {
       "contract": "profile-project-graph-v3",
       "nodes": [
+        {
+          "id": "LivingVillages",
+          "label": "LivingVillages",
+          "language": "Java",
+          "topics": [
+            "agent-based-modeling",
+            "artificial-life",
+            "java",
+            "minecraft",
+            "minecraft-mod",
+            "simulation"
+          ],
+          "technologies": [
+            "Gradle",
+            "JVM",
+            "Java"
+          ],
+          "dependencies": [
+            "net.fabricmc.fabric-api:fabric-api",
+            "net.fabricmc:fabric-loader"
+          ],
+          "sourceTree": {
+            "sha": "ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
+            "files": 72,
+            "bytes": 271527,
+            "groups": [
+              {
+                "path": "core",
+                "files": 31,
+                "bytes": 78127
+              },
+              {
+                "path": "fabric",
+                "files": 31,
+                "bytes": 127736
+              },
+              {
+                "path": ".",
+                "files": 7,
+                "bytes": 16405
+              },
+              {
+                "path": "gradle",
+                "files": 2,
+                "bytes": 47991
+              },
+              {
+                "path": "docs",
+                "files": 1,
+                "bytes": 1268
+              }
+            ]
+          },
+          "references": {
+            "tree": "ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
+            "languages": {},
+            "edges": [],
+            "partitions": []
+          },
+          "manifests": [
+            {
+              "path": "build.gradle",
+              "sha": "a77a6c59c5c3b593790ca42914b115ccf3e2bf1c",
+              "size": 175,
+              "ecosystem": "maven",
+              "package": "",
+              "parsed": true
+            },
+            {
+              "path": "core/build.gradle",
+              "sha": "0f9a0689fb1472effc9a17e6586e95d36c92ae78",
+              "size": 273,
+              "ecosystem": "maven",
+              "package": "",
+              "parsed": true
+            },
+            {
+              "path": "fabric/build.gradle",
+              "sha": "809090a54a01e9ed08b4d59a2910b0325eef45b5",
+              "size": 785,
+              "ecosystem": "maven",
+              "package": "",
+              "parsed": true
+            }
+          ],
+          "stars": 1,
+          "forks": 1,
+          "subscribers": 0,
+          "openIssues": 0,
+          "workflowHealth": {
+            "sample": 0,
+            "completed": 0,
+            "successes": 0,
+            "failures": 0,
+            "successRate": null,
+            "latestStatus": "",
+            "latestConclusion": "",
+            "latestAt": "",
+            "latestUrl": ""
+          },
+          "createdAt": "2026-12-08T18:08:13Z",
+          "pushedAt": "2026-12-17T09:39:25Z",
+          "physics": {
+            "mass": 2.386294,
+            "luminosity": 0.999934,
+            "orbitRadius": 0.507784,
+            "orbitPhase": 0.53409,
+            "spectralClass": "Java",
+            "halo": 0.267949
+          }
+        },
         {
           "id": "AnchorBell",
           "label": "AnchorBell",
@@ -10518,8 +10637,8 @@
           "pushedAt": "2026-12-09T14:34:39Z",
           "physics": {
             "mass": 2.94591,
-            "luminosity": 0.939193,
-            "orbitRadius": 0.480784,
+            "luminosity": 0.937045,
+            "orbitRadius": 0.48099,
             "orbitPhase": 0.39077,
             "spectralClass": "Rust",
             "halo": 0.333333
@@ -12647,92 +12766,11 @@
           "pushedAt": "2026-12-09T14:15:34Z",
           "physics": {
             "mass": 3.639057,
-            "luminosity": 0.939089,
-            "orbitRadius": 0.432845,
+            "luminosity": 0.936941,
+            "orbitRadius": 0.43302,
             "orbitPhase": 0.60238,
             "spectralClass": "TypeScript",
             "halo": 0.5
-          }
-        },
-        {
-          "id": "LivingVillages",
-          "label": "LivingVillages",
-          "language": "Java",
-          "topics": [
-            "agent-based-modeling",
-            "artificial-life",
-            "java",
-            "minecraft",
-            "minecraft-mod",
-            "simulation"
-          ],
-          "technologies": [
-            "Java"
-          ],
-          "dependencies": [],
-          "sourceTree": {
-            "sha": "21967e65b652ee791c7709998873031eef4482df",
-            "files": 34,
-            "bytes": 83533,
-            "groups": [
-              {
-                "path": "src",
-                "files": 30,
-                "bytes": 77854
-              },
-              {
-                "path": ".",
-                "files": 2,
-                "bytes": 3028
-              },
-              {
-                "path": "docs",
-                "files": 1,
-                "bytes": 1205
-              },
-              {
-                "path": "tools",
-                "files": 1,
-                "bytes": 1446
-              }
-            ]
-          },
-          "references": {
-            "tree": "21967e65b652ee791c7709998873031eef4482df",
-            "languages": {
-              "Python": {
-                "files": 1,
-                "references": 5
-              }
-            },
-            "edges": [],
-            "partitions": []
-          },
-          "manifests": [],
-          "stars": 1,
-          "forks": 1,
-          "subscribers": 0,
-          "openIssues": 0,
-          "workflowHealth": {
-            "sample": 0,
-            "completed": 0,
-            "successes": 0,
-            "failures": 0,
-            "successRate": null,
-            "latestStatus": "",
-            "latestConclusion": "",
-            "latestAt": "",
-            "latestUrl": ""
-          },
-          "createdAt": "2026-12-08T18:08:13Z",
-          "pushedAt": "2026-12-09T12:58:51Z",
-          "physics": {
-            "mass": 2.386294,
-            "luminosity": 0.938672,
-            "orbitRadius": 0.514076,
-            "orbitPhase": 0.53409,
-            "spectralClass": "Java",
-            "halo": 0.267949
           }
         },
         {
@@ -13867,8 +13905,8 @@
           "pushedAt": "2026-12-08T18:03:47Z",
           "physics": {
             "mass": 2.609438,
-            "luminosity": 0.932526,
-            "orbitRadius": 0.49584,
+            "luminosity": 0.930394,
+            "orbitRadius": 0.496054,
             "orbitPhase": 0.30184,
             "spectralClass": "JavaScript",
             "halo": 0.333333
@@ -14079,8 +14117,8 @@
           "pushedAt": "2026-12-04T19:20:31Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.902355,
-            "orbitRadius": 0.544832,
+            "luminosity": 0.900292,
+            "orbitRadius": 0.545067,
             "orbitPhase": 0.29166,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -14714,8 +14752,8 @@
           "pushedAt": "2026-12-02T15:14:16Z",
           "physics": {
             "mass": 2.386294,
-            "luminosity": 0.886177,
-            "orbitRadius": 0.519658,
+            "luminosity": 0.88415,
+            "orbitRadius": 0.519878,
             "orbitPhase": 0.10905,
             "spectralClass": "Python",
             "halo": 0.267949
@@ -67520,8 +67558,8 @@
           "pushedAt": "2026-10-13T17:59:08Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.584761,
-            "orbitRadius": 0.585048,
+            "luminosity": 0.583424,
+            "orbitRadius": 0.585237,
             "orbitPhase": 0.46828,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -67648,8 +67686,8 @@
           "pushedAt": "2026-05-23T10:05:48Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.177115,
-            "orbitRadius": 0.657285,
+            "luminosity": 0.17671,
+            "orbitRadius": 0.657381,
             "orbitPhase": 0.84223,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -68551,6 +68589,16 @@
       ],
       "dependencyDeclarations": [
         {
+          "source": "LivingVillages",
+          "target": "maven:net.fabricmc:fabric-loader",
+          "manifest": "fabric/build.gradle"
+        },
+        {
+          "source": "LivingVillages",
+          "target": "maven:net.fabricmc.fabric-api:fabric-api",
+          "manifest": "fabric/build.gradle"
+        },
+        {
           "source": "AnchorBell",
           "target": "cargo:futures-util",
           "manifest": "engine/Cargo.toml"
@@ -68907,50 +68955,54 @@
       "contract": "profile-change-graph-v1",
       "domains": {
         "identity": {
-          "hash": "fb527baeb9ec5f7090ec26f509f2bf4e23b0603ea519a7c803cc5d8fd1495cd5",
+          "hash": "a73547c7a895821180683b62bac907a93b222de8a274d26ec831d4902291ae23",
           "previousHash": "fb527baeb9ec5f7090ec26f509f2bf4e23b0603ea519a7c803cc5d8fd1495cd5",
-          "changed": false
+          "changed": true
         },
         "portfolio": {
-          "hash": "eba581828d238bd9e65eaf1d8f397dd018d13aa0ee45e464819db68628a52156",
-          "previousHash": "e2347d5e0a0d22910e457073b2615b46359399a251952cb7cb23276d1d339de0",
+          "hash": "126ce88f8810a3a061a36d8e99138c9ea1ba40dd5f851ddea31a53a4ce4d730d",
+          "previousHash": "eba581828d238bd9e65eaf1d8f397dd018d13aa0ee45e464819db68628a52156",
           "changed": true
         },
         "research": {
-          "hash": "5019d00fa1ca2cbbd15b00b87ee6a744704dee974ebc805118b4f1be3b96ae3a",
+          "hash": "d27268172d2f215204a48a6b9b3ef9e22e5e922e0e6dfd8232f163ad787873ec",
           "previousHash": "5019d00fa1ca2cbbd15b00b87ee6a744704dee974ebc805118b4f1be3b96ae3a",
-          "changed": false
+          "changed": true
         },
         "openSource": {
-          "hash": "d097854dd2910a19c66b3e120431c6b55bf35d8a3dbf70c60d842f49ffedabf3",
-          "previousHash": "5fcb0e7ac7f24828fd848bac40d9a95d16a09b9e740cba685dacab0a4355c248",
+          "hash": "2eda43ffbfb35975d396660108585709f9e28840245a842c034bda4752f60988",
+          "previousHash": "d097854dd2910a19c66b3e120431c6b55bf35d8a3dbf70c60d842f49ffedabf3",
           "changed": true
         },
         "activity": {
-          "hash": "50f66106d5ee2e1c50145d5cb6af501caa64fc5f8c1593838c00edcbdf6cea64",
-          "previousHash": "21ff005912d2ff2f7db888bdba4b0b2de5c940031b462f1cac5c2225d9af087c",
+          "hash": "f23457c8ce8a9e7256a7e37916ac7ab2f3c6d83f536f02ed4457b176523fa666",
+          "previousHash": "50f66106d5ee2e1c50145d5cb6af501caa64fc5f8c1593838c00edcbdf6cea64",
           "changed": true
         },
         "adoption": {
-          "hash": "da92d824290dfbd6fdfd1c626172c8eb3aa1ac3bad2cad5e92d71570079954d6",
+          "hash": "f1ca4c2af7f7ec2bc967ca93f9ff795f152270a67bdc3c856291a08b5db0f645",
           "previousHash": "da92d824290dfbd6fdfd1c626172c8eb3aa1ac3bad2cad5e92d71570079954d6",
-          "changed": false
+          "changed": true
         },
         "archive": {
-          "hash": "7c3ca26d8fe377034b574a54c77d1c2d710e319906a0ebfd5db6fdbbf2c3d751",
+          "hash": "3a8c3d2ad561e3159786695a9d2bc4194755c1d2a15bdf3a2af4f0e85bb138fb",
           "previousHash": "7c3ca26d8fe377034b574a54c77d1c2d710e319906a0ebfd5db6fdbbf2c3d751",
-          "changed": false
+          "changed": true
         },
         "navigation": {
-          "hash": "4e429b2ff80d7e8f4e2f6ebae9d4a3d65a67bb97803f9a4deba89658701c4d58",
-          "previousHash": "9838e5f520a3e82c2d08501462cbee746111b572a35d6ec2b2c77eb22e32cf49",
+          "hash": "b50c1abc82e78f79d2bfafb73a2db9dd189b3561a343b08a077a2a869c741982",
+          "previousHash": "4e429b2ff80d7e8f4e2f6ebae9d4a3d65a67bb97803f9a4deba89658701c4d58",
           "changed": true
         }
       },
       "changedDomains": [
+        "identity",
         "portfolio",
+        "research",
         "openSource",
         "activity",
+        "adoption",
+        "archive",
         "navigation"
       ]
     },
@@ -70858,7 +70910,7 @@
           "stars": 14,
           "forks": 7,
           "active30": 6,
-          "contributions365": 2023,
+          "contributions365": 2167,
           "activeDays365": 59,
           "releases": 6,
           "externalPullRequests": 5,
@@ -70866,6 +70918,12 @@
           "languageCount": 14,
           "topicCount": 141,
           "repositorySignals": {
+            "LivingVillages": {
+              "stars": 1,
+              "forks": 1,
+              "subscribers": 0,
+              "openIssues": 0
+            },
             "AnchorBell": {
               "stars": 3,
               "forks": 0,
@@ -70875,12 +70933,6 @@
             "Charterion": {
               "stars": 5,
               "forks": 3,
-              "subscribers": 0,
-              "openIssues": 0
-            },
-            "LivingVillages": {
-              "stars": 1,
-              "forks": 1,
               "subscribers": 0,
               "openIssues": 0
             },
@@ -70916,20 +70968,20 @@
             }
           },
           "languageShares": {
-            "Python": 82.605835,
-            "Rust": 6.99091,
-            "TypeScript": 4.78212,
-            "JavaScript": 4.264065,
-            "TeX": 0.471682,
-            "Shell": 0.337438,
-            "Java": 0.30904,
-            "Dockerfile": 0.065176,
-            "PowerShell": 0.058812,
-            "CSS": 0.035852,
-            "HTML": 0.031109,
-            "C#": 0.028713,
-            "C": 0.014649,
-            "Batchfile": 0.004598
+            "Python": 82.279429,
+            "Rust": 6.963749,
+            "TypeScript": 4.763541,
+            "JavaScript": 4.247498,
+            "Java": 0.701824,
+            "TeX": 0.46985,
+            "Shell": 0.336127,
+            "Dockerfile": 0.064923,
+            "PowerShell": 0.058584,
+            "CSS": 0.035712,
+            "HTML": 0.030988,
+            "C#": 0.028602,
+            "C": 0.014592,
+            "Batchfile": 0.00458
           },
           "researchSignals": {
             "ai-agents": 39.562242,
@@ -71269,7 +71321,7 @@
           "stars": 14,
           "forks": 7,
           "active30": 6,
-          "contributions365": 2023,
+          "contributions365": 2167,
           "activeDays365": 59,
           "releases": 6,
           "externalPullRequests": 5,
@@ -71277,6 +71329,12 @@
           "languageCount": 14,
           "topicCount": 141,
           "repositorySignals": {
+            "LivingVillages": {
+              "stars": 1,
+              "forks": 1,
+              "subscribers": 0,
+              "openIssues": 0
+            },
             "AnchorBell": {
               "stars": 3,
               "forks": 0,
@@ -71286,12 +71344,6 @@
             "Charterion": {
               "stars": 5,
               "forks": 3,
-              "subscribers": 0,
-              "openIssues": 0
-            },
-            "LivingVillages": {
-              "stars": 1,
-              "forks": 1,
               "subscribers": 0,
               "openIssues": 0
             },
@@ -71327,20 +71379,20 @@
             }
           },
           "languageShares": {
-            "Python": 82.605835,
-            "Rust": 6.99091,
-            "TypeScript": 4.78212,
-            "JavaScript": 4.264065,
-            "TeX": 0.471682,
-            "Shell": 0.337438,
-            "Java": 0.30904,
-            "Dockerfile": 0.065176,
-            "PowerShell": 0.058812,
-            "CSS": 0.035852,
-            "HTML": 0.031109,
-            "C#": 0.028713,
-            "C": 0.014649,
-            "Batchfile": 0.004598
+            "Python": 82.279429,
+            "Rust": 6.963749,
+            "TypeScript": 4.763541,
+            "JavaScript": 4.247498,
+            "Java": 0.701824,
+            "TeX": 0.46985,
+            "Shell": 0.336127,
+            "Dockerfile": 0.064923,
+            "PowerShell": 0.058584,
+            "CSS": 0.035712,
+            "HTML": 0.030988,
+            "C#": 0.028602,
+            "C": 0.014592,
+            "Batchfile": 0.00458
           },
           "researchSignals": {
             "ai-agents": 39.562242,
@@ -71511,6 +71563,104 @@
       }
     },
     "technologies": {
+      "LivingVillages": {
+        "technologies": [
+          "Gradle",
+          "JVM",
+          "Java"
+        ],
+        "dependencies": [
+          "net.fabricmc.fabric-api:fabric-api",
+          "net.fabricmc:fabric-loader"
+        ],
+        "manifests": [
+          {
+            "path": "build.gradle",
+            "sha": "a77a6c59c5c3b593790ca42914b115ccf3e2bf1c",
+            "size": 175,
+            "ecosystem": "maven",
+            "package": "",
+            "parsed": true
+          },
+          {
+            "path": "core/build.gradle",
+            "sha": "0f9a0689fb1472effc9a17e6586e95d36c92ae78",
+            "size": 273,
+            "ecosystem": "maven",
+            "package": "",
+            "parsed": true
+          },
+          {
+            "path": "fabric/build.gradle",
+            "sha": "809090a54a01e9ed08b4d59a2910b0325eef45b5",
+            "size": 785,
+            "ecosystem": "maven",
+            "package": "",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "maven",
+            "name": "net.fabricmc:fabric-loader",
+            "path": "fabric/build.gradle"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "net.fabricmc.fabric-api:fabric-api",
+            "path": "fabric/build.gradle"
+          }
+        ],
+        "sourceTree": {
+          "sha": "ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
+          "files": 72,
+          "bytes": 271527,
+          "groups": [
+            {
+              "path": "core",
+              "files": 31,
+              "bytes": 78127
+            },
+            {
+              "path": "fabric",
+              "files": 31,
+              "bytes": 127736
+            },
+            {
+              "path": ".",
+              "files": 7,
+              "bytes": 16405
+            },
+            {
+              "path": "gradle",
+              "files": 2,
+              "bytes": 47991
+            },
+            {
+              "path": "docs",
+              "files": 1,
+              "bytes": 1268
+            }
+          ]
+        },
+        "references": {
+          "tree": "ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
+          "languages": {},
+          "edges": [],
+          "partitions": []
+        },
+        "workflowHealth": {
+          "sample": 0,
+          "completed": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null,
+          "latestStatus": "",
+          "latestConclusion": "",
+          "latestAt": "",
+          "latestUrl": ""
+        }
+      },
       "AnchorBell": {
         "technologies": [
           "Rust"
@@ -74732,63 +74882,6 @@
           "latestConclusion": "success",
           "latestAt": "2026-12-09T14:14:41Z",
           "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/48321430307"
-        }
-      },
-      "LivingVillages": {
-        "technologies": [
-          "Java"
-        ],
-        "dependencies": [],
-        "manifests": [],
-        "declarations": [],
-        "sourceTree": {
-          "sha": "21967e65b652ee791c7709998873031eef4482df",
-          "files": 34,
-          "bytes": 83533,
-          "groups": [
-            {
-              "path": "src",
-              "files": 30,
-              "bytes": 77854
-            },
-            {
-              "path": ".",
-              "files": 2,
-              "bytes": 3028
-            },
-            {
-              "path": "docs",
-              "files": 1,
-              "bytes": 1205
-            },
-            {
-              "path": "tools",
-              "files": 1,
-              "bytes": 1446
-            }
-          ]
-        },
-        "references": {
-          "tree": "21967e65b652ee791c7709998873031eef4482df",
-          "languages": {
-            "Python": {
-              "files": 1,
-              "references": 5
-            }
-          },
-          "edges": [],
-          "partitions": []
-        },
-        "workflowHealth": {
-          "sample": 0,
-          "completed": 0,
-          "successes": 0,
-          "failures": 0,
-          "successRate": null,
-          "latestStatus": "",
-          "latestConclusion": "",
-          "latestAt": "",
-          "latestUrl": ""
         }
       },
       "MilkyFrogs": {
@@ -129840,7 +129933,7 @@
       }
     },
     "provenance": {
-      "sourceHash": "1f2c303b4efd6c3129842be27e7d6b7f04f4d00be9249f1d1c7c8dc50506be72",
+      "sourceHash": "b21d2afa70a731c26f7e15c2ebbd48644981e82c2924b817dc05d7493df79527",
       "history": "data/profile/history.jsonl",
       "events": "data/profile/events.json",
       "graph": "data/profile/graph.json",

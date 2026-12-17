@@ -57134,50 +57134,91 @@
       }
     },
     "LivingVillages": {
-      "fingerprint": "2026-12-09T12:58:51Z|main",
+      "fingerprint": "2026-12-17T09:39:25Z|main",
       "referenceSignature": "afcfc0fd2d00794ce40299760c34d2ad60ef76ce5ccabe2bf6b4818be33a69fa",
       "result": {
         "technologies": [
+          "Gradle",
+          "JVM",
           "Java"
         ],
-        "dependencies": [],
-        "manifests": [],
-        "declarations": [],
+        "dependencies": [
+          "net.fabricmc.fabric-api:fabric-api",
+          "net.fabricmc:fabric-loader"
+        ],
+        "manifests": [
+          {
+            "path": "build.gradle",
+            "sha": "a77a6c59c5c3b593790ca42914b115ccf3e2bf1c",
+            "size": 175,
+            "ecosystem": "maven",
+            "package": "",
+            "parsed": true
+          },
+          {
+            "path": "core/build.gradle",
+            "sha": "0f9a0689fb1472effc9a17e6586e95d36c92ae78",
+            "size": 273,
+            "ecosystem": "maven",
+            "package": "",
+            "parsed": true
+          },
+          {
+            "path": "fabric/build.gradle",
+            "sha": "809090a54a01e9ed08b4d59a2910b0325eef45b5",
+            "size": 785,
+            "ecosystem": "maven",
+            "package": "",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "maven",
+            "name": "net.fabricmc:fabric-loader",
+            "path": "fabric/build.gradle"
+          },
+          {
+            "ecosystem": "maven",
+            "name": "net.fabricmc.fabric-api:fabric-api",
+            "path": "fabric/build.gradle"
+          }
+        ],
         "sourceTree": {
-          "sha": "21967e65b652ee791c7709998873031eef4482df",
-          "files": 34,
-          "bytes": 83533,
+          "sha": "ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
+          "files": 72,
+          "bytes": 271527,
           "groups": [
             {
-              "path": "src",
-              "files": 30,
-              "bytes": 77854
+              "path": "core",
+              "files": 31,
+              "bytes": 78127
+            },
+            {
+              "path": "fabric",
+              "files": 31,
+              "bytes": 127736
             },
             {
               "path": ".",
+              "files": 7,
+              "bytes": 16405
+            },
+            {
+              "path": "gradle",
               "files": 2,
-              "bytes": 3028
+              "bytes": 47991
             },
             {
               "path": "docs",
               "files": 1,
-              "bytes": 1205
-            },
-            {
-              "path": "tools",
-              "files": 1,
-              "bytes": 1446
+              "bytes": 1268
             }
           ]
         },
         "references": {
-          "tree": "21967e65b652ee791c7709998873031eef4482df",
-          "languages": {
-            "Python": {
-              "files": 1,
-              "references": 5
-            }
-          },
+          "tree": "ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
+          "languages": {},
           "edges": [],
           "partitions": []
         },
@@ -62892,39 +62933,39 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/LivingVillages/commits/main?per_page=1": {
-      "etag": "W/\"6822aad42197a20b9c55f33cc352a5e5a3be89c38353779d345aced6e08b8391\"",
+      "etag": "W/\"5cd4c3eb2db5e3fe9380c1e15371a84713c15d0b24318382b8d246e2f6367187\"",
       "payload": {
-        "sha": "4a0faf9ad2b95fd6f19a13913b80c4b132147664",
-        "node_id": "C_kwDOWL4JeNoAKDRhMGZhZjlhZDJiOTVmZDZmMTlhMTM5MTNiODBjNGIxMzIxNDc2NjQ",
+        "sha": "8c7a10248fb038d59740e60b33f62009e5649d44",
+        "node_id": "C_kwDOWL4JeNoAKDhjN2ExMDI0OGZiMDM4ZDU5NzQwZTYwYjMzZjYyMDA5ZTU2NDlkNDQ",
         "commit": {
           "author": {
             "name": "Zihan Xu",
             "email": "2024010904024@std.uestc.edu.cn",
-            "date": "2026-12-09T12:58:51Z"
+            "date": "2026-12-17T09:39:19Z"
           },
           "committer": {
             "name": "GitHub",
             "email": "noreply@github.com",
-            "date": "2026-12-09T12:58:51Z"
+            "date": "2026-12-17T09:39:19Z"
           },
-          "message": "Merge pull request #53 from 00zero-zero/feat/checkpoint-reschedule\n\nReschedule blocked shipments from saved checkpoints",
+          "message": "Merge pull request #100 from Xalzeroph/feat/settlement-dashboard\n\nAdd settlement dashboard",
           "tree": {
-            "sha": "21967e65b652ee791c7709998873031eef4482df",
-            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/21967e65b652ee791c7709998873031eef4482df"
+            "sha": "ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e"
           },
-          "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/commits/4a0faf9ad2b95fd6f19a13913b80c4b132147664",
+          "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/commits/8c7a10248fb038d59740e60b33f62009e5649d44",
           "comment_count": 0,
           "verification": {
             "verified": true,
             "reason": "valid",
-            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrGVCLCRC1aQ7uu5UhlAAAWBMQAIdLkWmXv++Yl4G/TuMWpETX\nxjuFeB34mT7vsvJDnTMsR3Iof9aQtHED33olgKFUwY6NcOzN7qOBTy0YWIqtTNnV\nmcxSTi3jaEZFikGS5tcs47pIDAfEKvDDa5eF63h7NvebKTFIGmq2fGB1OoCM9W2E\n7NX0FHHsg5IduX2DCOL8E3njaI9L/Okumr3ztze1JFB28PYOc+6BSnDbRZxT9iur\nmQaMxoRzboJ8GZLP8XsIvPJSLh0ke37oy04yoNGaSITE79BpkVLUqaUWija2C7U7\nBSFFWeoeEn7prmc+gvc2g+/z2pPOQnlgreVlvCF8+W34tl29WPwEjjhn3X6WwvIp\n9zdh7ijjTUJmJF/IJOYycrxCiToE1VBd7zQ27J8K/M5EXkjSxMVG6/wtFtSEMmRB\n+utDFPhpIieMunTjljYcZF2BcqccDg9tHQiqT73Ii2M2fJ5f2ANTu9zCPjhFTbnL\niTOhAiAnVMpC6kZbAhz9YoLmwpfsecYph+ByIVIRWjProOWhAwbBmmOmmw/hD7wq\nTtp33B/Hrhpvxi6IBerpyR51fbmeKv6rR/VAPXpO5WX588Wuj85gRpITwMpx79vd\nWUHe5fRW8EhEvnCN1aX2WJM40rV6bxFlwaI9erz0b+btX5FIEytQNsFc1FRdXQD0\nvoX7y4GZM8WgDmeLSlH7\n=5ftc\n-----END PGP SIGNATURE-----\n",
-            "payload": "tree 21967e65b652ee791c7709998873031eef4482df\nparent 028f603527bd9d6ad7c60a2f6078f0d6838a4f6e\nparent 3a3838b3fa72911a2c3fd7037f808b72f3c4ddb6\nauthor Zihan Xu <2024010904024@std.uestc.edu.cn> 1796821131 +0800\ncommitter GitHub <noreply@github.com> 1796821131 +0800\n\nMerge pull request #53 from 00zero-zero/feat/checkpoint-reschedule\n\nReschedule blocked shipments from saved checkpoints",
-            "verified_at": "2026-12-09T12:58:52Z"
+            "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrI63HCRC1aQ7uu5UhlAAAmZEQADGRBfDFo0R0psSZeTKAiBA9\nEsL3WEdGiA2FtVbGMjsb77qK8m+e87b+YyQF6aDtH4FwgvyYOOc9c7jAxgaRyK6a\nRQiucOQ8t8TphEkWO1J9wBRieAtEO35DYgrE8jOp3z7aBnrt3wGC1kCPn9fxiI22\nmE7gjQwAjs3vF2pD8qnKBR4OSogr/4xYBIWLmNe85eOzLCs/yxA+J0VaaeFTLc2P\nZiPR1GESyQOClY8G/ZeXQfucD7gsI19ukAiS3K2dtJoBeXbTkxc13/c4dw7QraeJ\nfZ2KO8ov+rXJnbA7BmICcW1U8ZWZXJ5bqtpivGIfvn7W9TUxHyr8AbGjk5HzqGe5\nTzdZsJYDle0aVO+Z3Pt0njykb+u1xOovKHTVuh7lHsqEDOGmNps29awSRd2Zrguw\nFUFZmUJ9WlopSJDJHGlu8fonTx1HrbcxuEF0amojiViLm/wda9UR0FbcVkxre+Kd\nnz12lNZdjIvnvu5/E7f8I0hgUOl4ZtrzXzvkf+NuK7eo152x1XUEbmyCHLpiT9dG\nMkTXtC3ZWH8VDdsQ6Rve+8NfMk3pF90zKXYkf0XBx6r0uNMXK4RrOsF4naJSzkdV\ngr2KxHRAIZlTgCSqL8ygmgvoXOM7oToJKyb/X8ZBFrCOkoefqkS6Og4HkIm4FN6k\nDax9wJDCoB/0eH8CvAz+\n=u6yP\n-----END PGP SIGNATURE-----\n",
+            "payload": "tree ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e\nparent 47917f78f7b2a2ecf50acfcf6407d68b49acc9f6\nparent e815283dc02d57aadffd027093a20da89a581e53\nauthor Zihan Xu <2024010904024@std.uestc.edu.cn> 1797500359 +0800\ncommitter GitHub <noreply@github.com> 1797500359 +0800\n\nMerge pull request #100 from Xalzeroph/feat/settlement-dashboard\n\nAdd settlement dashboard",
+            "verified_at": "2026-12-17T09:39:19Z"
           }
         },
-        "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/commits/4a0faf9ad2b95fd6f19a13913b80c4b132147664",
-        "html_url": "https://github.com/Xalzeroph/LivingVillages/commit/4a0faf9ad2b95fd6f19a13913b80c4b132147664",
-        "comments_url": "https://api.github.com/repos/Xalzeroph/LivingVillages/commits/4a0faf9ad2b95fd6f19a13913b80c4b132147664/comments",
+        "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/commits/8c7a10248fb038d59740e60b33f62009e5649d44",
+        "html_url": "https://github.com/Xalzeroph/LivingVillages/commit/8c7a10248fb038d59740e60b33f62009e5649d44",
+        "comments_url": "https://api.github.com/repos/Xalzeroph/LivingVillages/commits/8c7a10248fb038d59740e60b33f62009e5649d44/comments",
         "author": {
           "login": "Xalzeroph",
           "id": 203086430,
@@ -62969,132 +63010,173 @@
         },
         "parents": [
           {
-            "sha": "028f603527bd9d6ad7c60a2f6078f0d6838a4f6e",
-            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/commits/028f603527bd9d6ad7c60a2f6078f0d6838a4f6e",
-            "html_url": "https://github.com/Xalzeroph/LivingVillages/commit/028f603527bd9d6ad7c60a2f6078f0d6838a4f6e"
+            "sha": "47917f78f7b2a2ecf50acfcf6407d68b49acc9f6",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/commits/47917f78f7b2a2ecf50acfcf6407d68b49acc9f6",
+            "html_url": "https://github.com/Xalzeroph/LivingVillages/commit/47917f78f7b2a2ecf50acfcf6407d68b49acc9f6"
           },
           {
-            "sha": "3a3838b3fa72911a2c3fd7037f808b72f3c4ddb6",
-            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/commits/3a3838b3fa72911a2c3fd7037f808b72f3c4ddb6",
-            "html_url": "https://github.com/Xalzeroph/LivingVillages/commit/3a3838b3fa72911a2c3fd7037f808b72f3c4ddb6"
+            "sha": "e815283dc02d57aadffd027093a20da89a581e53",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/commits/e815283dc02d57aadffd027093a20da89a581e53",
+            "html_url": "https://github.com/Xalzeroph/LivingVillages/commit/e815283dc02d57aadffd027093a20da89a581e53"
           }
         ],
         "stats": {
-          "total": 35,
-          "additions": 33,
-          "deletions": 2
+          "total": 57,
+          "additions": 57,
+          "deletions": 0
         },
         "files": [
           {
-            "sha": "fe60fa8de11954d5a8c9b445247bf83547feb226",
-            "filename": "docs/checkpoints.md",
+            "sha": "20a6116d1bf6f473c4b2413efe81813c26c64d05",
+            "filename": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/LivingVillagesMod.java",
             "status": "modified",
-            "additions": 11,
-            "deletions": 1,
-            "changes": 12,
-            "blob_url": "https://github.com/Xalzeroph/LivingVillages/blob/4a0faf9ad2b95fd6f19a13913b80c4b132147664/docs%2Fcheckpoints.md",
-            "raw_url": "https://github.com/Xalzeroph/LivingVillages/raw/4a0faf9ad2b95fd6f19a13913b80c4b132147664/docs%2Fcheckpoints.md",
-            "contents_url": "https://api.github.com/repos/Xalzeroph/LivingVillages/contents/docs%2Fcheckpoints.md?ref=4a0faf9ad2b95fd6f19a13913b80c4b132147664",
-            "patch": "@@ -18,4 +18,14 @@ java -cp build/livingvillages.jar io.github.xalzeroph.livingvillages.cli.Checkpo\n \n This operation processes logistics arrival events, not villager behavior or\n production. Blocked arrivals remain in transit and must be explicitly\n-rescheduled by the host. It prints each processed arrival's outcome.\n+rescheduled by the host. It prints each processed arrival's outcome. Inspect\n+lists the current shipment indices and scheduled ticks. Use the index in\n+the inspected checkpoint to schedule or reschedule an in-transit shipment:\n+\n+~~~sh\n+java -cp build/livingvillages.jar io.github.xalzeroph.livingvillages.cli.CheckpointTool schedule next.bin 0 150 retry.bin\n+~~~\n+\n+Indices refer to the particular checkpoint being edited. The schedule\n+command preserves cargo and the current tick; it only changes the arrival\n+event."
+            "additions": 1,
+            "deletions": 0,
+            "changes": 1,
+            "blob_url": "https://github.com/Xalzeroph/LivingVillages/blob/8c7a10248fb038d59740e60b33f62009e5649d44/fabric%2Fsrc%2Fmain%2Fjava%2Fio%2Fgithub%2Fxalzeroph%2Flivingvillages%2Ffabric%2FLivingVillagesMod.java",
+            "raw_url": "https://github.com/Xalzeroph/LivingVillages/raw/8c7a10248fb038d59740e60b33f62009e5649d44/fabric%2Fsrc%2Fmain%2Fjava%2Fio%2Fgithub%2Fxalzeroph%2Flivingvillages%2Ffabric%2FLivingVillagesMod.java",
+            "contents_url": "https://api.github.com/repos/Xalzeroph/LivingVillages/contents/fabric%2Fsrc%2Fmain%2Fjava%2Fio%2Fgithub%2Fxalzeroph%2Flivingvillages%2Ffabric%2FLivingVillagesMod.java?ref=8c7a10248fb038d59740e60b33f62009e5649d44",
+            "patch": "@@ -122,6 +122,7 @@ private static LiteralArgumentBuilder<CommandSourceStack> settlementCommand() {\n         SettlementProfessionCommands.register(command);\n         SettlementProfessionTotalsCommands.register(command);\n         SettlementStockKindsCommands.register(command);\n+        SettlementDashboardCommands.register(command);\n         return command;\n     }\n "
           }
         ]
       }
     },
-    "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/21967e65b652ee791c7709998873031eef4482df?recursive=1": {
-      "etag": "W/\"b21542f977c5e4d858b8fb8104c502d574ccc3f86fedfba3e53ebd6073820444\"",
+    "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/0f9a0689fb1472effc9a17e6586e95d36c92ae78": {
+      "etag": "W/\"a8aa18f6f758eeff9970589d3e3ed458897a7475e36c6c81d719560652c7ad6a\"",
       "payload": {
-        "sha": "21967e65b652ee791c7709998873031eef4482df",
-        "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/21967e65b652ee791c7709998873031eef4482df",
+        "sha": "0f9a0689fb1472effc9a17e6586e95d36c92ae78",
+        "node_id": "B_kwDOWL4JeNoAKDBmOWEwNjg5ZmIxNDcyZWZmYzlhMTdlNjU4NmU5NWQzNmM5MmFlNzg",
+        "size": 273,
+        "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/0f9a0689fb1472effc9a17e6586e95d36c92ae78",
+        "content": "cGx1Z2lucyB7CiAgICBpZCAiamF2YS1saWJyYXJ5Igp9CgpiYXNlIHsKICAg\nIGFyY2hpdmVzTmFtZSA9ICJsaXZpbmd2aWxsYWdlcy1jb3JlIgp9CgpqYXZh\nIHsKICAgIHRvb2xjaGFpbiB7CiAgICAgICAgbGFuZ3VhZ2VWZXJzaW9uID0g\nSmF2YUxhbmd1YWdlVmVyc2lvbi5vZigyNSkKICAgIH0KfQoKdGFza3Mud2l0\naFR5cGUoSmF2YUNvbXBpbGUpLmNvbmZpZ3VyZUVhY2ggewogICAgb3B0aW9u\ncy5yZWxlYXNlID0gMjEKICAgIG9wdGlvbnMuZW5jb2RpbmcgPSAiVVRGLTgi\nCn0K\n",
+        "encoding": "base64"
+      }
+    },
+    "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/809090a54a01e9ed08b4d59a2910b0325eef45b5": {
+      "etag": "W/\"75d108d4a674c5de390b1c055d36796c5ba9ad5c2174fb4c85bc1146251bff48\"",
+      "payload": {
+        "sha": "809090a54a01e9ed08b4d59a2910b0325eef45b5",
+        "node_id": "B_kwDOWL4JeNoAKDgwOTA5MGE1NGEwMWU5ZWQwOGI0ZDU5YTI5MTBiMDMyNWVlZjQ1YjU",
+        "size": 785,
+        "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/809090a54a01e9ed08b4d59a2910b0325eef45b5",
+        "content": "cGx1Z2lucyB7CiAgICBpZCAibmV0LmZhYnJpY21jLmZhYnJpYy1sb29tIiB2\nZXJzaW9uICIke2xvb21fdmVyc2lvbn0iCn0KCmJhc2UgewogICAgYXJjaGl2\nZXNOYW1lID0gImxpdmluZ3ZpbGxhZ2VzIgp9CgpkZXBlbmRlbmNpZXMgewog\nICAgbWluZWNyYWZ0ICJjb20ubW9qYW5nOm1pbmVjcmFmdDoke21pbmVjcmFm\ndF92ZXJzaW9ufSIKICAgIGltcGxlbWVudGF0aW9uICJuZXQuZmFicmljbWM6\nZmFicmljLWxvYWRlcjoke2xvYWRlcl92ZXJzaW9ufSIKICAgIGltcGxlbWVu\ndGF0aW9uICJuZXQuZmFicmljbWMuZmFicmljLWFwaTpmYWJyaWMtYXBpOiR7\nZmFicmljX3ZlcnNpb259IgogICAgaW1wbGVtZW50YXRpb24gcHJvamVjdCgi\nOmNvcmUiKQp9CgpqYXZhIHsKICAgIHRvb2xjaGFpbiB7CiAgICAgICAgbGFu\nZ3VhZ2VWZXJzaW9uID0gSmF2YUxhbmd1YWdlVmVyc2lvbi5vZigyNSkKICAg\nIH0KfQoKdGFza3Mud2l0aFR5cGUoSmF2YUNvbXBpbGUpLmNvbmZpZ3VyZUVh\nY2ggewogICAgb3B0aW9ucy5yZWxlYXNlID0gMjUKICAgIG9wdGlvbnMuZW5j\nb2RpbmcgPSAiVVRGLTgiCn0KCnRhc2tzLm5hbWVkKCJqYXIiKSB7CiAgICBm\ncm9tIHByb2plY3QoIjpjb3JlIikuc291cmNlU2V0cy5tYWluLm91dHB1dAp9\nCgpwcm9jZXNzUmVzb3VyY2VzIHsKICAgIGlucHV0cy5wcm9wZXJ0eSAidmVy\nc2lvbiIsIHByb2plY3QudmVyc2lvbgogICAgZmlsZXNNYXRjaGluZygiZmFi\ncmljLm1vZC5qc29uIikgewogICAgICAgIGV4cGFuZCB2ZXJzaW9uOiBwcm9q\nZWN0LnZlcnNpb24KICAgIH0KfQo=\n",
+        "encoding": "base64"
+      }
+    },
+    "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/a77a6c59c5c3b593790ca42914b115ccf3e2bf1c": {
+      "etag": "W/\"8b4edb72bc413c4a61261743c9fef07bff333416964aa2d77ec1aa380bfcb517\"",
+      "payload": {
+        "sha": "a77a6c59c5c3b593790ca42914b115ccf3e2bf1c",
+        "node_id": "B_kwDOWL4JeNoAKGE3N2E2YzU5YzVjM2I1OTM3OTBjYTQyOTE0YjExNWNjZjNlMmJmMWM",
+        "size": 175,
+        "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/a77a6c59c5c3b593790ca42914b115ccf3e2bf1c",
+        "content": "YWxscHJvamVjdHMgewogICAgZ3JvdXAgPSAiaW8uZ2l0aHViLnhhbHplcm9w\naCIKICAgIHZlcnNpb24gPSAiMC4xLjAiCgogICAgcmVwb3NpdG9yaWVzIHsK\nICAgICAgICBtYXZlbkNlbnRyYWwoKQogICAgICAgIG1hdmVuIHsgdXJsID0g\nImh0dHBzOi8vbWF2ZW4uZmFicmljbWMubmV0LyIgfQogICAgfQp9Cg==\n",
+        "encoding": "base64"
+      }
+    },
+    "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e?recursive=1": {
+      "etag": "W/\"dc1611bcfd8ed2f769f245d46b0fa34fd0caeb49abb289dd64c48b738ede2eaa\"",
+      "payload": {
+        "sha": "ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
+        "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/ace74a15ae2ea426bb2c53aa94f4306c8b2f7e0e",
         "tree": [
           {
             "path": ".gitignore",
             "mode": "100644",
             "type": "blob",
-            "sha": "4083e03d0d89bad1f2322266d70adf49ae07e3c5",
-            "size": 33,
-            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/4083e03d0d89bad1f2322266d70adf49ae07e3c5"
+            "sha": "afe7ba12e997b8fe67fc9415715063a433f93868",
+            "size": 47,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/afe7ba12e997b8fe67fc9415715063a433f93868"
           },
           {
             "path": "README.md",
             "mode": "100644",
             "type": "blob",
-            "sha": "d7aa1c4c789f0e4c32c842a6ac70de15005fd679",
-            "size": 2995,
-            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/d7aa1c4c789f0e4c32c842a6ac70de15005fd679"
+            "sha": "19bb1c4fd114ae560d3fb7f886a59c8413100a63",
+            "size": 2467,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/19bb1c4fd114ae560d3fb7f886a59c8413100a63"
           },
           {
-            "path": "docs",
-            "mode": "040000",
-            "type": "tree",
-            "sha": "0d00c9081a7024eb951e4ce2bdda3b56f61c5beb",
-            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/0d00c9081a7024eb951e4ce2bdda3b56f61c5beb"
-          },
-          {
-            "path": "docs/checkpoints.md",
+            "path": "build.gradle",
             "mode": "100644",
             "type": "blob",
-            "sha": "fe60fa8de11954d5a8c9b445247bf83547feb226",
-            "size": 1205,
-            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/fe60fa8de11954d5a8c9b445247bf83547feb226"
+            "sha": "a77a6c59c5c3b593790ca42914b115ccf3e2bf1c",
+            "size": 175,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/a77a6c59c5c3b593790ca42914b115ccf3e2bf1c"
           },
           {
-            "path": "src",
+            "path": "core",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fc23fced58b8b18815c1f8f11a0167fdc80d2af9",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/fc23fced58b8b18815c1f8f11a0167fdc80d2af9"
+          },
+          {
+            "path": "core/build.gradle",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0f9a0689fb1472effc9a17e6586e95d36c92ae78",
+            "size": 273,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/0f9a0689fb1472effc9a17e6586e95d36c92ae78"
+          },
+          {
+            "path": "core/src",
             "mode": "040000",
             "type": "tree",
             "sha": "81c4178281841f69a2970030c9b5c2352471d348",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/81c4178281841f69a2970030c9b5c2352471d348"
           },
           {
-            "path": "src/main",
+            "path": "core/src/main",
             "mode": "040000",
             "type": "tree",
             "sha": "4db456a21817e37feec20958892ab7596cff5b98",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/4db456a21817e37feec20958892ab7596cff5b98"
           },
           {
-            "path": "src/main/java",
+            "path": "core/src/main/java",
             "mode": "040000",
             "type": "tree",
             "sha": "7e9c410417dc5ef383e6e8fd433249020e853317",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/7e9c410417dc5ef383e6e8fd433249020e853317"
           },
           {
-            "path": "src/main/java/io",
+            "path": "core/src/main/java/io",
             "mode": "040000",
             "type": "tree",
             "sha": "789ce5bd28bb41768052e30b6a5f77a410b17764",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/789ce5bd28bb41768052e30b6a5f77a410b17764"
           },
           {
-            "path": "src/main/java/io/github",
+            "path": "core/src/main/java/io/github",
             "mode": "040000",
             "type": "tree",
             "sha": "ec0fa48581cefa8434d5def40c36ba4baac77857",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/ec0fa48581cefa8434d5def40c36ba4baac77857"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph",
+            "path": "core/src/main/java/io/github/xalzeroph",
             "mode": "040000",
             "type": "tree",
             "sha": "e9ae0b860553d95953c9efcfbd22d35ce1a4f9bc",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/e9ae0b860553d95953c9efcfbd22d35ce1a4f9bc"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages",
             "mode": "040000",
             "type": "tree",
             "sha": "f31b2f9930dcdef2025ba31ce37286762be9097b",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/f31b2f9930dcdef2025ba31ce37286762be9097b"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/accounting",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/accounting",
             "mode": "040000",
             "type": "tree",
             "sha": "dcc2347e13142ce0d47b8dc3315fbcaa052206b8",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/dcc2347e13142ce0d47b8dc3315fbcaa052206b8"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/accounting/DemandWindow.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/accounting/DemandWindow.java",
             "mode": "100644",
             "type": "blob",
             "sha": "650b4d3dc999350a4d17f231ccb896b291f2bbc5",
@@ -63102,7 +63184,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/650b4d3dc999350a4d17f231ccb896b291f2bbc5"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/accounting/MaterialLedger.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/accounting/MaterialLedger.java",
             "mode": "100644",
             "type": "blob",
             "sha": "b8808426ad7a27a1c389e80fa0e0ae325959dc61",
@@ -63110,7 +63192,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/b8808426ad7a27a1c389e80fa0e0ae325959dc61"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/accounting/StockCoverage.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/accounting/StockCoverage.java",
             "mode": "100644",
             "type": "blob",
             "sha": "3853dd8bfef837a2b0d55b609feca61b83e07659",
@@ -63118,14 +63200,14 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/3853dd8bfef837a2b0d55b609feca61b83e07659"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/cli",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/cli",
             "mode": "040000",
             "type": "tree",
             "sha": "22e7e4b115384c4cee6f293fc83654732bc5ac6e",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/22e7e4b115384c4cee6f293fc83654732bc5ac6e"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/cli/CheckpointTool.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/cli/CheckpointTool.java",
             "mode": "100644",
             "type": "blob",
             "sha": "7e2f224b5ecf90f930b89dd7a374a4b980005a2f",
@@ -63133,14 +63215,14 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/7e2f224b5ecf90f930b89dd7a374a4b980005a2f"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/economy",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/economy",
             "mode": "040000",
             "type": "tree",
             "sha": "332d79d32b09c478f9740e17a938f9b568e4983d",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/332d79d32b09c478f9740e17a938f9b568e4983d"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/economy/Inventory.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/economy/Inventory.java",
             "mode": "100644",
             "type": "blob",
             "sha": "491b8ed23e2a4b248d723b1fed68ccdfd5f36cc0",
@@ -63148,7 +63230,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/491b8ed23e2a4b248d723b1fed68ccdfd5f36cc0"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/economy/Recipe.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/economy/Recipe.java",
             "mode": "100644",
             "type": "blob",
             "sha": "94198efca2cbecfe085a8adab495ef1593753443",
@@ -63156,7 +63238,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/94198efca2cbecfe085a8adab495ef1593753443"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/economy/StockAllocation.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/economy/StockAllocation.java",
             "mode": "100644",
             "type": "blob",
             "sha": "c411014ae2f19ff9b676e621d9d335f609c10261",
@@ -63164,7 +63246,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/c411014ae2f19ff9b676e621d9d335f609c10261"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/economy/StockTransfer.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/economy/StockTransfer.java",
             "mode": "100644",
             "type": "blob",
             "sha": "b3a1dd268987ec73ce3a9f15b0481d5c513b6a19",
@@ -63172,14 +63254,14 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/b3a1dd268987ec73ce3a9f15b0481d5c513b6a19"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/logistics",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/logistics",
             "mode": "040000",
             "type": "tree",
             "sha": "3c1e3108fa2d64c4312bf040fc1a92e27fed3c66",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/3c1e3108fa2d64c4312bf040fc1a92e27fed3c66"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/logistics/ArrivalQueue.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/logistics/ArrivalQueue.java",
             "mode": "100644",
             "type": "blob",
             "sha": "2933b9c84d128300265d517f64321e1bd20ce85e",
@@ -63187,7 +63269,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/2933b9c84d128300265d517f64321e1bd20ce85e"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/logistics/CargoCapacity.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/logistics/CargoCapacity.java",
             "mode": "100644",
             "type": "blob",
             "sha": "dfbb87382cbcaf1aa6e17d80b9ea991a36ac167b",
@@ -63195,7 +63277,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/dfbb87382cbcaf1aa6e17d80b9ea991a36ac167b"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/logistics/MultiSourceSupply.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/logistics/MultiSourceSupply.java",
             "mode": "100644",
             "type": "blob",
             "sha": "17a0ddacba76d786314527620cde24fd65b61b0b",
@@ -63203,7 +63285,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/17a0ddacba76d786314527620cde24fd65b61b0b"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/logistics/Replenishment.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/logistics/Replenishment.java",
             "mode": "100644",
             "type": "blob",
             "sha": "e816e8d1fbbd99414d090a0018c841c1e1e0638e",
@@ -63211,7 +63293,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/e816e8d1fbbd99414d090a0018c841c1e1e0638e"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/logistics/SettlementSnapshot.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/logistics/SettlementSnapshot.java",
             "mode": "100644",
             "type": "blob",
             "sha": "211115b2da89453474eb3dffd7ade860ede79510",
@@ -63219,7 +63301,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/211115b2da89453474eb3dffd7ade860ede79510"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/logistics/Shipment.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/logistics/Shipment.java",
             "mode": "100644",
             "type": "blob",
             "sha": "abe32f9eab126102594ea08c99081239c360910c",
@@ -63227,7 +63309,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/abe32f9eab126102594ea08c99081239c360910c"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/logistics/TransportNetwork.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/logistics/TransportNetwork.java",
             "mode": "100644",
             "type": "blob",
             "sha": "5c3aed12213b67e8ed4d6010433794d1ea826942",
@@ -63235,14 +63317,14 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/5c3aed12213b67e8ed4d6010433794d1ea826942"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/persistence",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/persistence",
             "mode": "040000",
             "type": "tree",
             "sha": "d92f9f862c65544f9848492e978d22aba70c6270",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/d92f9f862c65544f9848492e978d22aba70c6270"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/persistence/CheckpointCodec.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/persistence/CheckpointCodec.java",
             "mode": "100644",
             "type": "blob",
             "sha": "e2a79f433ac39329f0a9333bcab723dae3c15560",
@@ -63250,7 +63332,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/e2a79f433ac39329f0a9333bcab723dae3c15560"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/persistence/ScheduledCheckpoint.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/persistence/ScheduledCheckpoint.java",
             "mode": "100644",
             "type": "blob",
             "sha": "d8497f7e2aac2862d9d0535df8b0d76670eeb46a",
@@ -63258,7 +63340,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/d8497f7e2aac2862d9d0535df8b0d76670eeb46a"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/persistence/SnapshotCodec.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/persistence/SnapshotCodec.java",
             "mode": "100644",
             "type": "blob",
             "sha": "06c65574c4ea66495964f64287045cdd5c8fee05",
@@ -63266,7 +63348,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/06c65574c4ea66495964f64287045cdd5c8fee05"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/persistence/SnapshotStore.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/persistence/SnapshotStore.java",
             "mode": "100644",
             "type": "blob",
             "sha": "908f16e053622c0bcb79ab364705803c9276a029",
@@ -63274,14 +63356,14 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/908f16e053622c0bcb79ab364705803c9276a029"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/population",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/population",
             "mode": "040000",
             "type": "tree",
             "sha": "4347c7092d62d5250108a1086fea9006c2d7170c",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/4347c7092d62d5250108a1086fea9006c2d7170c"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/population/ConsumptionSchedule.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/population/ConsumptionSchedule.java",
             "mode": "100644",
             "type": "blob",
             "sha": "8d1192582ad6e027bcfebf32c56b3a2c469d1a27",
@@ -63289,7 +63371,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/8d1192582ad6e027bcfebf32c56b3a2c469d1a27"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/population/PopulationRationing.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/population/PopulationRationing.java",
             "mode": "100644",
             "type": "blob",
             "sha": "3a3c4118ff1f10d56ee59250e921d79076244515",
@@ -63297,7 +63379,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/3a3c4118ff1f10d56ee59250e921d79076244515"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/population/WorkAssignment.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/population/WorkAssignment.java",
             "mode": "100644",
             "type": "blob",
             "sha": "acaabd58766653df88e5a5c6f42319258a266f74",
@@ -63305,14 +63387,14 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/acaabd58766653df88e5a5c6f42319258a266f74"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/production",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/production",
             "mode": "040000",
             "type": "tree",
             "sha": "691e2b5d392822babc2d1a1f0cd4ae88ee1765be",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/691e2b5d392822babc2d1a1f0cd4ae88ee1765be"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/production/ProductionDemand.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/production/ProductionDemand.java",
             "mode": "100644",
             "type": "blob",
             "sha": "fca4f115f6090817a2d22bb2c803beb5decf1aa3",
@@ -63320,7 +63402,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/fca4f115f6090817a2d22bb2c803beb5decf1aa3"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/production/ProductionReachability.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/production/ProductionReachability.java",
             "mode": "100644",
             "type": "blob",
             "sha": "4b198db3d8eb9c9c83d48ee866e520a914e68d6a",
@@ -63328,7 +63410,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/4b198db3d8eb9c9c83d48ee866e520a914e68d6a"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/production/ProductionScheduler.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/production/ProductionScheduler.java",
             "mode": "100644",
             "type": "blob",
             "sha": "727ab0d3eb552c1b089eb11d68b4cda3759071ec",
@@ -63336,7 +63418,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/727ab0d3eb552c1b089eb11d68b4cda3759071ec"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/production/ProductionShortfall.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/production/ProductionShortfall.java",
             "mode": "100644",
             "type": "blob",
             "sha": "b68d29ecc4124ced484d60d2c662944e6edc94b5",
@@ -63344,7 +63426,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/b68d29ecc4124ced484d60d2c662944e6edc94b5"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/production/RecipeCatalog.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/production/RecipeCatalog.java",
             "mode": "100644",
             "type": "blob",
             "sha": "309acb2860c0537677481e8a27d09f601bb4b320",
@@ -63352,14 +63434,14 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/309acb2860c0537677481e8a27d09f601bb4b320"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/trade",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/trade",
             "mode": "040000",
             "type": "tree",
             "sha": "b4200e9abafe46c3443dccc62115430f872665fa",
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/b4200e9abafe46c3443dccc62115430f872665fa"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/trade/BarterMarket.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/trade/BarterMarket.java",
             "mode": "100644",
             "type": "blob",
             "sha": "a8b1345cd4b12960440f3465ab98d385a9667ccf",
@@ -63367,7 +63449,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/a8b1345cd4b12960440f3465ab98d385a9667ccf"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/trade/TradeClearing.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/trade/TradeClearing.java",
             "mode": "100644",
             "type": "blob",
             "sha": "5c5d643023df9605b2bd04f65b0228a09b90022e",
@@ -63375,7 +63457,7 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/5c5d643023df9605b2bd04f65b0228a09b90022e"
           },
           {
-            "path": "src/main/java/io/github/xalzeroph/livingvillages/trade/TradeOffer.java",
+            "path": "core/src/main/java/io/github/xalzeroph/livingvillages/trade/TradeOffer.java",
             "mode": "100644",
             "type": "blob",
             "sha": "99d06f76a3dadefd77b465a8cebe3ca8593e0d80",
@@ -63383,19 +63465,399 @@
             "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/99d06f76a3dadefd77b465a8cebe3ca8593e0d80"
           },
           {
-            "path": "tools",
+            "path": "docs",
             "mode": "040000",
             "type": "tree",
-            "sha": "14da9c21b57c520490a3d495cd4c339632b8c609",
-            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/14da9c21b57c520490a3d495cd4c339632b8c609"
+            "sha": "8380442eb12383982fe23eb6368b4deadf6423fb",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/8380442eb12383982fe23eb6368b4deadf6423fb"
           },
           {
-            "path": "tools/build.py",
+            "path": "docs/checkpoints.md",
             "mode": "100644",
             "type": "blob",
-            "sha": "337bbd0f02155f5d50024501ba92dbdc05bd58da",
-            "size": 1446,
-            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/337bbd0f02155f5d50024501ba92dbdc05bd58da"
+            "sha": "e20220e0c55e862dde9c409da95867c23fb9631c",
+            "size": 1268,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/e20220e0c55e862dde9c409da95867c23fb9631c"
+          },
+          {
+            "path": "fabric",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4617979cc2a7c3eb2eae14b413cf878c49346b27",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/4617979cc2a7c3eb2eae14b413cf878c49346b27"
+          },
+          {
+            "path": "fabric/build.gradle",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "809090a54a01e9ed08b4d59a2910b0325eef45b5",
+            "size": 785,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/809090a54a01e9ed08b4d59a2910b0325eef45b5"
+          },
+          {
+            "path": "fabric/src",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f9841c72aaff3bb139f977d47f43bfca442dc335",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/f9841c72aaff3bb139f977d47f43bfca442dc335"
+          },
+          {
+            "path": "fabric/src/main",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b2b863ff4e31df383b2010ab2cddd46983eb7ec",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/5b2b863ff4e31df383b2010ab2cddd46983eb7ec"
+          },
+          {
+            "path": "fabric/src/main/java",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b207dca5bb10211c13b10e04d2e13a4ed0c7a556",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/b207dca5bb10211c13b10e04d2e13a4ed0c7a556"
+          },
+          {
+            "path": "fabric/src/main/java/io",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "43c7246ae78637c560f6d30bb464bdd5b3165a4a",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/43c7246ae78637c560f6d30bb464bdd5b3165a4a"
+          },
+          {
+            "path": "fabric/src/main/java/io/github",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b5443c1bc015c546d61ef291d94aa229a0a04ae1",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/b5443c1bc015c546d61ef291d94aa229a0a04ae1"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "aa6411f6aa3c921d93fbceeb8225a76929db2a01",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/aa6411f6aa3c921d93fbceeb8225a76929db2a01"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9a9d2f8a3d473b7c458107e1418a52375bc96c82",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/9a9d2f8a3d473b7c458107e1418a52375bc96c82"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3b9218ad45f617d1983ec1bc5a26a13b7ba91e34",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/3b9218ad45f617d1983ec1bc5a26a13b7ba91e34"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/LivingVillagesMod.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "20a6116d1bf6f473c4b2413efe81813c26c64d05",
+            "size": 18503,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/20a6116d1bf6f473c4b2413efe81813c26c64d05"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/PopulationCensus.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "74e0ec47ed26cd5535c3e7117222d9d64640aa60",
+            "size": 1632,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/74e0ec47ed26cd5535c3e7117222d9d64640aa60"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementBulkDepositCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "239aca736c10bd38e76181f019715fb8b7f816c6",
+            "size": 3518,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/239aca736c10bd38e76181f019715fb8b7f816c6"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementBulkWithdrawalCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1f8f9951b45f3ad6ad59c65a377605e7d0609bb4",
+            "size": 3529,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/1f8f9951b45f3ad6ad59c65a377605e7d0609bb4"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementCensusAllCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f1293216b7e1393516745836d55d1b36d47541a1",
+            "size": 2768,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/f1293216b7e1393516745836d55d1b36d47541a1"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementCensusComparisonCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a80cb927f6c9a16d499a1f97aa3b87ba261bb1ae",
+            "size": 4480,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/a80cb927f6c9a16d499a1f97aa3b87ba261bb1ae"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementChestDepositCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "064e52095b769f005a176ecf76eea61ea3662518",
+            "size": 4186,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/064e52095b769f005a176ecf76eea61ea3662518"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementChestWithdrawalCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "59d7ee46ca39e241c3fe7abaacc5f991e23849b3",
+            "size": 6113,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/59d7ee46ca39e241c3fe7abaacc5f991e23849b3"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementDashboardCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a948c1ef14081ce9e6cb72d868145aa467ee1bfa",
+            "size": 3546,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/a948c1ef14081ce9e6cb72d868145aa467ee1bfa"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementDimensionCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "171f6dec3d5546f9f0972955286220fb61ea5596",
+            "size": 2591,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/171f6dec3d5546f9f0972955286220fb61ea5596"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementDistanceCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4bc0f636399a9696d408b1feb20ac84085c38354",
+            "size": 2754,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/4bc0f636399a9696d408b1feb20ac84085c38354"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementHomeCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2c874d257944a5b4eb5b34fc7bc7b477ea91c072",
+            "size": 6346,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/2c874d257944a5b4eb5b34fc7bc7b477ea91c072"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementInsightsCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5f5696f6daf19e3e9cc8b1b19c9e073778331ae7",
+            "size": 6801,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/5f5696f6daf19e3e9cc8b1b19c9e073778331ae7"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementNearestCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "89a01a6d8790cf3789fbe905df51827d74a1a558",
+            "size": 2146,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/89a01a6d8790cf3789fbe905df51827d74a1a558"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementPopulationThresholdCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d996cb84f577118eae911a04c160452f11c57154",
+            "size": 3373,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/d996cb84f577118eae911a04c160452f11c57154"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementProfessionCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3dfdfb662b00c12c79b148b5568165a9b238ee07",
+            "size": 4575,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/3dfdfb662b00c12c79b148b5568165a9b238ee07"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementProfessionTotalsCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bdd87137c1ffd1285f10c9200b5f17e66620add6",
+            "size": 3316,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/bdd87137c1ffd1285f10c9200b5f17e66620add6"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementRegistry.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9513c26309910169c6425caa4e84a5854e34e64a",
+            "size": 4679,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/9513c26309910169c6425caa4e84a5854e34e64a"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementSearchCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "51e89e140a1b262cae18667801bf6fdf27d08e2e",
+            "size": 1713,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/51e89e140a1b262cae18667801bf6fdf27d08e2e"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementStockBulkTransferCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4a6c219f2825801b8614af28ca43ab2bd7965716",
+            "size": 2550,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/4a6c219f2825801b8614af28ca43ab2bd7965716"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementStockCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fa5f279532e158b8cd8908376dda2bf7e048b3ff",
+            "size": 11120,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/fa5f279532e158b8cd8908376dda2bf7e048b3ff"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementStockCountCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "166a58c5e8611073106847f096700380dbf5c772",
+            "size": 2148,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/166a58c5e8611073106847f096700380dbf5c772"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementStockKindsCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4326152ae877747cb0aa36bfeea96da8203dee9f",
+            "size": 1709,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/4326152ae877747cb0aa36bfeea96da8203dee9f"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementStockOverviewCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c1212700a458ea8fadbf4d72baac8e8fc618fa8d",
+            "size": 6715,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/c1212700a458ea8fadbf4d72baac8e8fc618fa8d"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementStockRankingCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "068021b00c1fb78bda3799611be26e09c678b0c9",
+            "size": 1781,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/068021b00c1fb78bda3799611be26e09c678b0c9"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementStockThresholdCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f24e5662d8a27dfe07aae9e5046189676f141f7f",
+            "size": 2691,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/f24e5662d8a27dfe07aae9e5046189676f141f7f"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementStockTransactions.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cbb71fb2ffb7697a3807d46779e4565e47a2d25d",
+            "size": 1702,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/cbb71fb2ffb7697a3807d46779e4565e47a2d25d"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementStockTransferCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c6e54f5ca0c2c5346ca0e7eb8c3713a1e6a79a7c",
+            "size": 3436,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/c6e54f5ca0c2c5346ca0e7eb8c3713a1e6a79a7c"
+          },
+          {
+            "path": "fabric/src/main/java/io/github/xalzeroph/livingvillages/fabric/SettlementSurveyCommands.java",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5e0fa7bf3c577a73184f2f05c4641626b23179ed",
+            "size": 6078,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/5e0fa7bf3c577a73184f2f05c4641626b23179ed"
+          },
+          {
+            "path": "fabric/src/main/resources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3186aa2ad8fa2a2fa84425c6fc80fa5e8218f3ab",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/3186aa2ad8fa2a2fa84425c6fc80fa5e8218f3ab"
+          },
+          {
+            "path": "fabric/src/main/resources/fabric.mod.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a530516669b672048e72a208fce638d8805f7841",
+            "size": 452,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/a530516669b672048e72a208fce638d8805f7841"
+          },
+          {
+            "path": "gradle.properties",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7dcc55af31b500de50a6273794bf2343e57a2284",
+            "size": 93,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/7dcc55af31b500de50a6273794bf2343e57a2284"
+          },
+          {
+            "path": "gradle",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b6471cc9e7e509e4e3100eef37284121b74adaa8",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/b6471cc9e7e509e4e3100eef37284121b74adaa8"
+          },
+          {
+            "path": "gradle/wrapper",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "837b886909c87029d37ccf329983838f0612ddf0",
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/trees/837b886909c87029d37ccf329983838f0612ddf0"
+          },
+          {
+            "path": "gradle/wrapper/gradle-wrapper.jar",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5097068a8d375f5bf0d15693fb5b3615c972a801",
+            "size": 47623,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/5097068a8d375f5bf0d15693fb5b3615c972a801"
+          },
+          {
+            "path": "gradle/wrapper/gradle-wrapper.properties",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1eca32e7b4b33bc173e6b75ef5871dfd705b190e",
+            "size": 368,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/1eca32e7b4b33bc173e6b75ef5871dfd705b190e"
+          },
+          {
+            "path": "gradlew",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "249efbb032ce46a80c687c0723eb172e85f6a136",
+            "size": 8656,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/249efbb032ce46a80c687c0723eb172e85f6a136"
+          },
+          {
+            "path": "gradlew.bat",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3185a43f78fabec15ca99b0ca6bf1e666218d5ca",
+            "size": 4776,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/3185a43f78fabec15ca99b0ca6bf1e666218d5ca"
+          },
+          {
+            "path": "settings.gradle",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "536d6036ef8caaa5c2f21731ab7004a9fbdacefe",
+            "size": 191,
+            "url": "https://api.github.com/repos/Xalzeroph/LivingVillages/git/blobs/536d6036ef8caaa5c2f21731ab7004a9fbdacefe"
           }
         ],
         "truncated": false
