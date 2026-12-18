@@ -2,13 +2,13 @@
   "contract": "profile-change-graph-v1",
   "domains": {
     "identity": {
-      "hash": "a73547c7a895821180683b62bac907a93b222de8a274d26ec831d4902291ae23",
+      "hash": "3a5429e7a0e6c31a624835ecf72840b4d5269e1030aafdc4f4a506f695b47bca",
       "previousHash": "a73547c7a895821180683b62bac907a93b222de8a274d26ec831d4902291ae23",
-      "changed": false
+      "changed": true
     },
     "portfolio": {
-      "hash": "a5282c6fc100c5c7ed52558f053cd9e9a50b7a3bd0a20598d5760db01e35440f",
-      "previousHash": "e7f05ac7b19632b707a4fd5aa8c82154160341b66ea56afb733050ff9cf2a061",
+      "hash": "d2c97ca6dc520204efad80a3ec8122d4e7a5a2b1345432ba3d07ca3b5f8dd11b",
+      "previousHash": "a5282c6fc100c5c7ed52558f053cd9e9a50b7a3bd0a20598d5760db01e35440f",
       "changed": true
     },
     "research": {
@@ -17,13 +17,13 @@
       "changed": false
     },
     "openSource": {
-      "hash": "df9acf3c80150ea7b18e8b8e4495e1e5341f5c78585c8c85a79b2fb94cbde718",
-      "previousHash": "8c6ca62ee1381560af827f75c243359925feacd75b60bdc279f893c57d991da6",
+      "hash": "788e49fd21ad2ee2eaf09e7ea9a963700bc59f9cee89bd74ca4d8283860f68ed",
+      "previousHash": "df9acf3c80150ea7b18e8b8e4495e1e5341f5c78585c8c85a79b2fb94cbde718",
       "changed": true
     },
     "activity": {
-      "hash": "b7b89a4a85a9fd6a405612060293fd3ce44e54cd9cc32013b7168c4caeb4cd27",
-      "previousHash": "eeeefbb079add9e55b4325c8a389fd70f6b201aa9f8dee1ef886a77660482261",
+      "hash": "90fc496906a115d63068f9850c7c9044565b942a03b2204f8874d2c001423b47",
+      "previousHash": "b7b89a4a85a9fd6a405612060293fd3ce44e54cd9cc32013b7168c4caeb4cd27",
       "changed": true
     },
     "adoption": {
@@ -37,12 +37,13 @@
       "changed": false
     },
     "navigation": {
-      "hash": "db0191e034caf260a963ccddbfac935eb45a1cd92bde31ed5f90ff4f23843630",
-      "previousHash": "66b79c394defeeb7eccd1e2d400675eb16ab7365dd48f8b459ca093aed4fb5fb",
+      "hash": "ab4ced289b60d0d601c98c74c0e5868f6368cd0d273b794b5fe9aff69559c8cd",
+      "previousHash": "db0191e034caf260a963ccddbfac935eb45a1cd92bde31ed5f90ff4f23843630",
       "changed": true
     }
   },
   "changedDomains": [
+    "identity",
     "portfolio",
     "openSource",
     "activity",
