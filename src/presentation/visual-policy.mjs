@@ -28,12 +28,14 @@ export const PROFILE_NATIVE_LAYOUT = Object.freeze({
   lineBox: 20,
   barWidth: 112,
   surfaceIntrinsicWidth: 1200,
+  cardEdgeHeight: 14,
+  recordEdgeHeight: 6,
   projectionPixels: Object.freeze({ desktop: 76, mobile: 70 }),
 });
 
 export const PROFILE_FRAME_STYLE = Object.freeze({
   panel: Object.freeze({
-    inset: 1.5,
+    inset: 2,
     innerInset: 4,
     cut: 13,
     cornerLength: 34,
@@ -41,12 +43,13 @@ export const PROFILE_FRAME_STYLE = Object.freeze({
     edgeOpacity: 0.47,
     innerOpacity: 0.15,
     cornerOpacity: 0.74,
-    cornerStroke: 2.15,
+    perimeter: 2.55,
+    cornerStroke: 3.4,
     tint: 0.045,
     quiet: 0.09,
   }),
   chapter: Object.freeze({
-    inset: 1.5,
+    inset: 2,
     innerInset: 4.5,
     cut: 15,
     cornerLength: 46,
@@ -54,7 +57,8 @@ export const PROFILE_FRAME_STYLE = Object.freeze({
     edgeOpacity: 0.59,
     innerOpacity: 0.22,
     cornerOpacity: 0.86,
-    cornerStroke: 2.65,
+    perimeter: 3.1,
+    cornerStroke: 3.8,
     tint: 0.095,
     quiet: 0.12,
   }),
@@ -64,7 +68,7 @@ export const PROFILE_FRAME_STYLE = Object.freeze({
 export function frameContour(w, h, role, contact = false) {
   const frame = PROFILE_FRAME_STYLE[role];
   if (!frame) return { inset: 0, cut: 0 };
-  const offset = contact ? frame.stroke / 2 : 0;
+  const offset = contact ? frame.perimeter / 2 : 0;
   const cut = Math.min(frame.cut, h * 0.12, w * 0.045);
   return {
     inset: frame.inset + offset,

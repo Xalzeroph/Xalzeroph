@@ -80,9 +80,9 @@ const record = (title, href, meta = [], description = '', related = [], icon = '
 const groupBoundary = Object.freeze(['<blockquote>\n', '\n</blockquote>']);
 const statusBadge = (label) => (label ? '<code>' + esc(label) + '</code>' : '');
 const inlineCount = (count) => ' · ' + esc(num(count));
-// GitHub sizes native tables intrinsically. An invisible width anchor keeps
-// independent cards aligned without drawing a divider between their contents.
-const surfaceWidth = (align = 'absmiddle', domain = '') => nativeArt(domain ? 'editorial-rule-' + domain : 'resource-width', '', '100%', 1, align);
+// Keep the end rules inside the existing data cells.
+const recordEdge = (domain, align) => nativeArt('editorial-rule-' + domain, '', '100%',
+  PROFILE_NATIVE_LAYOUT.recordEdgeHeight, align);
 const editorialMark = (domain, role = 'branch') => nativeArt(
   'editorial-mark-' + domain + (role === 'branch' ? '' : '-' + role), '',
   PROFILE_NATIVE_LAYOUT.iconSize, PROFILE_NATIVE_LAYOUT.iconSize) + '&#8288;&nbsp;&#8288;';
@@ -140,7 +140,8 @@ function measuredColumn(column, groups, index, domain) {
   return String(Math.ceil(width));
 }
 function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
-  if (!groups.some((g) => g.rows.length)) return '';
+  const populated = groups.filter(g => g.rows.length);
+  if (!populated.length) return '';
   const align = (c) => c.align || 'left';
   const widths = columns.map((c, i) => measuredColumn(c, groups, i, domain));
   // Primer shades even rows. The empty row has no cells or padding.
@@ -156,14 +157,14 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
             '"' +
             (widths[i] ? ' width="' + widths[i] + '"' : '') +
             '>' +
+            (domain ? recordEdge(domain, 'left') : '') +
             (domain && c === columns[0] ? editorialMark(domain) : '') + esc(c.label) +
             '</th>',
         )
         .join('') +
       '</tr></thead>'
     : '';
-  const bodies = groups
-    .filter((g) => g.rows.length)
+  const bodies = populated
     .map(
       (g, index) =>
         '<tbody>\n' +
@@ -175,12 +176,12 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
             nativeIcon(g.icon || 'file') +
             '&nbsp;' +
             g.heading +
-            (index === 0 ? surfaceWidth('right', domain) : '') +
+            (index === 0 ? nativeArt('resource-width', '', '100%', 1, 'right') : '') +
             '</th></tr>\n'
           : '') +
         g.rows
           .map(
-            (row) =>
+            (row, rowIndex) =>
               '<tr>' +
               columns
                 .map(
@@ -192,6 +193,8 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
                     (!header && widths[i] ? ' width="' + widths[i] + '"' : '') +
                     '>' +
                     (row[i] ?? '') +
+                    (header && domain && index === populated.length - 1 && rowIndex === g.rows.length - 1
+                      ? recordEdge(domain, 'right') : '') +
                     '</td>',
                 )
                 .join('') +
@@ -313,7 +316,6 @@ export {
   disclosureFrame,
   groupBoundary,
   statusBadge,
-  surfaceWidth,
   editorialMark,
   editorialHeading,
   nativeTable,

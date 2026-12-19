@@ -592,9 +592,7 @@ export function createBrandRenderer(model, rails) {
       impact: "text.citations-adoption-recognition-community",
       about: "text.profile-mathematics-philosophy",
     };
-    const h = mobile ? 166 : 150,
-      cy = h / 2,
-      r = mobile ? 40 : 46,
+    const r = mobile ? 40 : 46,
       x = w - p - r - 8;
     const title = msg(l, section.message),
       caption = msg(l, captions[section.id]),
@@ -602,8 +600,11 @@ export function createBrandRenderer(model, rails) {
     const titleSize = ty.title + Math.round(ty.title * 0.12),
       left = p + Math.round(ty.number * 1.52),
       available = x - r - left - g.group;
-    const titleY = cy - Math.round(ty.note * 0.36),
-      captionRows = split(caption, available / ty.note, labelUnits);
+    // Leave room for descenders and the lower ornament in every script.
+    const captionRows = split(caption, available / ty.note, labelUnits);
+    const below = ty.note + g.close + (captionRows.length - 1) * g.noteLead + g.group + Math.ceil(ty.note / 4);
+    const h = Math.max(mobile ? 166 : 150, titleSize + g.group + below);
+    const cy = h / 2, titleY = Math.min(cy - Math.round(ty.note * .36), h - below);
     const captionY = titleY + ty.note + g.close;
     const textEnd = left + g.group + Math.max(
       labelUnits(title) * titleSize,

@@ -32,7 +32,6 @@ export function colonyLifeArt(l, theme, life) {
     { w, p, t, ty, g, inner } = d;
   const L = (key, params) => msg(l, key, params);
   const heading = L("text.a-little-life-unfolding");
-  const palette = portraitGeometry.palette;
   const titleSize = ty.heading,
     bodySize = ty.label;
   let y = p + titleSize,
@@ -116,24 +115,8 @@ export function colonyLifeArt(l, theme, life) {
     b += line(p, y, w - p, y, t.line, 1, 0.32);
     note(L("text.a-place-is-waiting-for-the-first-visitor"));
   }
-  const h = Math.ceil(y + p),
-    inset = g.fine / 2;
-  const frame =
-    '<defs>' + surfaceGradient('colony-paper', t.surface) + '</defs>' +
-    '<rect data-frame-role="colony" x="' +
-    inset +
-    '" y="' +
-    inset +
-    '" width="' +
-    (w - 2 * inset) +
-    '" height="' +
-    (h - 2 * inset) +
-    '" rx="' +
-    g.section +
-    '" fill="url(#colony-paper)" stroke="' +
-    palette.body +
-    '" stroke-opacity=".58" stroke-width="1.5"/>';
-  return svg(w, h, L("text.colony-life"), resourceGlyphDefs + frame + b);
+  const h = Math.ceil(y + p);
+  return svg(w, h, L("text.colony-life"), resourceGlyphDefs + colonyRim(d, h) + b);
 }
 
 const portrait = readFileSync(
@@ -287,6 +270,18 @@ function colonyTheme(theme, mobile) {
     },
   };
 }
+// Rounded amber enamel with mirrored leaf sprays inside the free margin.
+function colonyRim({ w, g, t }, h) {
+  const a = g.fine / 2, r = g.section;
+  const spray = `<path d="M0 0Q16 0 22 11Q5 11 0 0M24 11Q34 1 45 3Q37 14 24 11" fill="${t.pigment.body}" stroke="${t.accent}"/>` +
+    dot(52, 6, 2.8, t.accent) + dot(60, 6, 1.6, t.line);
+  let rim = '<defs>' + surfaceGradient('colony-paper', t.surface) + '</defs>' +
+    `<rect data-frame-role="colony" x="${a}" y="${a}" width="${w-2*a}" height="${h-2*a}" rx="${r}" fill="url(#colony-paper)" stroke="${t.accent}" stroke-width="2.8"/>` +
+    `<rect x="${3*a}" y="${3*a}" width="${w-6*a}" height="${h-6*a}" rx="${r-2*a}" fill="none" stroke="${t.line}" stroke-width="1.4" opacity=".74"/>`;
+  for (const dir of [1, -1])
+    rim += `<g transform="translate(${dir > 0 ? r : w-r} ${dir > 0 ? a : h-a}) scale(${dir} ${dir})">${spray}</g>`;
+  return rim;
+}
 // A single organic enclosure: rounded perimeter, warm diffuse habitat
 // light and a ground plane derived from the actual portrait bounds.
 function colonyFrame(d, h, p) {
@@ -301,8 +296,7 @@ function colonyFrame(d, h, p) {
     cy = (p.y + p.h * 0.47) / h,
     rx = (p.w + g.gutter * 2) / w;
   return (
-    '<defs>' + surfaceGradient('colony-paper', t.surface) +
-    '<radialGradient id="colony-warmth" cx="' +
+    colonyRim(d, h) + '<defs><radialGradient id="colony-warmth" cx="' +
     fmt(cx) +
     '" cy="' +
     fmt(cy) +
@@ -318,28 +312,11 @@ function colonyFrame(d, h, p) {
     t.pigment.light +
     '" stop-opacity=".14"/><stop offset="1" stop-color="' +
     t.pigment.light +
-    '" stop-opacity="0"/></radialGradient><linearGradient id="colony-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' +
-    t.pigment.light +
-    '" stop-opacity=".72"/><stop offset=".55" stop-color="' +
-    t.pigment.body +
-    '" stop-opacity=".38"/><stop offset="1" stop-color="' +
-    t.pigment.shadow +
-    '" stop-opacity=".58"/></linearGradient><radialGradient id="colony-shadow"><stop stop-color="' +
+    '" stop-opacity="0"/></radialGradient><radialGradient id="colony-shadow"><stop stop-color="' +
     t.pigment.shadow +
     '" stop-opacity=".32"/><stop offset="1" stop-color="' +
     t.pigment.shadow +
     '" stop-opacity="0"/></radialGradient></defs>' +
-    '<rect data-frame-role="colony" x="' +
-    x +
-    '" y="' +
-    y +
-    '" width="' +
-    W +
-    '" height="' +
-    H +
-    '" rx="' +
-    r +
-    '" fill="url(#colony-paper)" stroke="url(#colony-edge)" stroke-width="1.5"/>' +
     '<rect x="' +
     x +
     '" y="' +
@@ -417,8 +394,8 @@ export function traceCardLayout(l, theme, mobile, s) {
       '" stroke="' +
       ink +
       '" stroke-opacity="' +
-      (primary ? 0.75 : 0.38) +
-      '" fill="none" stroke-width="1.4"/>';
+      (primary ? .94 : .72) +
+      '" fill="none" stroke-width="2"/>';
     if (primary) {
       const iy = y + h / 2 - icon / 2;
       art += octicon('comment', tx, iy, icon, ink);

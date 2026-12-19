@@ -89,8 +89,9 @@ export function createIdentityRails(I) {
       '" rx="' +
       rail.radius +
       '" fill="url(#brand-paper)" stroke="' +
-      t.line +
-      '" stroke-opacity=".32"/>';
+      accent +
+      '" stroke-width="1.35" stroke-opacity=".72"/>' +
+      `<path d="M3 10V8Q3 3 8 3H17M${w-17} ${h-3}h9q5 0 5 -5v-2" fill="none" stroke="${accent}" opacity=".64"/>`;
     b += brandMark(v.artwork, rail.padding, y, size, accent);
     b += text(labelX, baseline, v.label, rail.fontSize, t.ink, { weight: 600 });
     return svg(w, h, v.label, b);
@@ -112,7 +113,7 @@ export function createIdentityRails(I) {
       ...(language ? { length: textWidth, lengthAdjust: 'spacing' } : {}),
     });
     b += line(language ? labelX : 4, h - 1, language ? labelX + textWidth : w - 4, h - 1,
-      active ? t.accent : t.line, active ? 1.5 : 0.6, active ? 1 : 0.45);
+      t.edge ?? t.accent, active ? 2 : 1.2, active ? 1 : .73);
     return svg(w, h, label, b);
   }
   const navigationPicture = (locale, id, label, href, active = false, language = false) => {

@@ -92,7 +92,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     );
   surface(signatures.brand, 'identity-meaning', null,
     (_locale, theme, mobile) => identity.identityMeaning(theme, mobile),
-    null, null, null, false);
+    'identity', null, null, false);
   for (const [i, node] of topologyNodes.entries())
     surface(signatures.panels,
       'source-topology-{locale}-' + (i + 1),

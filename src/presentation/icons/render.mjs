@@ -1,5 +1,5 @@
 import { iconTone, nativeIconKey, octiconPaths, resolveIcon } from './semantics.mjs';
-import { fmt, svg, nativePalette, domainTheme, line, dot, editorialMaterial } from '../svg/primitives.mjs';
+import { fmt, svg, nativePalette, domainTheme, nativeEdge, line, dot, editorialMaterial } from '../svg/primitives.mjs';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 
@@ -31,26 +31,22 @@ export function* nativeIconAssets(theme) {
     ];
   for (const domain of editorialDomains) {
     const t = domainTheme(theme, domain);
-    const width = PROFILE_NATIVE_LAYOUT.surfaceIntrinsicWidth;
-    const [ink, foil] = t.surface;
-    const rule = `<defs><linearGradient id="metal-rule"><stop stop-color="${ink}" stop-opacity=".12"/>` +
-      `<stop offset=".46" stop-color="${ink}" stop-opacity=".04"/><stop offset=".91" stop-color="${foil}" stop-opacity=".46"/>` +
-      `<stop offset="1" stop-color="${foil}" stop-opacity=".12"/></linearGradient></defs>` +
-      `<path d="M0 .5H${width}" stroke="url(#metal-rule)"/>`;
-    yield ['editorial-rule-' + domain + '-' + theme + '.svg', ['rule', t, width], () => svg(width, 1, '', rule)];
+    const h = PROFILE_NATIVE_LAYOUT.recordEdgeHeight;
+    yield ['editorial-rule-' + domain + '-' + theme + '.svg', ['rule', t, iconSize, h],
+      () => nativeEdge(t, iconSize * 4, h, 'record')];
     const u = iconSize / 16, m = editorialMaterial;
-    const body = line(3*u, 13*u, 3*u, 3*u, t.accent, m.stroke*u, m.cornerOpacity) +
-      line(3*u, 3*u, 12*u, 3*u, t.accent, m.stroke*u, m.cornerOpacity) +
-      line(6*u, 6*u, 13*u, 6*u, t.line, m.stroke*u/2, m.edgeOpacity) +
-      dot(10*u, 11*u, m.inset*u, t.alt, m.cornerOpacity);
+    const body = line(3*u, 13*u, 3*u, 3*u, t.edge, m.stroke*u*1.45, 1) +
+      line(3*u, 3*u, 12*u, 3*u, t.edge, m.stroke*u*1.45, 1) +
+      line(6*u, 6*u, 13*u, 6*u, t.alt, m.stroke*u, m.cornerOpacity) +
+      dot(10*u, 11*u, m.inset*u, t.edge, 1);
     yield ['editorial-mark-' + domain + '-' + theme + '.svg', ['mark', t, iconSize], () => svg(iconSize, iconSize, '', body)];
     // A small, shared vocabulary for structural roles, not a glyph table for
     // individual headings. Native disclosure markers remain stateful.
     for (const [role, glyph] of Object.entries({catalog:'book', analytics:'graph', records:'clock'})) {
       yield [
         'editorial-mark-' + domain + '-' + role + '-' + theme + '.svg',
-        ['glyph', octiconPaths[glyph], iconSize, t.accent],
-        () => svg(iconSize, iconSize, '', octicon(glyph, 0, 0, iconSize, t.accent)),
+        ['glyph', octiconPaths[glyph], iconSize, t.edge],
+        () => svg(iconSize, iconSize, '', octicon(glyph, 0, 0, iconSize, t.edge)),
       ];
     }
   }

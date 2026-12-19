@@ -34,6 +34,31 @@ const surfaceInks = {
   impact: ['#cfa03e', '#769dc7'],
   identity: ['#9685c9', '#65a5bb'],
 };
+// Pairs are ordered for legibility on white and graphite respectively.
+// The metal of a frame is independent from the colour keys of its chart.
+const frames = {
+  systems: { light: '#316693', dark: '#88c4f5',
+    ornament: 'M0 0H12L16 4H29L33 0H42M6 4H10M18 0H24',
+    corner: 'M0 5H9L14 10H38' },
+  knowledge: { light: '#925433', dark: '#ecc389',
+    ornament: 'M0 0Q10 0 17 4Q29 -3 42 0M7 4L17 7L30 4',
+    corner: 'M0 5Q16 2 21 11Q26 2 42 5M5 10L21 14L37 10' },
+  relations: { light: '#197664', dark: '#75d5bd',
+    ornament: 'M0 0C11 -12 18 12 30 0Q36 -6 44 0M0 0C11 12 18 -12 30 0Q36 6 44 0',
+    corner: 'M0 5C13 5 14 16 24 10S33 5 42 10M0 5Q9 15 19 7T42 10' },
+  impact: { light: '#986313', dark: '#f4cc70',
+    ornament: 'M0 0H9M12 -3L16 0L12 3L8 0ZM18 0H25M28 -2L31 0L28 2L25 0ZM34 0H44',
+    corner: 'M0 5H8L13 10L18 5L23 10L28 5H38M13 10L18 15L23 10M18 2V0' },
+  identity: { light: '#6954a0', dark: '#c0acf8',
+    ornament: 'M0 0C15 -10 32 7 19 4S21 -8 43 0M0 0Q20 8 37 0',
+    corner: 'M0 5C14 5 12 17 23 11S16 3 19 10S37 10 42 10' },
+  evolution: { light: '#336d78', dark: '#8bd0db',
+    ornament: 'M0 0H11L16 -4V4L21 0H30L33 -3V3L36 0H45',
+    corner: 'M0 5H10V9H20V5H30V10H42' },
+  health: { light: '#357552', dark: '#84d7a1',
+    ornament: 'M0 0H10L14 -3L18 4L23 -5L28 2L31 0H44',
+    corner: 'M0 5H12L17 12L23 3L28 10H42' },
+};
 const worksColors = { dark: ['#c6ac93', '#a7b9bb'], light: ['#90694b', '#637e80'] };
 const domainColors = {
   identity: { dark: ['#c4c8ce', '#aab9b4'], light: ['#646b75', '#526f68'] },
@@ -49,6 +74,7 @@ function domainTheme(theme, domain) {
   return pair ? {
     ...themes[theme], accent: pair[0], alt: pair[1], tertiary: pair[2] ?? themes[theme].muted,
     surface: surfaceInks[domain] ?? pair,
+    edge: frames[domain][theme], ornament: frames[domain].ornament, corner: frames[domain].corner,
   } : themes[theme];
 }
 const face =
@@ -412,81 +438,54 @@ function engraving(w, h, [ink, foil], chapter) {
     (meridians ? `<path d="${meridians}" opacity=".62"/>` : '') + '</g>' + star;
 }
 
-// Shared perimeter grammar. Relief and accents stay inside the existing
-// margin and do not obscure data, change chart dimensions, or add body gaps.
+// Each engraving is a half-pattern, reflected around a two-tone lozenge.
+// The same drawing fits a card, a chapter crown or a vertical chart spine.
+function cartouche(t, x, y, scale = 1, angle = 0) {
+  const wing = `<path d="${t.ornament}" stroke="${t.edge}" stroke-width="1.35"/>`;
+  return `<g transform="translate(${fmt(x)} ${fmt(y)}) rotate(${angle}) scale(${scale})" fill="none" stroke-linejoin="round">` +
+    wing + '<g transform="scale(-1 1)">' + wing + '</g>' +
+    `<path d="M-9 0L0 -5L9 0L0 5Z" fill="${t.edge}"/><path d="M-5 0L0 -2.6L5 0L0 2.6Z" fill="${t.surface[1]}"/></g>`;
+}
+
+function edgeGradient(id, t) {
+  const stop = (x, c) => `<stop offset="${x}" stop-color="${c}"/>`;
+  return `<linearGradient id="${id}">` + stop(0, t.edge) + stop(.24, t.accent) +
+    stop(.5, t.edge) + stop(.76, t.alt) + stop(1, t.edge) + '</linearGradient>';
+}
+
+// Native text reflows freely between two independent rails. Their heights
+// are fixed by the HTML image box. Only the long axis stretches.
+function nativeEdge(t, w, h, side) {
+  const stretch = body => svg(w, h, '', body).replace(' role="img"', ' preserveAspectRatio="none" role="img"');
+  if (side === 'record')
+    return stretch(`<path d="M0 3H${w}" stroke="${t.edge}" stroke-width="2" opacity=".85"/><path fill="${t.accent}" d="M0 0L5 3L0 6ZM${w} 0l-5 3l5 3Z"/>`);
+  const top = side === 'top';
+  const cap = `<path d="M2 13V7L13 2H${w/2-89}L${w/2-76} 6H${w/2-62}M${w-2} 13V7L${w-13} 2H${w/2+89}L${w/2+76} 6H${w/2+62}" stroke="url(#rim)" stroke-width="${top ? 2.5 : 1.9}"/>`;
+  const tip = `<path fill="${t.edge}" d="M0 13V6L12 .6H116L99 4H15Z"/>` +
+    `<path d="M13 11L24 6H77M120 6H193" stroke="${t.alt}" stroke-width="1.2"/>` +
+    `<path d="M85 6L94 3L103 6L94 9Z" fill="${top ? t.surface[1] : t.accent}" stroke="${t.edge}" stroke-width=".8"/>`;
+  const body = '<defs>' + edgeGradient('rim', t) + '</defs><g fill="none" stroke-linejoin="round"' +
+    (side === 'bottom' ? ` transform="translate(0 ${h}) scale(1 -1)"` : '') + '>' + cap +
+    tip + `<g transform="translate(${w} 0) scale(-1 1)">${tip}</g>` +
+      (top ? cartouche(t, w/2, 6, '1.65 1') :
+        `<path d="M${w/2-62} 6h44l18 -5l18 5h44" stroke="${t.edge}" stroke-width="1.6"/>` +
+        `<path d="M${w/2-8} 6l8 -3l8 3l-8 3Z" fill="${t.accent}"/>`) + '</g>';
+  return stretch(body);
+}
+
 function surfaceFrame(w, h, t, { chapter, depth = 0 } = {}) {
-  const role = chapter ? 'chapter' : 'panel';
-  const F = PROFILE_FRAME_STYLE[role],
-    { inset, cut } = frameContour(w, h, role),
-    x = inset,
-    y = inset,
-    X = w - inset,
-    Y = h - inset;
-  const id = 'frame-' + role,
-    inner = inset + F.innerInset,
-    ic = Math.max(2, cut - F.innerInset * 0.5);
-  const cap = Math.min(F.cornerLength, w * 0.13, h * 0.25),
-    edge = F.stroke;
-  const corners = [
-    'M' +
-      fmt(x) +
-      ' ' +
-      fmt(y + cap) +
-      'V' +
-      fmt(y + cut) +
-      'L' +
-      fmt(x + cut) +
-      ' ' +
-      fmt(y) +
-      'H' +
-      fmt(x + cap),
-    'M' +
-      fmt(X - cap) +
-      ' ' +
-      fmt(Y) +
-      'H' +
-      fmt(X - cut) +
-      'L' +
-      fmt(X) +
-      ' ' +
-      fmt(Y - cut) +
-      'V' +
-      fmt(Y - cap),
-  ];
-  const outline = frameOutline(x, y, X, Y, cut);
+  const role = chapter ? 'chapter' : 'panel', F = PROFILE_FRAME_STYLE[role];
+  const { inset, cut } = frameContour(w, h, role);
+  const X = w - inset, Y = h - inset, inner = inset + F.innerInset;
+  const cap = Math.min(F.cornerLength, w * .13, h * .25);
+  const outline = frameOutline(inset, inset, X, Y, cut);
   const strength = chapter ? F.quiet / editorialMaterial.quiet : 1 / (1 + depth * F.quiet);
-  const defs =
-    '<defs>' + surfaceGradient(id + '-surface', t.surface, strength) +
-    (chapter ? `<clipPath id="chapter-cut"><path d="${outline}"/></clipPath>` : '') +
-    '<linearGradient id="' + id +
-    '-edge" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="' +
-    t.accent +
-    '" stop-opacity="' +
-    F.edgeOpacity +
-    '"/><stop offset=".50" stop-color="' +
-    t.line +
-    '" stop-opacity="' +
-    F.edgeOpacity * 0.52 +
-    '"/><stop offset="1" stop-color="' +
-    t.alt +
-    '" stop-opacity="' +
-    F.edgeOpacity +
-    '"/></linearGradient></defs>';
-  let b =
-    defs +
-    '<g data-frame-role="' +
-    role +
-    '" aria-hidden="true" fill="none" stroke-linejoin="round">';
-  b +=
-    '<path d="' +
-    outline +
-    '" fill="url(#' +
-    id +
-    '-surface)" stroke="url(#' +
-    id +
-    '-edge)" stroke-width="' +
-    edge +
-    '"/>';
+  const id = 'frame-' + role;
+  let b = '<defs>' + surfaceGradient(id + '-surface', t.surface, strength) +
+    edgeGradient(id + '-rim', t) +
+    (chapter ? `<clipPath id="chapter-cut"><path d="${outline}"/></clipPath>` : '') + '</defs>' +
+    `<g data-frame-role="${role}" aria-hidden="true" fill="none" stroke-linejoin="round">` +
+    `<path d="${outline}" fill="url(#${id}-surface)" stroke="url(#${id}-rim)" stroke-opacity="${chapter ? .98 : .86}" stroke-width="${F.perimeter}"/>`;
   if (chapter) {
     const room = Math.min(w * .48, X - chapter.textEnd);
     if (room > h) {
@@ -494,28 +493,21 @@ function surfaceFrame(w, h, t, { chapter, depth = 0 } = {}) {
         engraving(room, h, t.surface, chapter) + '</g></g>';
     }
   }
-  b +=
-    '<path d="' +
-    frameOutline(inner, inner, w - inner, h - inner, ic) +
-    '" stroke="' +
-    t.line +
-    '" stroke-opacity="' +
-    F.innerOpacity +
-    '" stroke-width=".65"/>';
-  b +=
-    '<path d="' +
-    corners.join(' ') +
-    '" stroke="' +
-    t.accent +
-    '" stroke-opacity="' +
-    F.cornerOpacity +
-    '" stroke-width="' +
-    F.cornerStroke +
-    '" stroke-linecap="round"/>';
-  const q = cap + cut * 0.42;
-  b +=
-    dot(x + q, y, 1.35, t.accent, F.cornerOpacity) +
-    dot(X - q, Y, 1.35, t.alt, F.cornerOpacity * 0.85);
+  const liner = frameOutline(inner, inner, w - inner, h - inner, Math.max(2, cut - F.innerInset * .5));
+  b += `<path d="${liner}" stroke="${t.edge}" stroke-opacity=".45" stroke-width="1.1"/>`;
+  const corner = `<path d="M0 ${fmt(cap)}V${fmt(cut)}L${fmt(cut)} 0H${fmt(cap)}" stroke="${t.edge}" stroke-width="${F.cornerStroke}"/>` +
+    `<path d="M5 ${fmt(cut + 12)}L${fmt(cut + 12)} 5L${fmt(cut + 6)} 5L5 ${fmt(cut + 6)}Z" fill="${t.accent}"/>` +
+    `<path transform="translate(${fmt(cap)} 0)" d="${t.corner}" stroke="${t.alt}" stroke-width="1.5"/>` +
+    dot(cap + 42, 10, 2.5, t.edge);
+  for (const dx of [1, -1]) for (const dy of [1, -1])
+    b += `<g transform="translate(${dx > 0 ? inset : X} ${dy > 0 ? inset : Y}) scale(${dx} ${dy})">${corner}</g>`;
+  // Chart headings can start close to the top. Use only the side gutters there.
+  if (chapter) {
+    for (const y of [inner + 3, h - inner - 3]) b += cartouche(t, w/2, y, 1.4);
+  } else if (h > 2 * (cap + 58)) {
+    const scale = Math.min(1.65, (h - 2 * cap) / 135);
+    for (const x of [inner + 5, w - inner - 5]) b += cartouche(t, x, h/2, fmt(scale), 90);
+  }
   return b + '</g>';
 }
 function panelFrame(content, theme, domain, depth) {
@@ -561,6 +553,7 @@ export {
   reliefBar,
   surfaceGradient,
   engraving,
+  nativeEdge,
   surfaceFrame,
   panelFrame,
 };

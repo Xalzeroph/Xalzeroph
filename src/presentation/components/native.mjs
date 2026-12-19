@@ -18,6 +18,7 @@ import {
   line,
   editorialMaterial,
   engraving,
+  nativeEdge,
   reliefBar,
   split,
   domainTheme,
@@ -38,7 +39,6 @@ import {
   responsiveArt,
   nativeIcon,
   record,
-  surfaceWidth,
   nativeTable,
   recordTable,
   recordList,
@@ -454,6 +454,7 @@ export function createNativeRenderer(model) {
   // margins while keeping the original destination and accessible resource name.
   const resourceTitles = new Map();
   const margins = new Map();
+  const edges = new Map();
   const motifHeight = PROFILE_NATIVE_LAYOUT.resourceTitleIconSize;
   const motifWidth = motifHeight * 6;
   function titleGeometry(v, mobile) {
@@ -530,7 +531,8 @@ export function createNativeRenderer(model) {
         '" rx="' +
         fmt(bh / 2) +
         '" fill="none" stroke="' +
-        p.border +
+        t.edge +
+        '" stroke-opacity=".68' +
         '"/>' +
         fitText(bx + badgeWidth / 2, cy + badgeSize * 0.35, v.state, badgeSize, p.muted, badgeWidth - 2 * gap, {
           weight: 500,
@@ -643,12 +645,20 @@ export function createNativeRenderer(model) {
       : hub
         ? msg(l, workTypes.find((x) => x[0] === v.kind)[1])
         : '';
-    const domain = v.kind === 'contribution' ? 'relations' : 'systems';
+    const domain = v.kind === 'contribution' ? 'relations'
+      : repo || hub ? 'systems' : 'knowledge';
     const pigment = v.language && D.visualModel.languageColorAuthority?.colors?.[v.language];
     const title = resourceHeading(v, state, domain, quoteDepth, pigment);
     const body = v.kind === 'publication' ? academicMarkup(v, l)
       : resourceBody(v, l, links, pigment);
-    return [title, body, surfaceWidth('right', domain)].filter(Boolean).join('\n');
+    // Full-width floats avoid introducing a text baseline or a table row.
+    const rim = (side) => {
+      const material = { domain, side, pigment: side === 'top' ? pigment : null };
+      const key = 'edge-' + hash(material).slice(0, 16);
+      edges.set(key, material);
+      return nativeArt(key, '', '100%', PROFILE_NATIVE_LAYOUT.cardEdgeHeight, side === 'top' ? 'left' : 'right');
+    };
+    return [rim('top'), title, body, rim('bottom')].filter(Boolean).join('\n');
   }
   function resourceBody(v, l, links, pigment) {
     const t = (key) => msg(l, key), repo = isRepo(v), hub = isHubWork(v);
@@ -889,6 +899,12 @@ export function createNativeRenderer(model) {
           ['title', v, octicon(v.glyph, 0, 0, 16, ''), theme, mobile],
           () => resourceTitleArt(v, theme, mobile),
         ];
+    const { surfaceIntrinsicWidth: w, cardEdgeHeight: h } = PROFILE_NATIVE_LAYOUT;
+    for (const [key, { domain, side, pigment }] of edges) {
+      const t = domainTheme(theme, domain);
+      if (pigment) t.surface = [t.surface[0], pigment];
+      yield [key + '-' + theme + '.svg', ['edge', t, w, h, side], () => nativeEdge(t, w, h, side)];
+    }
     yield [
       'resource-width-' + theme + '.svg',
       ['spacer', PROFILE_NATIVE_LAYOUT.surfaceIntrinsicWidth],
