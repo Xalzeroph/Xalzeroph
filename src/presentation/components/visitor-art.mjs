@@ -11,7 +11,7 @@ import { traceEntries, traceBands } from './visitor-markup.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import {
   design,
-  editorialMaterial,
+  surfaceGradient,
   text,
   svg,
   line,
@@ -119,6 +119,7 @@ export function colonyLifeArt(l, theme, life) {
   const h = Math.ceil(y + p),
     inset = g.fine / 2;
   const frame =
+    '<defs>' + surfaceGradient('colony-paper', t.surface) + '</defs>' +
     '<rect data-frame-role="colony" x="' +
     inset +
     '" y="' +
@@ -129,9 +130,7 @@ export function colonyLifeArt(l, theme, life) {
     (h - 2 * inset) +
     '" rx="' +
     g.section +
-    '" fill="' +
-    t.pigment.surface +
-    '" fill-opacity="' + editorialMaterial.quiet + '" stroke="' +
+    '" fill="url(#colony-paper)" stroke="' +
     palette.body +
     '" stroke-opacity=".58" stroke-width="1.5"/>';
   return svg(w, h, L("text.colony-life"), resourceGlyphDefs + frame + b);
@@ -283,7 +282,8 @@ function colonyTheme(theme, mobile) {
       accent: blend(base.ink, dark ? p.light : p.shadow, dark ? 0.77 : 0.66),
       line: p.body,
       quiet: blend(base.quiet, p.body, 0.16),
-      pigment: { ...p, surface: dark ? p.light : p.shadow },
+      pigment: p,
+      surface: [dark ? p.light : p.shadow, p.body],
     },
   };
 }
@@ -301,7 +301,8 @@ function colonyFrame(d, h, p) {
     cy = (p.y + p.h * 0.47) / h,
     rx = (p.w + g.gutter * 2) / w;
   return (
-    '<defs><radialGradient id="colony-warmth" cx="' +
+    '<defs>' + surfaceGradient('colony-paper', t.surface) +
+    '<radialGradient id="colony-warmth" cx="' +
     fmt(cx) +
     '" cy="' +
     fmt(cy) +
@@ -338,9 +339,7 @@ function colonyFrame(d, h, p) {
     H +
     '" rx="' +
     r +
-    '" fill="' +
-    t.pigment.surface +
-    '" fill-opacity="' + editorialMaterial.quiet + '" stroke="url(#colony-edge)" stroke-width="1.5"/>' +
+    '" fill="url(#colony-paper)" stroke="url(#colony-edge)" stroke-width="1.5"/>' +
     '<rect x="' +
     x +
     '" y="' +
@@ -403,7 +402,7 @@ export function traceCardLayout(l, theme, mobile, s) {
       baseline = y + (h + fs * 0.71) / 2;
     const content = labelUnits(label) * fs + (primary ? icon + pad : 0);
     let tx = left + (bw - content) / 2;
-    let art = rect(left + 1, y + 1, bw - 2, h - 2, t.pigment.light, primary ? 0.15 : 0.05, g.close);
+    let art = rect(left + 1, y + 1, bw - 2, h - 2, t.surface[0], primary ? 0.12 : 0.04, g.close);
     art +=
       '<rect x="' +
       fmt(left + 1) +

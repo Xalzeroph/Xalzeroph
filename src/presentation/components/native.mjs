@@ -17,7 +17,7 @@ import {
   dot,
   line,
   editorialMaterial,
-  surfaceGradient,
+  engraving,
   reliefBar,
   split,
   domainTheme,
@@ -453,17 +453,19 @@ export function createNativeRenderer(model) {
   // heading wrapper imposes 24px/16px margins; linked inline artwork avoids those
   // margins while keeping the original destination and accessible resource name.
   const resourceTitles = new Map();
-  function resourceTitleArt(v, theme, mobile) {
-    const p = nativePalette[theme],
-      {
-        resourceTitleIconSize: icon,
-        resourceTitleSize: size,
-        resourceTitleLead: lead,
-        resourceTitleGap: gap,
-        resourceTitleBadgeSize: badgeSize,
-      } = PROFILE_NATIVE_LAYOUT;
+  const margins = new Map();
+  const motifHeight = PROFILE_NATIVE_LAYOUT.resourceTitleIconSize;
+  const motifWidth = motifHeight * 6;
+  function titleGeometry(v, mobile) {
+    const {
+      resourceTitleIconSize: icon,
+      resourceTitleSize: size,
+      resourceTitleLead: lead,
+      resourceTitleGap: gap,
+      resourceTitleBadgeSize: badgeSize,
+    } = PROFILE_NATIVE_LAYOUT;
     const max = resourceTitleCapacity(mobile ? 'mobile' : 'desktop', v.quoteDepth),
-      x = icon + 2 * gap,
+      x = icon + gap,
       available = max - x - gap;
     // Allow for browsers substituting bold when the semibold face is absent.
     const advance = size * 1.08;
@@ -475,17 +477,19 @@ export function createNativeRenderer(model) {
       inlineBadge = badgeWidth > 0 && lastWidth + gap + badgeWidth <= available;
     const extraBadge = badgeWidth > 0 && !inlineBadge,
       rows = lines.length + (extraBadge ? 1 : 0),
-      height = Math.ceil(rows * lead + gap);
-    const contentWidth = Math.max(
+      height = Math.ceil(rows * lead);
+    const width = Math.min(max, x + gap + Math.max(
       ...lines.map(lineWidth),
       inlineBadge ? lastWidth + gap + badgeWidth : 0,
       extraBadge ? badgeWidth : 0,
-    );
-    const natural = x + contentWidth + gap;
-    const branch = isRepo(v) && natural + 2 * icon <= max;
-    const width = Math.min(max, natural + (branch ? 2 * icon : 0));
-    const baseline = gap / 2 + lead * 0.74,
-      center = baseline - size * 0.35;
+    ));
+    return { width, height, max, x, lines, lastWidth, badgeWidth, inlineBadge, icon, size, lead, gap, badgeSize };
+  }
+  function resourceTitleArt(v, theme, mobile) {
+    const p = nativePalette[theme];
+    const { width, height, x, lines, lastWidth, badgeWidth, inlineBadge, icon, size, lead, gap, badgeSize } =
+      titleGeometry(v, mobile);
+    const baseline = lead * .74, center = baseline - size * .35;
     const t = domainTheme(theme, v.domain);
     const y = center - icon / 2;
     // A single optical envelope, with a material cut chosen by resource semantics.
@@ -500,23 +504,10 @@ export function createNativeRenderer(model) {
     };
     const contour = cuts[v.kind] || cuts.project;
     const glyphSize = icon - editorialMaterial.inset - editorialMaterial.innerInset;
-    const pigment = v.pigment || t.alt;
-    let body = '<defs>' + surfaceGradient('title-wash', t.accent, pigment) + '</defs>' +
-      rect(0, 0, width, height, 'url(#title-wash)', 1, gap);
-    // A fork opens out, a contribution rejoins the main line.
-    if (branch) {
-      const fork = v.glyph === 'repo-forked', merged = v.kind === 'contribution';
-      const path = fork ? 'M0 6H28 M6 6C14 6 12 -4 20 -4H28'
-        : merged ? 'M0 6H28 M0 -4H8C16 -4 14 6 22 6' : 'M0 6H28 M5 6C13 6 15 -4 23 -4';
-      body += `<g transform="translate(${width - gap - 28} ${fmt(height / 2)})" aria-hidden="true">` +
-        `<path d="${path}" fill="none" stroke="${t.accent}" stroke-opacity="${editorialMaterial.edgeOpacity}"/>` +
-        dot(0, 6, 1.6, t.accent) + dot(28, 6, 1.6, t.accent) +
-        dot(fork ? 28 : merged ? 0 : 23, -4, 2.4, pigment) + '</g>';
-    }
-    body += '<g transform="translate(' + gap + ' ' + fmt(y) + ') scale(' + fmt(icon / 18) +
+    let body = '<g transform="translate(0 ' + fmt(y) + ') scale(' + fmt(icon / 18) +
       ')"><path d="' + contour + '" fill="' + t.accent + '" fill-opacity="' + editorialMaterial.quiet + '" stroke="' +
       t.accent + '" stroke-opacity="' + editorialMaterial.cornerOpacity + '" stroke-width="' + editorialMaterial.stroke / 2 + '" stroke-linejoin="round"/></g>' +
-      octicon(v.glyph, gap + (icon - glyphSize) / 2, center - glyphSize / 2, glyphSize, t.accent);
+      octicon(v.glyph, (icon - glyphSize) / 2, center - glyphSize / 2, glyphSize, t.accent);
     body += lines
       .map((line, i) =>
         text(x, baseline + i * lead, line, size, p.link, { weight: 600 }),
@@ -538,7 +529,7 @@ export function createNativeRenderer(model) {
         fmt(bh - 1) +
         '" rx="' +
         fmt(bh / 2) +
-        '" fill="' + pigment + '" fill-opacity="' + editorialMaterial.tint + '" stroke="' +
+        '" fill="none" stroke="' +
         p.border +
         '"/>' +
         fitText(bx + badgeWidth / 2, cy + badgeSize * 0.35, v.state, badgeSize, p.muted, badgeWidth - 2 * gap, {
@@ -549,12 +540,25 @@ export function createNativeRenderer(model) {
     return svg(width, height, v.label + (v.state ? ' · ' + v.state : ''), body);
   }
   function resourceHeading(v, state, domain, quoteDepth, pigment) {
-    const title = { glyph: resourceIcon(v), label: v.title, state, kind: v.kind, domain, pigment };
+    const title = { glyph: resourceIcon(v), label: v.title, state, kind: v.kind, domain };
     const key = 'resource-title-' + hash(title).slice(0, 16);
     const prior = resourceTitles.get(key);
-    if (!prior || prior.quoteDepth < quoteDepth) resourceTitles.set(key, { ...title, quoteDepth });
+    const layout = { ...title, quoteDepth };
+    if (!prior || prior.quoteDepth < quoteDepth) resourceTitles.set(key, layout);
     const alt = v.title + (state ? ' · ' + state : '');
-    return semanticLink(responsiveArt(key, alt), v.url);
+    // Reserve the entire unmodified title first. Only paint spare space
+    // if the narrow reading width can take it without an extra line.
+    const { max, width, gap, lines, height, lead } = titleGeometry(layout, true);
+    const spare = max - width - gap;
+    const fraction = Math.floor(100 * Math.min(spare / (2 * max), motifWidth / resourceTitleCapacity('desktop', quoteDepth)));
+    let margin = '';
+    if (lines.length === 1 && height === lead && fraction * max / 100 > motifHeight) {
+      const motif = { domain, pigment };
+      const name = 'orbit-' + hash(motif).slice(0, 16);
+      margins.set(name, motif);
+      margin = nativeArt(name, '', fraction + '%', motifHeight, 'right');
+    }
+    return '<div>' + margin + semanticLink(responsiveArt(key, alt), v.url) + '</div>';
   }
   const academicTypes = {
     'conference-paper': "text.conference-paper",
@@ -625,7 +629,7 @@ export function createNativeRenderer(model) {
     ].filter(Boolean).join('\n');
   }
   // Keep the description directly below its heading, even when disclosed.
-  function resourceRows(v, l, links, quoteDepth) {
+  function resourceMarkup(v, l, links, quoteDepth) {
     const t = (key) => msg(l, key),
       repo = isRepo(v),
       hub = isHubWork(v);
@@ -644,10 +648,7 @@ export function createNativeRenderer(model) {
     const title = resourceHeading(v, state, domain, quoteDepth, pigment);
     const body = v.kind === 'publication' ? academicMarkup(v, l)
       : resourceBody(v, l, links, pigment);
-    // Keep title and details in one tbody so GitHub shades the details row
-    // with its native muted background, including dimmed and high contrast.
-    const rule = surfaceWidth('right', domain);
-    return body ? [[title], [body + rule]] : [[title + rule]];
+    return [title, body, surfaceWidth('right', domain)].filter(Boolean).join('\n');
   }
   function resourceBody(v, l, links, pigment) {
     const t = (key) => msg(l, key), repo = isRepo(v), hub = isHubWork(v);
@@ -727,7 +728,7 @@ export function createNativeRenderer(model) {
     if (!items.length) return '';
     return ({quoteDepth}) => items
       .map((v) =>
-        nativeTable(columns, [{ rows: resourceRows(v, l, links(v, l), quoteDepth) }], { header: false }),
+        nativeTable(columns, [{ rows: [[resourceMarkup(v, l, links(v, l), quoteDepth)]] }], { header: false }),
       )
       .join('\n\n');
   }
@@ -875,6 +876,12 @@ export function createNativeRenderer(model) {
     }
     for (const [key, v] of barAssets)
       yield [key + '-' + theme + '.svg', ['bar', v, theme], () => dataBarArt(v, theme)];
+    for (const [key, { domain, pigment }] of margins) {
+      const [ink, foil] = domainTheme(theme, domain).surface;
+      const colors = [ink, pigment || foil];
+      yield [key + '-' + theme + '.svg', ['orbit', colors, motifWidth, motifHeight], () =>
+        svg(motifWidth, motifHeight, '', engraving(motifWidth, motifHeight, colors))];
+    }
     for (const [key, v] of resourceTitles)
       for (const mobile of [false, true])
         yield [

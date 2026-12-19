@@ -69,7 +69,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
             localized,
             render: async () => {
               const content = await render(locale, theme, mobile, quoteDepth);
-              return domain ? panelFrame(content, theme, domain) : content;
+              return domain ? panelFrame(content, theme, domain, quoteDepth) : content;
             },
           });
         }

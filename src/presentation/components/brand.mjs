@@ -605,7 +605,11 @@ export function createBrandRenderer(model, rails) {
     const titleY = cy - Math.round(ty.note * 0.36),
       captionRows = split(caption, available / ty.note, labelUnits);
     const captionY = titleY + ty.note + g.close;
-    let b = surfaceFrame(w, h, t, 'chapter');
+    const textEnd = left + g.group + Math.max(
+      labelUnits(title) * titleSize,
+      ...captionRows.map(row => labelUnits(row) * ty.note),
+    );
+    let b = surfaceFrame(w, h, t, { chapter: { textEnd, index, glyphWidth: w - x + r + g.group } });
     // A restrained orbital register frames the existing semantic glyph.
     const ring = r + g.fine,
       ring2 = ring + g.fine;

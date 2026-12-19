@@ -4,7 +4,7 @@ import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { LOCALES } from '../layout/variants.mjs';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 import { labelUnits } from '../typography/measure.ts';
-import { esc, fmt, themes, domainTheme, text, line, svg } from '../svg/primitives.mjs';
+import { esc, fmt, themes, domainTheme, surfaceGradient, text, line, svg } from '../svg/primitives.mjs';
 import { nativeArt, railMarkup, semanticLink } from '../readme/markup.mjs';
 import { nativeBrandColor, resolveEditorialBrand, socialBrand } from './catalog.mjs';
 import { octicon, octiconPaths } from './render.mjs';
@@ -81,17 +81,14 @@ export function createIdentityRails(I) {
       { width: w, height: h, labelX, y, baseline } = railGeometry(v.label, size, rail);
     const accent = nativeBrandColor(v.artwork, t, theme);
     let b =
+      '<defs>' + surfaceGradient('brand-paper', [accent, t.alt]) + '</defs>' +
       '<rect x=".7" y=".7" width="' +
       (w - 1.4) +
       '" height="' +
       fmt(h - 1.4) +
       '" rx="' +
       rail.radius +
-      '" fill="' +
-      t.quiet +
-      '" fill-opacity="' +
-      (theme === 'dark' ? '.24' : '.38') +
-      '" stroke="' +
+      '" fill="url(#brand-paper)" stroke="' +
       t.line +
       '" stroke-opacity=".32"/>';
     b += brandMark(v.artwork, rail.padding, y, size, accent);

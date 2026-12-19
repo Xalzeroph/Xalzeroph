@@ -32,12 +32,11 @@ export function* nativeIconAssets(theme) {
   for (const domain of editorialDomains) {
     const t = domainTheme(theme, domain);
     const width = PROFILE_NATIVE_LAYOUT.surfaceIntrinsicWidth;
-    const rule = '<defs><linearGradient id="metal-rule"><stop stop-color="' + t.accent +
-      '" stop-opacity="' + editorialMaterial.cornerOpacity + '"/><stop offset=".24" stop-color="' + t.line +
-      '" stop-opacity="' + editorialMaterial.edgeOpacity + '"/><stop offset=".82" stop-color="' + t.line +
-      '" stop-opacity="' + editorialMaterial.innerOpacity + '"/><stop offset="1" stop-color="' + t.alt +
-      '" stop-opacity="' + editorialMaterial.edgeOpacity + '"/></linearGradient></defs><path d="M0 .5H' + width +
-      '" stroke="url(#metal-rule)"/>';
+    const [ink, foil] = t.surface;
+    const rule = `<defs><linearGradient id="metal-rule"><stop stop-color="${ink}" stop-opacity=".12"/>` +
+      `<stop offset=".46" stop-color="${ink}" stop-opacity=".04"/><stop offset=".91" stop-color="${foil}" stop-opacity=".46"/>` +
+      `<stop offset="1" stop-color="${foil}" stop-opacity=".12"/></linearGradient></defs>` +
+      `<path d="M0 .5H${width}" stroke="url(#metal-rule)"/>`;
     yield ['editorial-rule-' + domain + '-' + theme + '.svg', ['rule', t, width], () => svg(width, 1, '', rule)];
     const u = iconSize / 16, m = editorialMaterial;
     const body = line(3*u, 13*u, 3*u, 3*u, t.accent, m.stroke*u, m.cornerOpacity) +

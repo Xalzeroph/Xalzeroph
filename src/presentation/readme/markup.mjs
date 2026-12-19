@@ -143,8 +143,11 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
   if (!groups.some((g) => g.rows.length)) return '';
   const align = (c) => c.align || 'left';
   const widths = columns.map((c, i) => measuredColumn(c, groups, i, domain));
+  // Primer shades even rows. The empty row has no cells or padding.
+  // Shade the header of a record table or the sole cell of a resource.
+  const muted = '<tr aria-hidden="true"></tr>';
   const head = header
-    ? '<thead><tr>' +
+    ? '<thead>' + muted + '<tr>' +
       columns
         .map(
           (c, i) =>
@@ -164,6 +167,7 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
     .map(
       (g, index) =>
         '<tbody>\n' +
+        (!header && !g.heading ? muted : '') +
         (g.heading
           ? '<tr><th scope="rowgroup" align="left" colspan="' +
             columns.length +

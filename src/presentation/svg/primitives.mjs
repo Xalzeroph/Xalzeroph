@@ -25,6 +25,15 @@ const themes = {
   },
 };
 // Neutral reading surface, with deliberately different semantic accent families.
+// Frame colours follow content roles. Foreground charts and marks keep
+// their original semantic colours, independent of the background.
+const surfaceInks = {
+  systems: ['#6997c6', '#ce975c'],
+  knowledge: ['#b58655', '#967697'],
+  relations: ['#40a99a', '#96ae65'],
+  impact: ['#cfa03e', '#769dc7'],
+  identity: ['#9685c9', '#65a5bb'],
+};
 const worksColors = { dark: ['#c6ac93', '#a7b9bb'], light: ['#90694b', '#637e80'] };
 const domainColors = {
   identity: { dark: ['#c4c8ce', '#aab9b4'], light: ['#646b75', '#526f68'] },
@@ -37,7 +46,10 @@ const domainColors = {
 };
 function domainTheme(theme, domain) {
   const pair = domainColors[domain]?.[theme];
-  return pair ? { ...themes[theme], accent: pair[0], alt: pair[1], tertiary: pair[2] ?? themes[theme].muted } : themes[theme];
+  return pair ? {
+    ...themes[theme], accent: pair[0], alt: pair[1], tertiary: pair[2] ?? themes[theme].muted,
+    surface: surfaceInks[domain] ?? pair,
+  } : themes[theme];
 }
 const face =
   '-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, Noto Sans CJK SC, Noto Sans Arabic, Microsoft YaHei, Arial, sans-serif';
@@ -363,19 +375,47 @@ export const frameOutline = (a, b, c, d, k) =>
   fmt(b + k) +
   'Z';
 
-// Carry both domain pigments through the reading area, with a quieter centre.
-function surfaceGradient(id, start, end, material = editorialMaterial) {
-  const { quiet, tint } = material;
-  return `<linearGradient id="${id}" x2="100%" y2="100%">` +
-    `<stop stop-color="${start}" stop-opacity="${quiet}"/>` +
-    `<stop offset=".38" stop-color="${start}" stop-opacity="${tint}"/>` +
-    `<stop offset=".68" stop-color="${end}" stop-opacity="${tint}"/>` +
-    `<stop offset="1" stop-color="${end}" stop-opacity="${quiet}"/></linearGradient>`;
+// A shallow, continuous wash. Dense plots keep the centre clear of linework.
+function surfaceGradient(id, [ink, foil], strength = 1) {
+  const { tint, quiet } = editorialMaterial;
+  const stop = (offset, color, opacity) =>
+    `<stop offset="${offset}" stop-color="${color}" stop-opacity="${fmt(opacity * strength)}"/>`;
+  return `<linearGradient id="${id}" x2="100%" y2="38%">` +
+    stop(0, foil, quiet * .75) + stop(.31, ink, tint) +
+    stop(.76, ink, quiet) + stop(1, foil, quiet * 1.18) + '</linearGradient>';
+}
+
+// Draw in the original viewport so a wide frame never stretches the strokes.
+// The star stays between the caption and the outer ring of the chapter glyph.
+function engraving(w, h, [ink, foil], chapter) {
+  const count = Math.max(4, Math.round(Math.min(w / 32, h / 10)));
+  const phase = Math.sin(chapter?.index ?? 0);
+  const point = (x, y) => fmt(w * x) + ' ' + fmt(h * y);
+  let arcs = '', meridians = '';
+  for (let i = 0; i < count; i++) {
+    const t = i / (count - 1), y = 1.19 - .94 * t + phase * .14;
+    arcs += `M${point(0, 1.06)}C${point(.42, .96 - t * .34)} ${point(.68, y)} ${point(1.08, y - .32)}`;
+    if (chapter)
+      meridians += `M${point(.5 + .24 * t, 1.05)}Q${point(.26 + .36 * t, .5)} ${point(.78 + .3 * t, -.05)}`;
+  }
+  const free = w - (chapter?.glyphWidth ?? 0);
+  const r = Math.min(h / (chapter ? 13 : 6), free / 16);
+  const star = free > h * .5 ?
+    `<g transform="translate(${fmt(free * .74)} ${fmt(h * (.35 + phase * .09))}) scale(${fmt(r)})">` +
+    '<circle r="3.4" fill="url(#orbit-halo)"/>' +
+    `<path fill="${foil}" opacity=".58" d="M-1 0Q-.1-.07 0-1.2Q.1-.07 1 0Q.1.07 0 1.2Q-.1.07-1 0Z"/></g>` : '';
+  return `<defs><linearGradient id="orbit-ink"><stop stop-color="${ink}" stop-opacity="0"/>` +
+    `<stop offset=".59" stop-color="${ink}" stop-opacity=".36"/><stop offset=".91" stop-color="${foil}" stop-opacity="${chapter ? .12 : .45}"/>` +
+    `<stop offset="1" stop-color="${foil}" stop-opacity=".32"/></linearGradient>` +
+    `<radialGradient id="orbit-halo"><stop stop-color="${foil}" stop-opacity=".21"/><stop offset="1" stop-color="${foil}" stop-opacity="0"/></radialGradient></defs>` +
+    `<g fill="none" stroke="url(#orbit-ink)" stroke-width=".85"><path d="${arcs}"/>` +
+    (meridians ? `<path d="${meridians}" opacity=".62"/>` : '') + '</g>' + star;
 }
 
 // Shared perimeter grammar. Relief and accents stay inside the existing
 // margin and do not obscure data, change chart dimensions, or add body gaps.
-function surfaceFrame(w, h, t, role = 'panel') {
+function surfaceFrame(w, h, t, { chapter, depth = 0 } = {}) {
+  const role = chapter ? 'chapter' : 'panel';
   const F = PROFILE_FRAME_STYLE[role],
     { inset, cut } = frameContour(w, h, role),
     x = inset,
@@ -413,8 +453,11 @@ function surfaceFrame(w, h, t, role = 'panel') {
       'V' +
       fmt(Y - cap),
   ];
+  const outline = frameOutline(x, y, X, Y, cut);
+  const strength = chapter ? F.quiet / editorialMaterial.quiet : 1 / (1 + depth * F.quiet);
   const defs =
-    '<defs>' + surfaceGradient(id + '-surface', t.accent, t.alt, F) +
+    '<defs>' + surfaceGradient(id + '-surface', t.surface, strength) +
+    (chapter ? `<clipPath id="chapter-cut"><path d="${outline}"/></clipPath>` : '') +
     '<linearGradient id="' + id +
     '-edge" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="' +
     t.accent +
@@ -436,7 +479,7 @@ function surfaceFrame(w, h, t, role = 'panel') {
     '" aria-hidden="true" fill="none" stroke-linejoin="round">';
   b +=
     '<path d="' +
-    frameOutline(x, y, X, Y, cut) +
+    outline +
     '" fill="url(#' +
     id +
     '-surface)" stroke="url(#' +
@@ -444,6 +487,13 @@ function surfaceFrame(w, h, t, role = 'panel') {
     '-edge)" stroke-width="' +
     edge +
     '"/>';
+  if (chapter) {
+    const room = Math.min(w * .48, X - chapter.textEnd);
+    if (room > h) {
+      b += `<g clip-path="url(#chapter-cut)"><g transform="translate(${fmt(X - room)} 0)">` +
+        engraving(room, h, t.surface, chapter) + '</g></g>';
+    }
+  }
   b +=
     '<path d="' +
     frameOutline(inner, inner, w - inner, h - inner, ic) +
@@ -468,12 +518,12 @@ function surfaceFrame(w, h, t, role = 'panel') {
     dot(X - q, Y, 1.35, t.alt, F.cornerOpacity * 0.85);
   return b + '</g>';
 }
-function panelFrame(content, theme, domain) {
+function panelFrame(content, theme, domain, depth) {
   const t = domainTheme(theme, domain),
     [, ws, hs] = content.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/),
     w = Number(ws),
     h = Number(hs);
-  return content.replace('</style>', '</style>' + surfaceFrame(w, h, t));
+  return content.replace('</style>', '</style>' + surfaceFrame(w, h, t, { depth }));
 }
 
 export {
@@ -510,6 +560,7 @@ export {
   metalGradient,
   reliefBar,
   surfaceGradient,
+  engraving,
   surfaceFrame,
   panelFrame,
 };
