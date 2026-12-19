@@ -1,5 +1,5 @@
 import { iconTone, nativeIconKey, octiconPaths, resolveIcon } from './semantics.mjs';
-import { fmt, svg, nativePalette, domainTheme, nativeEdge, line, dot, editorialMaterial } from '../svg/primitives.mjs';
+import { fmt, svg, nativePalette, domainTheme, line, dot, editorialMaterial } from '../svg/primitives.mjs';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 
@@ -31,9 +31,6 @@ export function* nativeIconAssets(theme) {
     ];
   for (const domain of editorialDomains) {
     const t = domainTheme(theme, domain);
-    const h = PROFILE_NATIVE_LAYOUT.recordEdgeHeight;
-    yield ['editorial-rule-' + domain + '-' + theme + '.svg', ['rule', t, iconSize, h],
-      () => nativeEdge(t, iconSize * 4, h, 'record')];
     const u = iconSize / 16, m = editorialMaterial;
     const body = line(3*u, 13*u, 3*u, 3*u, t.edge, m.stroke*u*1.45, 1) +
       line(3*u, 3*u, 12*u, 3*u, t.edge, m.stroke*u*1.45, 1) +

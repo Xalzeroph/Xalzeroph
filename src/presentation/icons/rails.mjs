@@ -90,8 +90,7 @@ export function createIdentityRails(I) {
       rail.radius +
       '" fill="url(#brand-paper)" stroke="' +
       accent +
-      '" stroke-width="1.35" stroke-opacity=".72"/>' +
-      `<path d="M3 10V8Q3 3 8 3H17M${w-17} ${h-3}h9q5 0 5 -5v-2" fill="none" stroke="${accent}" opacity=".64"/>`;
+      '" stroke-width="1.35" stroke-opacity=".58"/>';
     b += brandMark(v.artwork, rail.padding, y, size, accent);
     b += text(labelX, baseline, v.label, rail.fontSize, t.ink, { weight: 600 });
     return svg(w, h, v.label, b);

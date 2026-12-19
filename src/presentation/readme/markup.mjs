@@ -80,10 +80,9 @@ const record = (title, href, meta = [], description = '', related = [], icon = '
 const groupBoundary = Object.freeze(['<blockquote>\n', '\n</blockquote>']);
 const statusBadge = (label) => (label ? '<code>' + esc(label) + '</code>' : '');
 const inlineCount = (count) => ' · ' + esc(num(count));
-// Primer adds 20px of padding opposite the float. Anchor full-width art
-// on the right so its leading padding cannot extend the scrollable width.
-const fullWidthArt = (key, height) => nativeArt(key, '', '100%', height, 'right');
-const recordEdge = domain => fullWidthArt('editorial-rule-' + domain, PROFILE_NATIVE_LAYOUT.recordEdgeHeight);
+// An invisible width anchor lets short and long cards share the same
+// native table perimeter without adding a line inside the cell.
+const surfaceWidth = () => nativeArt('resource-width', '', '100%', 1, 'right');
 const editorialMark = (domain, role = 'branch') => nativeArt(
   'editorial-mark-' + domain + (role === 'branch' ? '' : '-' + role), '',
   PROFILE_NATIVE_LAYOUT.iconSize, PROFILE_NATIVE_LAYOUT.iconSize) + '&#8288;&nbsp;&#8288;';
@@ -158,7 +157,6 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
             '"' +
             (widths[i] ? ' width="' + widths[i] + '"' : '') +
             '>' +
-            (domain ? recordEdge(domain) : '') +
             (domain && c === columns[0] ? editorialMark(domain) : '') + esc(c.label) +
             '</th>',
         )
@@ -177,12 +175,12 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
             nativeIcon(g.icon || 'file') +
             '&nbsp;' +
             g.heading +
-            (index === 0 ? fullWidthArt('resource-width', 1) : '') +
+            (index === 0 ? surfaceWidth() : '') +
             '</th></tr>\n'
           : '') +
         g.rows
           .map(
-            (row, rowIndex) =>
+            (row) =>
               '<tr>' +
               columns
                 .map(
@@ -194,8 +192,6 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
                     (!header && widths[i] ? ' width="' + widths[i] + '"' : '') +
                     '>' +
                     (row[i] ?? '') +
-                    (header && domain && index === populated.length - 1 && rowIndex === g.rows.length - 1
-                      ? recordEdge(domain) : '') +
                     '</td>',
                 )
                 .join('') +
@@ -206,7 +202,7 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
     )
     .join('\n');
   return (
-    '<table align="center" width="100%"' +
+    '<table align="center" width="100%" frame="box" border="1"' +
     (id ? ' id="' + esc(id) + '"' : '') +
     '>' +
     head +
@@ -311,7 +307,7 @@ export {
   sourceTreeUrl,
   sourceFileUrl,
   nativeArt,
-  fullWidthArt,
+  surfaceWidth,
   responsiveArt,
   nativeIcon,
   record,

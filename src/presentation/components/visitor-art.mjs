@@ -270,17 +270,10 @@ function colonyTheme(theme, mobile) {
     },
   };
 }
-// Rounded amber enamel with mirrored leaf sprays inside the free margin.
 function colonyRim({ w, g, t }, h) {
-  const a = g.fine / 2, r = g.section;
-  const spray = `<path d="M0 0Q16 0 22 11Q5 11 0 0M24 11Q34 1 45 3Q37 14 24 11" fill="${t.pigment.body}" stroke="${t.accent}"/>` +
-    dot(52, 6, 2.8, t.accent) + dot(60, 6, 1.6, t.line);
-  let rim = '<defs>' + surfaceGradient('colony-paper', t.surface) + '</defs>' +
-    `<rect data-frame-role="colony" x="${a}" y="${a}" width="${w-2*a}" height="${h-2*a}" rx="${r}" fill="url(#colony-paper)" stroke="${t.accent}" stroke-width="2.8"/>` +
-    `<rect x="${3*a}" y="${3*a}" width="${w-6*a}" height="${h-6*a}" rx="${r-2*a}" fill="none" stroke="${t.line}" stroke-width="1.4" opacity=".74"/>`;
-  for (const dir of [1, -1])
-    rim += `<g transform="translate(${dir > 0 ? r : w-r} ${dir > 0 ? a : h-a}) scale(${dir} ${dir})">${spray}</g>`;
-  return rim;
+  const a = g.fine / 2;
+  return '<defs>' + surfaceGradient('colony-paper', t.surface) + '</defs>' +
+    `<rect data-frame-role="colony" x="${a}" y="${a}" width="${w-2*a}" height="${h-2*a}" rx="${g.section}" fill="url(#colony-paper)" stroke="${t.accent}" stroke-width="2.8" stroke-opacity=".76"/>`;
 }
 // A single organic enclosure: rounded perimeter, warm diffuse habitat
 // light and a ground plane derived from the actual portrait bounds.

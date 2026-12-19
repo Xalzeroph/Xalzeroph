@@ -600,7 +600,7 @@ export function createBrandRenderer(model, rails) {
     const titleSize = ty.title + Math.round(ty.title * 0.12),
       left = p + Math.round(ty.number * 1.52),
       available = x - r - left - g.group;
-    // Leave room for descenders and the lower ornament in every script.
+    // Leave room for descenders above the frame in every script.
     const captionRows = split(caption, available / ty.note, labelUnits);
     const below = ty.note + g.close + (captionRows.length - 1) * g.noteLead + g.group + Math.ceil(ty.note / 4);
     const h = Math.max(mobile ? 166 : 150, titleSize + g.group + below);
