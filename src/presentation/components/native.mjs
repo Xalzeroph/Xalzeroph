@@ -36,6 +36,7 @@ import {
   sourceTreeUrl,
   sourceFileUrl,
   nativeArt,
+  fullWidthArt,
   responsiveArt,
   nativeIcon,
   record,
@@ -656,7 +657,7 @@ export function createNativeRenderer(model) {
       const material = { domain, side, pigment: side === 'top' ? pigment : null };
       const key = 'edge-' + hash(material).slice(0, 16);
       edges.set(key, material);
-      return nativeArt(key, '', '100%', PROFILE_NATIVE_LAYOUT.cardEdgeHeight, side === 'top' ? 'left' : 'right');
+      return fullWidthArt(key, PROFILE_NATIVE_LAYOUT.cardEdgeHeight);
     };
     return [rim('top'), title, body, rim('bottom')].filter(Boolean).join('\n');
   }
