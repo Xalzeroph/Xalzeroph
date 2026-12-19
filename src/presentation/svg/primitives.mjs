@@ -363,6 +363,16 @@ export const frameOutline = (a, b, c, d, k) =>
   fmt(b + k) +
   'Z';
 
+// Carry both domain pigments through the reading area, with a quieter centre.
+function surfaceGradient(id, start, end, material = editorialMaterial) {
+  const { quiet, tint } = material;
+  return `<linearGradient id="${id}" x2="100%" y2="100%">` +
+    `<stop stop-color="${start}" stop-opacity="${quiet}"/>` +
+    `<stop offset=".38" stop-color="${start}" stop-opacity="${tint}"/>` +
+    `<stop offset=".68" stop-color="${end}" stop-opacity="${tint}"/>` +
+    `<stop offset="1" stop-color="${end}" stop-opacity="${quiet}"/></linearGradient>`;
+}
+
 // Shared perimeter grammar. Relief and accents stay inside the existing
 // margin and do not obscure data, change chart dimensions, or add body gaps.
 function surfaceFrame(w, h, t, role = 'panel') {
@@ -404,28 +414,10 @@ function surfaceFrame(w, h, t, role = 'panel') {
       fmt(Y - cap),
   ];
   const defs =
-    '<defs><linearGradient id="' +
-    id +
-    '-surface" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="' +
-    t.accent +
-    '" stop-opacity="' +
-    F.tint +
-    '"/><stop offset=".26" stop-color="' +
-    t.quiet +
-    '" stop-opacity="' +
-    F.quiet +
-    '"/><stop offset=".78" stop-color="' +
-    t.quiet +
-    '" stop-opacity="' +
-    F.quiet * 0.45 +
-    '"/><stop offset="1" stop-color="' +
-    t.alt +
-    '" stop-opacity="' +
-    F.tint * 0.7 +
-    '"/></linearGradient><linearGradient id="' +
-    id +
+    '<defs>' + surfaceGradient(id + '-surface', t.accent, t.alt, F) +
+    '<linearGradient id="' + id +
     '-edge" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="' +
-    t.line +
+    t.accent +
     '" stop-opacity="' +
     F.edgeOpacity +
     '"/><stop offset=".50" stop-color="' +
@@ -433,7 +425,7 @@ function surfaceFrame(w, h, t, role = 'panel') {
     '" stop-opacity="' +
     F.edgeOpacity * 0.52 +
     '"/><stop offset="1" stop-color="' +
-    t.line +
+    t.alt +
     '" stop-opacity="' +
     F.edgeOpacity +
     '"/></linearGradient></defs>';
@@ -517,6 +509,7 @@ export {
   editorialMaterial,
   metalGradient,
   reliefBar,
+  surfaceGradient,
   surfaceFrame,
   panelFrame,
 };

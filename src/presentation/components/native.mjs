@@ -17,6 +17,7 @@ import {
   dot,
   line,
   editorialMaterial,
+  surfaceGradient,
   reliefBar,
   split,
   domainTheme,
@@ -462,24 +463,28 @@ export function createNativeRenderer(model) {
         resourceTitleBadgeSize: badgeSize,
       } = PROFILE_NATIVE_LAYOUT;
     const max = resourceTitleCapacity(mobile ? 'mobile' : 'desktop', v.quoteDepth),
-      x = icon + gap,
-      available = max - x;
-    const lines = split(v.label, (available - gap) / size, labelUnits),
-      lineWidth = (line) => Math.ceil(labelUnits(line) * size),
+      x = icon + 2 * gap,
+      available = max - x - gap;
+    // Allow for browsers substituting bold when the semibold face is absent.
+    const advance = size * 1.08;
+    const lines = split(v.label, available / advance, labelUnits),
+      lineWidth = (line) => Math.ceil(labelUnits(line) * advance),
       badgeWidth = v.state ? Math.ceil(labelUnits(v.state) * badgeSize) + 2 * gap : 0;
     const last = lines.at(-1) || '',
       lastWidth = lineWidth(last),
       inlineBadge = badgeWidth > 0 && lastWidth + gap + badgeWidth <= available;
     const extraBadge = badgeWidth > 0 && !inlineBadge,
       rows = lines.length + (extraBadge ? 1 : 0),
-      height = Math.ceil(rows * lead);
+      height = Math.ceil(rows * lead + gap);
     const contentWidth = Math.max(
       ...lines.map(lineWidth),
       inlineBadge ? lastWidth + gap + badgeWidth : 0,
       extraBadge ? badgeWidth : 0,
     );
-    const width = Math.min(max, Math.ceil(x + contentWidth + gap));
-    const baseline = lead * 0.74,
+    const natural = x + contentWidth + gap;
+    const branch = isRepo(v) && natural + 2 * icon <= max;
+    const width = Math.min(max, natural + (branch ? 2 * icon : 0));
+    const baseline = gap / 2 + lead * 0.74,
       center = baseline - size * 0.35;
     const t = domainTheme(theme, v.domain);
     const y = center - icon / 2;
@@ -495,13 +500,26 @@ export function createNativeRenderer(model) {
     };
     const contour = cuts[v.kind] || cuts.project;
     const glyphSize = icon - editorialMaterial.inset - editorialMaterial.innerInset;
-    let body = '<g transform="translate(0 ' + fmt(y) + ') scale(' + fmt(icon / 18) +
+    const pigment = v.pigment || t.alt;
+    let body = '<defs>' + surfaceGradient('title-wash', t.accent, pigment) + '</defs>' +
+      rect(0, 0, width, height, 'url(#title-wash)', 1, gap);
+    // A fork opens out, a contribution rejoins the main line.
+    if (branch) {
+      const fork = v.glyph === 'repo-forked', merged = v.kind === 'contribution';
+      const path = fork ? 'M0 6H28 M6 6C14 6 12 -4 20 -4H28'
+        : merged ? 'M0 6H28 M0 -4H8C16 -4 14 6 22 6' : 'M0 6H28 M5 6C13 6 15 -4 23 -4';
+      body += `<g transform="translate(${width - gap - 28} ${fmt(height / 2)})" aria-hidden="true">` +
+        `<path d="${path}" fill="none" stroke="${t.accent}" stroke-opacity="${editorialMaterial.edgeOpacity}"/>` +
+        dot(0, 6, 1.6, t.accent) + dot(28, 6, 1.6, t.accent) +
+        dot(fork ? 28 : merged ? 0 : 23, -4, 2.4, pigment) + '</g>';
+    }
+    body += '<g transform="translate(' + gap + ' ' + fmt(y) + ') scale(' + fmt(icon / 18) +
       ')"><path d="' + contour + '" fill="' + t.accent + '" fill-opacity="' + editorialMaterial.quiet + '" stroke="' +
       t.accent + '" stroke-opacity="' + editorialMaterial.cornerOpacity + '" stroke-width="' + editorialMaterial.stroke / 2 + '" stroke-linejoin="round"/></g>' +
-      octicon(v.glyph, (icon - glyphSize) / 2, center - glyphSize / 2, glyphSize, t.accent);
+      octicon(v.glyph, gap + (icon - glyphSize) / 2, center - glyphSize / 2, glyphSize, t.accent);
     body += lines
       .map((line, i) =>
-        fitText(x, baseline + i * lead, line, size, p.link, width - x - gap, { weight: 600 }),
+        text(x, baseline + i * lead, line, size, p.link, { weight: 600 }),
       )
       .join('');
     if (badgeWidth) {
@@ -520,7 +538,7 @@ export function createNativeRenderer(model) {
         fmt(bh - 1) +
         '" rx="' +
         fmt(bh / 2) +
-        '" fill="none" stroke="' +
+        '" fill="' + pigment + '" fill-opacity="' + editorialMaterial.tint + '" stroke="' +
         p.border +
         '"/>' +
         fitText(bx + badgeWidth / 2, cy + badgeSize * 0.35, v.state, badgeSize, p.muted, badgeWidth - 2 * gap, {
@@ -530,16 +548,13 @@ export function createNativeRenderer(model) {
     }
     return svg(width, height, v.label + (v.state ? ' · ' + v.state : ''), body);
   }
-  function resourceHeading(glyph, label, href, state, kind, domain, quoteDepth) {
-    const key =
-      'resource-title-' +
-      hash(JSON.stringify([glyph, label, state, kind, domain]))
-        .slice(0, 16);
+  function resourceHeading(v, state, domain, quoteDepth, pigment) {
+    const title = { glyph: resourceIcon(v), label: v.title, state, kind: v.kind, domain, pigment };
+    const key = 'resource-title-' + hash(title).slice(0, 16);
     const prior = resourceTitles.get(key);
-    if (!prior || prior.quoteDepth < quoteDepth) resourceTitles.set(key, { glyph, label, state, kind, domain, quoteDepth });
-    const alt = label + (state ? ' · ' + state : '');
-    const art = responsiveArt(key, alt);
-    return '<div>' + semanticLink(art, href) + '</div>';
+    if (!prior || prior.quoteDepth < quoteDepth) resourceTitles.set(key, { ...title, quoteDepth });
+    const alt = v.title + (state ? ' · ' + state : '');
+    return semanticLink(responsiveArt(key, alt), v.url);
   }
   const academicTypes = {
     'conference-paper': "text.conference-paper",
@@ -564,7 +579,7 @@ export function createNativeRenderer(model) {
     supplement: ['package', "text.supplement"],
     related: ['link-external', "text.related-work"],
   };
-  function academicMarkup(v, l, quoteDepth) {
+  function academicMarkup(v, l) {
     const t = (key) => msg(l, key);
     const a = v.academic;
     const normalizeLabel = (value) => String(value || '').replace(/\s+/g, ' ').trim();
@@ -601,23 +616,19 @@ export function createNativeRenderer(model) {
       else if (!id.url) actions.push(semanticItem('tag', id.type.toUpperCase() + ': ' + id.value));
     }
     return [
-      resourceHeading(resourceIcon(v), v.title, v.url, '', v.kind, 'systems', quoteDepth),
       authorLine ? '<div>' + authorLine + '</div>' : '',
       venue ? '<div><em>' + esc(venue) + '</em></div>' : '',
       detailsLine ? '<div>' + esc(detailsLine) + '</div>' : '',
       v.description ? '<div>' + esc(v.description) + '</div>' : '',
       actions.length ? '<div>' + inlineFields(actions) + '</div>' : '',
       a.abstract ? details(t("text.abstract"), '<p>' + esc(a.abstract) + '</p>') : '',
-      surfaceWidth('right', 'systems'),
     ].filter(Boolean).join('\n');
   }
   // Keep the description directly below its heading, even when disclosed.
-  function resourceMarkup(v, l, links, quoteDepth) {
-    if (v.kind === 'publication') return academicMarkup(v, l, quoteDepth);
+  function resourceRows(v, l, links, quoteDepth) {
     const t = (key) => msg(l, key),
       repo = isRepo(v),
       hub = isHubWork(v);
-    const glyph = resourceIcon(v);
     const state = repo
       ? [
           t("text.public"),
@@ -629,12 +640,22 @@ export function createNativeRenderer(model) {
         ? msg(l, workTypes.find((x) => x[0] === v.kind)[1])
         : '';
     const domain = v.kind === 'contribution' ? 'relations' : 'systems';
-    const title = resourceHeading(glyph, v.title, v.url, state, v.kind, domain, quoteDepth);
+    const pigment = v.language && D.visualModel.languageColorAuthority?.colors?.[v.language];
+    const title = resourceHeading(v, state, domain, quoteDepth, pigment);
+    const body = v.kind === 'publication' ? academicMarkup(v, l)
+      : resourceBody(v, l, links, pigment);
+    // Keep title and details in one tbody so GitHub shades the details row
+    // with its native muted background, including dimmed and high contrast.
+    const rule = surfaceWidth('right', domain);
+    return body ? [[title], [body + rule]] : [[title + rule]];
+  }
+  function resourceBody(v, l, links, pigment) {
+    const t = (key) => msg(l, key), repo = isRepo(v), hub = isHubWork(v);
     const fields = [], reception = [], references = [];
     if (v.language)
       fields.push(
         resourceMetadataItem('file',v.language,'','',
-          D.visualModel.languageColorAuthority?.colors?.[v.language] || '#818181'),
+          pigment || '#818181'),
       );
     const metric = (icon, value, label, href = '') => {
       if (value == null) return;
@@ -697,9 +718,7 @@ export function createNativeRenderer(model) {
       : '';
     const metadataBlock = metadata ? '<div>' + metadata + '</div>' : '';
     const relatedBlock = related.length ? '<div>' + related.join('<br>\n') + '</div>' : '';
-    // Float the transparent intrinsic-width anchor so it does not create a
-    // trailing text line. All content remains in its original card.
-    return [title, sourceBlock, descriptionBlock, metadataBlock, relatedBlock, surfaceWidth('right', domain)]
+    return [sourceBlock, descriptionBlock, metadataBlock, relatedBlock]
       .filter(Boolean)
       .join('\n');
   }
@@ -708,7 +727,7 @@ export function createNativeRenderer(model) {
     if (!items.length) return '';
     return ({quoteDepth}) => items
       .map((v) =>
-        nativeTable(columns, [{ rows: [[resourceMarkup(v, l, links(v, l), quoteDepth)]] }], { header: false }),
+        nativeTable(columns, [{ rows: resourceRows(v, l, links(v, l), quoteDepth) }], { header: false }),
       )
       .join('\n\n');
   }

@@ -11,6 +11,7 @@ import { traceEntries, traceBands } from './visitor-markup.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import {
   design,
+  editorialMaterial,
   text,
   svg,
   line,
@@ -129,8 +130,8 @@ export function colonyLifeArt(l, theme, life) {
     '" rx="' +
     g.section +
     '" fill="' +
-    palette.light +
-    '" fill-opacity=".05" stroke="' +
+    t.pigment.surface +
+    '" fill-opacity="' + editorialMaterial.quiet + '" stroke="' +
     palette.body +
     '" stroke-opacity=".58" stroke-width="1.5"/>';
   return svg(w, h, L("text.colony-life"), resourceGlyphDefs + frame + b);
@@ -282,7 +283,7 @@ function colonyTheme(theme, mobile) {
       accent: blend(base.ink, dark ? p.light : p.shadow, dark ? 0.77 : 0.66),
       line: p.body,
       quiet: blend(base.quiet, p.body, 0.16),
-      pigment: p,
+      pigment: { ...p, surface: dark ? p.light : p.shadow },
     },
   };
 }
@@ -338,8 +339,8 @@ function colonyFrame(d, h, p) {
     '" rx="' +
     r +
     '" fill="' +
-    t.pigment.light +
-    '" fill-opacity=".035" stroke="url(#colony-edge)" stroke-width="1.5"/>' +
+    t.pigment.surface +
+    '" fill-opacity="' + editorialMaterial.quiet + '" stroke="url(#colony-edge)" stroke-width="1.5"/>' +
     '<rect x="' +
     x +
     '" y="' +
