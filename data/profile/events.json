@@ -1719,6 +1719,177 @@
       "repository": "LivingVillages",
       "milestone": 1,
       "stars": 1
+    },
+    {
+      "id": "033a3851f7a88642a3af",
+      "type": "TopicEntered",
+      "key": "pdf",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "pdf"
+    },
+    {
+      "id": "115b1696d60728bb10be",
+      "type": "TopicEntered",
+      "key": "document-automation",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "document-automation"
+    },
+    {
+      "id": "14f5130f34d6172236ac",
+      "type": "TopicEntered",
+      "key": "through",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "through"
+    },
+    {
+      "id": "43d011b8d1011ccbb12f",
+      "type": "TopicEntered",
+      "key": "word",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "word"
+    },
+    {
+      "id": "47b7cf0a8475ee6be16e",
+      "type": "TopicEntered",
+      "key": "docxfoundry",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "docxfoundry"
+    },
+    {
+      "id": "598b72bdaf127fbc6b02",
+      "type": "TopicEntered",
+      "key": "pdfs",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "pdfs"
+    },
+    {
+      "id": "5a2f22dc87d0ac5e1d94",
+      "type": "TopicEntered",
+      "key": "typesetting",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "typesetting"
+    },
+    {
+      "id": "63186c37b6909470e276",
+      "type": "TopicEntered",
+      "key": "convert",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "convert"
+    },
+    {
+      "id": "7e2778e1e6d71e5369b0",
+      "type": "TopicEntered",
+      "key": "mcp",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "mcp"
+    },
+    {
+      "id": "9772a4b0a875999230ed",
+      "type": "TopicEntered",
+      "key": "word-to-pdf",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "word-to-pdf"
+    },
+    {
+      "id": "af929e0276c6930d6e17",
+      "type": "LanguageEntered",
+      "key": "Lua",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "language": "Lua"
+    },
+    {
+      "id": "c1c54108d7f1a1925283",
+      "type": "TopicEntered",
+      "key": "pdf-to-docx",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "pdf-to-docx"
+    },
+    {
+      "id": "c3dbf9dfd39233814046",
+      "type": "TopicEntered",
+      "key": "docx",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "docx"
+    },
+    {
+      "id": "da72eb1825aa22e58f9c",
+      "type": "TopicEntered",
+      "key": "desktop",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "desktop"
+    },
+    {
+      "id": "e22a942f9c7384ee6dda",
+      "type": "TopicEntered",
+      "key": "ooxml",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "ooxml"
+    },
+    {
+      "id": "ecd84b191a10bbcbfba9",
+      "type": "TopicEntered",
+      "key": "typeset",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "typeset"
+    },
+    {
+      "id": "ef31f46fa6306a69c3cb",
+      "type": "TopicEntered",
+      "key": "automation",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "automation"
+    },
+    {
+      "id": "fd160c4d29bbfd061b67",
+      "type": "TopicEntered",
+      "key": "people",
+      "occurredAt": "2026-12-20",
+      "dateKind": "observed",
+      "observedAt": "2026-12-20",
+      "topic": "people"
+    },
+    {
+      "id": "fe3b07ca7a58d4d54a01",
+      "type": "RepositoryCreated",
+      "key": "DocxFoundry",
+      "occurredAt": "2026-12-20",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-20",
+      "repository": "DocxFoundry"
     }
   ]
 }

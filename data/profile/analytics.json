@@ -26,13 +26,13 @@
         ]
       },
       "repositories": {
-        "total": 17,
-        "source": 8,
-        "active30": 6,
+        "total": 18,
+        "source": 9,
+        "active30": 7,
         "classes": [
           {
             "name": "original",
-            "count": 8
+            "count": 9
           },
           {
             "name": "forked",
@@ -49,11 +49,11 @@
             "count": 9
           },
           {
-            "name": "MIT",
-            "count": 3
+            "name": "Unspecified",
+            "count": 4
           },
           {
-            "name": "Unspecified",
+            "name": "MIT",
             "count": 3
           },
           {
@@ -65,24 +65,24 @@
             "count": 1
           }
         ],
-        "treeCoverage": 8,
-        "files": 6179,
-        "treeBytes": 2271868750,
-        "dependencies": 66,
-        "declarations": 72,
+        "treeCoverage": 9,
+        "files": 6276,
+        "treeBytes": 2273526916,
+        "dependencies": 87,
+        "declarations": 96,
         "internalReferences": 0,
         "ecosystems": [
           {
             "name": "pypi",
-            "count": 27
+            "count": 39
+          },
+          {
+            "name": "npm",
+            "count": 22
           },
           {
             "name": "cargo",
             "count": 15
-          },
-          {
-            "name": "npm",
-            "count": 13
           },
           {
             "name": "oci",
@@ -94,8 +94,8 @@
           }
         ],
         "languageMatrix": {
-          "observed": 8,
-          "total": 8,
+          "observed": 9,
+          "total": 9,
           "rows": [
             {
               "name": "Noetrium",
@@ -246,6 +246,40 @@
               ]
             },
             {
+              "name": "DocxFoundry",
+              "total": 261358,
+              "bytes": [
+                [
+                  "Batchfile",
+                  939
+                ],
+                [
+                  "CSS",
+                  22992
+                ],
+                [
+                  "HTML",
+                  3203
+                ],
+                [
+                  "JavaScript",
+                  20089
+                ],
+                [
+                  "Lua",
+                  808
+                ],
+                [
+                  "Python",
+                  170827
+                ],
+                [
+                  "TypeScript",
+                  42500
+                ]
+              ]
+            },
+            {
               "name": "LivingVillages",
               "total": 204353,
               "bytes": [
@@ -290,14 +324,14 @@
         "current": {
           "from": "2025-12-21",
           "to": "2026-12-20",
-          "total": 2218,
+          "total": 2229,
           "observed": 365,
           "activeDays": 62,
           "activeDayRatio": 0.16986301369863013,
-          "contributionsPerDay": 6.076712328767123,
-          "activeDayMedian": 11.5,
+          "contributionsPerDay": 6.1068493150684935,
+          "activeDayMedian": 12.5,
           "maxDay": 340,
-          "burstiness": 0.8276659428739842,
+          "burstiness": 0.8269966559481363,
           "months": [
             {
               "date": "2025-12",
@@ -373,7 +407,7 @@
             },
             {
               "date": "2026-12",
-              "total": 954,
+              "total": 965,
               "observed": 20,
               "active": 19
             }
@@ -417,9 +451,9 @@
             },
             {
               "index": 6,
-              "total": 466,
+              "total": 477,
               "observed": 53,
-              "mean": 8.79245283018868
+              "mean": 9
             }
           ]
         },
@@ -932,21 +966,21 @@
         }
       ],
       "repositories": {
-        "count": 8,
+        "count": 9,
         "stars": {
-          "value": 14,
-          "observed": 8,
-          "total": 8
+          "value": 15,
+          "observed": 9,
+          "total": 9
         },
         "forks": {
           "value": 7,
-          "observed": 8,
-          "total": 8
+          "observed": 9,
+          "total": 9
         },
         "subscribers": {
           "value": 0,
-          "observed": 8,
-          "total": 8
+          "observed": 9,
+          "total": 9
         },
         "history": [
           {
@@ -1083,7 +1117,7 @@
           },
           {
             "date": "2026-12-20",
-            "stars": 14,
+            "stars": 15,
             "forks": 7,
             "subscribers": 0
           }
@@ -1230,40 +1264,40 @@
     }
   },
   "growth": {
-    "starsPerDay": 0,
+    "starsPerDay": 1,
     "followersPerDay": 0,
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 6.076712328767123,
+    "contributionDensity": 6.1068493150684935,
     "activeDayRatio": 0.16986301369863013,
-    "burstiness": 0.8276659428739842,
-    "activeRepositoryRatio": 0.75,
-    "medianRepositoryInactivityDays": 13.798
+    "burstiness": 0.8269966559481363,
+    "activeRepositoryRatio": 0.777778,
+    "medianRepositoryInactivityDays": 11.986
   },
   "diversity": {
-    "languageEntropy": 0.275257,
-    "researchTopicEntropy": 0.910323,
-    "technologyEntropy": 0.928138
+    "languageEntropy": 0.271635,
+    "researchTopicEntropy": 0.914642,
+    "technologyEntropy": 0.906181
   },
   "portfolio": {
-    "starGini": 0.339286,
-    "topRepositoryStarShare": 0.357143,
-    "weightedAgeDays": 72.194,
-    "repositories": 8,
+    "starGini": 0.325926,
+    "topRepositoryStarShare": 0.333333,
+    "weightedAgeDays": 66.103,
+    "repositories": 9,
     "nextStarMilestone": 25,
     "epochs": [
       {
         "year": "2026",
-        "count": 8
+        "count": 9
       }
     ]
   },
   "adoption": {
-    "stars": 14,
+    "stars": 15,
     "subscribers": 0,
     "openIssues": 0,
-    "starsPerRepositoryYear": 1.75
+    "starsPerRepositoryYear": 1.666667
   },
   "shipping": {
     "releasesPerMonth": 0.5,
@@ -1273,12 +1307,24 @@
     "indexedExternalPullRequests": 5
   },
   "workflowHealth": {
-    "repositoriesObserved": 3,
-    "completed": 26,
-    "successes": 20,
-    "failures": 5,
-    "successRate": 0.769231,
+    "repositoriesObserved": 4,
+    "completed": 36,
+    "successes": 29,
+    "failures": 6,
+    "successRate": 0.805556,
     "byRepository": [
+      {
+        "repository": "DocxFoundry",
+        "sample": 10,
+        "completed": 10,
+        "successes": 9,
+        "failures": 1,
+        "successRate": 0.9,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-12-20T17:16:58Z",
+        "latestUrl": "https://github.com/Xalzeroph/DocxFoundry/actions/runs/50655400759"
+      },
       {
         "repository": "AnchorBell",
         "sample": 10,
@@ -1320,10 +1366,14 @@
   "technologies": [
     {
       "name": "Python",
-      "count": 5
+      "count": 6
     },
     {
       "name": "Node.js",
+      "count": 4
+    },
+    {
+      "name": "TypeScript",
       "count": 3
     },
     {
@@ -1332,10 +1382,6 @@
     },
     {
       "name": "Rust",
-      "count": 2
-    },
-    {
-      "name": "TypeScript",
       "count": 2
     },
     {
@@ -1365,40 +1411,48 @@
     {
       "name": "PyTorch",
       "count": 1
+    },
+    {
+      "name": "React",
+      "count": 1
     }
   ],
   "repositoryMomentum": [
     {
       "repository": "Charterion",
-      "score": 0.738831
+      "score": 0.738153
+    },
+    {
+      "repository": "DocxFoundry",
+      "score": 0.720293
     },
     {
       "repository": "LivingVillages",
-      "score": 0.702854
+      "score": 0.702131
     },
     {
       "repository": "AnchorBell",
-      "score": 0.700849
+      "score": 0.700171
     },
     {
       "repository": "MilkyFrogs",
-      "score": 0.696059
+      "score": 0.695386
     },
     {
       "repository": "Structologics",
-      "score": 0.624769
+      "score": 0.624118
     },
     {
       "repository": "MCFig",
-      "score": 0.607672
+      "score": 0.607032
     },
     {
       "repository": "Noetrium",
-      "score": 0.487011
+      "score": 0.486589
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.245593
+      "score": 0.245465
     }
   ]
 }

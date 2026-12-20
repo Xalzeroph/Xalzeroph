@@ -58374,6 +58374,999 @@
           "latestUrl": ""
         }
       }
+    },
+    "DocxFoundry": {
+      "fingerprint": "2026-12-20T17:15:22Z|main",
+      "referenceSignature": "afcfc0fd2d00794ce40299760c34d2ad60ef76ce5ccabe2bf6b4818be33a69fa",
+      "result": {
+        "technologies": [
+          "Node.js",
+          "Python",
+          "React",
+          "TypeScript"
+        ],
+        "dependencies": [
+          "@types/katex",
+          "@types/markdown-it",
+          "@types/react",
+          "@types/react-dom",
+          "click",
+          "esbuild",
+          "katex",
+          "lucide-react",
+          "lxml",
+          "markdown-it",
+          "markdown-it-py",
+          "mcp",
+          "pillow",
+          "pydantic",
+          "pypdfium2",
+          "pytauri-wheel",
+          "python-docx",
+          "pywin32",
+          "pyyaml",
+          "react",
+          "react-dom",
+          "ruff",
+          "ty",
+          "typescript"
+        ],
+        "manifests": [
+          {
+            "path": "pyproject.toml",
+            "sha": "e78b62ff96a58e6e9649babbb69efe44d79a17a2",
+            "size": 1087,
+            "ecosystem": "pypi",
+            "package": "docxfoundry",
+            "parsed": true
+          },
+          {
+            "path": "studio/package.json",
+            "sha": "1c75b10177ed3e4145d26c8cb60b775679ec5349",
+            "size": 529,
+            "ecosystem": "npm",
+            "package": "docxfoundry-studio",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "pypi",
+            "name": "click",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "lxml",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "markdown-it-py",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "mcp",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pillow",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pydantic",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pypdfium2",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pytauri-wheel",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "python-docx",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pywin32",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pyyaml",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "ruff",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "ty",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@types/katex",
+            "path": "studio/package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@types/markdown-it",
+            "path": "studio/package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@types/react",
+            "path": "studio/package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@types/react-dom",
+            "path": "studio/package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "esbuild",
+            "path": "studio/package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "katex",
+            "path": "studio/package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "lucide-react",
+            "path": "studio/package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "markdown-it",
+            "path": "studio/package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "react",
+            "path": "studio/package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "react-dom",
+            "path": "studio/package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "typescript",
+            "path": "studio/package.json"
+          }
+        ],
+        "sourceTree": {
+          "sha": "3d6d3bb29ac9c235c33cfbe266be11dd4efea403",
+          "files": 97,
+          "bytes": 1658166,
+          "groups": [
+            {
+              "path": "src",
+              "files": 37,
+              "bytes": 235036
+            },
+            {
+              "path": "docs",
+              "files": 21,
+              "bytes": 963337
+            },
+            {
+              "path": "studio",
+              "files": 17,
+              "bytes": 102434
+            },
+            {
+              "path": ".",
+              "files": 10,
+              "bytes": 205533
+            },
+            {
+              "path": "examples",
+              "files": 10,
+              "bytes": 142930
+            },
+            {
+              "path": ".github",
+              "files": 1,
+              "bytes": 5976
+            },
+            {
+              "path": "skills",
+              "files": 1,
+              "bytes": 2920
+            }
+          ]
+        },
+        "references": {
+          "tree": "3d6d3bb29ac9c235c33cfbe266be11dd4efea403",
+          "languages": {
+            "JavaScript": {
+              "files": 2,
+              "references": 2
+            },
+            "Python": {
+              "files": 32,
+              "references": 453,
+              "resolved": 244
+            },
+            "TypeScript": {
+              "files": 11,
+              "references": 43,
+              "resolved": 24
+            }
+          },
+          "edges": [
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/conversion.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/editing.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/engine.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/manuscript.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/pages.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/pdf_import.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/profile.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/publication.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/routes.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__init__.py",
+              "target": "src/docxfoundry/structure.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/__main__.py",
+              "target": "src/docxfoundry/cli.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/agent.py",
+              "target": "src/docxfoundry/operations.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/__init__.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/agent.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/desktop.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/manuscript.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/operations.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/pages.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/publication.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/review.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/routes.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/structure.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/studio.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/templates.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/cli.py",
+              "target": "src/docxfoundry/word_review.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/conversion.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/conversion.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/conversion.py",
+              "target": "src/docxfoundry/engine.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/conversion.py",
+              "target": "src/docxfoundry/native.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/conversion.py",
+              "target": "src/docxfoundry/pages.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/conversion.py",
+              "target": "src/docxfoundry/pdf_import.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/conversion.py",
+              "target": "src/docxfoundry/routes.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/conversion.py",
+              "target": "src/docxfoundry/sources.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/conversion.py",
+              "target": "src/docxfoundry/tools.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/conversion.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/desktop.py",
+              "target": "src/docxfoundry/__init__.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/desktop.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/desktop.py",
+              "target": "src/docxfoundry/pages.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/desktop.py",
+              "target": "src/docxfoundry/policy_editor.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/desktop.py",
+              "target": "src/docxfoundry/review.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/desktop.py",
+              "target": "src/docxfoundry/routes.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/document.py",
+              "target": "src/docxfoundry/headers.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/document.py",
+              "target": "src/docxfoundry/profile.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/document.py",
+              "target": "src/docxfoundry/tables.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/document.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/editing.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/editing.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/editing.py",
+              "target": "src/docxfoundry/manuscript.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/editing.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/engine.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/engine.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/engine.py",
+              "target": "src/docxfoundry/native.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/engine.py",
+              "target": "src/docxfoundry/profile.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/engine.py",
+              "target": "src/docxfoundry/tables.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/engine.py",
+              "target": "src/docxfoundry/tools.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/engine.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/gateway.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/headers.py",
+              "target": "src/docxfoundry/profile.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/headers.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/manuscript.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/manuscript.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/manuscript.py",
+              "target": "src/docxfoundry/pdf_import.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/manuscript.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/operations.py",
+              "target": "src/docxfoundry/__init__.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/operations.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/operations.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/operations.py",
+              "target": "src/docxfoundry/gateway.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/operations.py",
+              "target": "src/docxfoundry/manuscript.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/operations.py",
+              "target": "src/docxfoundry/pages.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/operations.py",
+              "target": "src/docxfoundry/publication.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/operations.py",
+              "target": "src/docxfoundry/routes.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/operations.py",
+              "target": "src/docxfoundry/templates.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/operations.py",
+              "target": "src/docxfoundry/word_review.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/pages.py",
+              "target": "src/docxfoundry/alignment.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/pages.py",
+              "target": "src/docxfoundry/geometry.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/pages.py",
+              "target": "src/docxfoundry/profile.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/pdf_import.py",
+              "target": "src/docxfoundry/geometry.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/pdf_import.py",
+              "target": "src/docxfoundry/pages.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/pdf_import.py",
+              "target": "src/docxfoundry/tools.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/policy_editor.py",
+              "target": "src/docxfoundry/profile.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/profile.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/publication.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/publication.py",
+              "target": "src/docxfoundry/conversion.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/publication.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/publication.py",
+              "target": "src/docxfoundry/engine.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/publication.py",
+              "target": "src/docxfoundry/headers.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/publication.py",
+              "target": "src/docxfoundry/pages.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/publication.py",
+              "target": "src/docxfoundry/profile.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/publication.py",
+              "target": "src/docxfoundry/review.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/publication.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/review.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/routes.py",
+              "target": "src/docxfoundry/tools.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/sources.py",
+              "target": "src/docxfoundry/pages.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/sources.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/structure.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/structure.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/structure.py",
+              "target": "src/docxfoundry/manuscript.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/structure.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/conversion.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/engine.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/gateway.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/manuscript.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/pages.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/pdf_import.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/profile.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/publication.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/review.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/routes.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/structure.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/templates.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/word_review.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/studio.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/tables.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/templates.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/templates.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/templates.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/word_review.py",
+              "target": "src/docxfoundry/artifacts.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/word_review.py",
+              "target": "src/docxfoundry/document.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/word_review.py",
+              "target": "src/docxfoundry/native.py",
+              "language": "Python"
+            },
+            {
+              "source": "src/docxfoundry/word_review.py",
+              "target": "src/docxfoundry/wordml.py",
+              "language": "Python"
+            },
+            {
+              "source": "studio/comparison.tsx",
+              "target": "studio/api.ts",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/comparison.tsx",
+              "target": "studio/inspector.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/comparison.tsx",
+              "target": "studio/widgets.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/inspector.tsx",
+              "target": "studio/api.ts",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/inspector.tsx",
+              "target": "studio/comparison.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/inspector.tsx",
+              "target": "studio/findings.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/inspector.tsx",
+              "target": "studio/sharing.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/inspector.tsx",
+              "target": "studio/template.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/inspector.tsx",
+              "target": "studio/widgets.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/inspector.tsx",
+              "target": "studio/word-editor.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/sharing.tsx",
+              "target": "studio/api.ts",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/sharing.tsx",
+              "target": "studio/inspector.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/studio.tsx",
+              "target": "studio/api.ts",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/studio.tsx",
+              "target": "studio/inspector.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/studio.tsx",
+              "target": "studio/markdown.ts",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/studio.tsx",
+              "target": "studio/palette.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/studio.tsx",
+              "target": "studio/studio.css",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/studio.tsx",
+              "target": "studio/widgets.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/template.tsx",
+              "target": "studio/api.ts",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/template.tsx",
+              "target": "studio/inspector.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/template.tsx",
+              "target": "studio/widgets.tsx",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/widgets.tsx",
+              "target": "studio/api.ts",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/word-editor.tsx",
+              "target": "studio/api.ts",
+              "language": "TypeScript"
+            },
+            {
+              "source": "studio/word-editor.tsx",
+              "target": "studio/inspector.tsx",
+              "language": "TypeScript"
+            }
+          ],
+          "partitions": []
+        },
+        "workflowHealth": {
+          "sample": 10,
+          "completed": 10,
+          "successes": 9,
+          "failures": 1,
+          "successRate": 0.9,
+          "latestStatus": "completed",
+          "latestConclusion": "success",
+          "latestAt": "2026-12-20T17:16:58Z",
+          "latestUrl": "https://github.com/Xalzeroph/DocxFoundry/actions/runs/50655400759"
+        }
+      }
     }
   },
   "requests": {
@@ -62927,6 +63920,995 @@
             "sha": "f707915ff73b16b95a717fc98831e4fa20e1cf22",
             "size": 373,
             "url": "https://api.github.com/repos/Xalzeroph/Charterion/git/blobs/f707915ff73b16b95a717fc98831e4fa20e1cf22"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "https://api.github.com/repos/Xalzeroph/DocxFoundry/commits/main?per_page=1": {
+      "etag": "W/\"2b11f9a047e92f3243250673acf6b467817b4ad22f9ecd4faf37b4e3b404a106\"",
+      "payload": {
+        "sha": "aa52423dfb8497f4e1b5ceaa9e6b70266a1bfaf9",
+        "node_id": "C_kwDOWaweVNoAKGFhNTI0MjNkZmI4NDk3ZjRlMWI1Y2VhYTllNmI3MDI2NmExYmZhZjk",
+        "commit": {
+          "author": {
+            "name": "Xalzeroph",
+            "email": "203086430+Xalzeroph@users.noreply.github.com",
+            "date": "2026-12-20T17:15:20Z"
+          },
+          "committer": {
+            "name": "Xalzeroph",
+            "email": "203086430+Xalzeroph@users.noreply.github.com",
+            "date": "2026-12-20T17:15:20Z"
+          },
+          "message": "Run the synthetic template smoke check after creating the demo folder",
+          "tree": {
+            "sha": "3d6d3bb29ac9c235c33cfbe266be11dd4efea403",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/3d6d3bb29ac9c235c33cfbe266be11dd4efea403"
+          },
+          "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/commits/aa52423dfb8497f4e1b5ceaa9e6b70266a1bfaf9",
+          "comment_count": 0,
+          "verification": {
+            "verified": false,
+            "reason": "unsigned",
+            "signature": null,
+            "payload": null,
+            "verified_at": null
+          }
+        },
+        "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/commits/aa52423dfb8497f4e1b5ceaa9e6b70266a1bfaf9",
+        "html_url": "https://github.com/Xalzeroph/DocxFoundry/commit/aa52423dfb8497f4e1b5ceaa9e6b70266a1bfaf9",
+        "comments_url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/commits/aa52423dfb8497f4e1b5ceaa9e6b70266a1bfaf9/comments",
+        "author": {
+          "login": "Xalzeroph",
+          "id": 203086430,
+          "node_id": "U_kgDODBraXg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/203086430?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/Xalzeroph",
+          "html_url": "https://github.com/Xalzeroph",
+          "followers_url": "https://api.github.com/users/Xalzeroph/followers",
+          "following_url": "https://api.github.com/users/Xalzeroph/following{/other_user}",
+          "gists_url": "https://api.github.com/users/Xalzeroph/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/Xalzeroph/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/Xalzeroph/subscriptions",
+          "organizations_url": "https://api.github.com/users/Xalzeroph/orgs",
+          "repos_url": "https://api.github.com/users/Xalzeroph/repos",
+          "events_url": "https://api.github.com/users/Xalzeroph/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/Xalzeroph/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "committer": {
+          "login": "Xalzeroph",
+          "id": 203086430,
+          "node_id": "U_kgDODBraXg",
+          "avatar_url": "https://avatars.githubusercontent.com/u/203086430?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/Xalzeroph",
+          "html_url": "https://github.com/Xalzeroph",
+          "followers_url": "https://api.github.com/users/Xalzeroph/followers",
+          "following_url": "https://api.github.com/users/Xalzeroph/following{/other_user}",
+          "gists_url": "https://api.github.com/users/Xalzeroph/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/Xalzeroph/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/Xalzeroph/subscriptions",
+          "organizations_url": "https://api.github.com/users/Xalzeroph/orgs",
+          "repos_url": "https://api.github.com/users/Xalzeroph/repos",
+          "events_url": "https://api.github.com/users/Xalzeroph/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/Xalzeroph/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "parents": [
+          {
+            "sha": "c66eab414d1beeb4f293d4a9db91def77dc94379",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/commits/c66eab414d1beeb4f293d4a9db91def77dc94379",
+            "html_url": "https://github.com/Xalzeroph/DocxFoundry/commit/c66eab414d1beeb4f293d4a9db91def77dc94379"
+          }
+        ],
+        "stats": {
+          "total": 14,
+          "additions": 7,
+          "deletions": 7
+        },
+        "files": [
+          {
+            "sha": "44224f420ba89190c97de690c4332a86c2cea726",
+            "filename": ".github/workflows/ci.yml",
+            "status": "modified",
+            "additions": 7,
+            "deletions": 7,
+            "changes": 14,
+            "blob_url": "https://github.com/Xalzeroph/DocxFoundry/blob/aa52423dfb8497f4e1b5ceaa9e6b70266a1bfaf9/.github%2Fworkflows%2Fci.yml",
+            "raw_url": "https://github.com/Xalzeroph/DocxFoundry/raw/aa52423dfb8497f4e1b5ceaa9e6b70266a1bfaf9/.github%2Fworkflows%2Fci.yml",
+            "contents_url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/contents/.github%2Fworkflows%2Fci.yml?ref=aa52423dfb8497f4e1b5ceaa9e6b70266a1bfaf9",
+            "patch": "@@ -35,13 +35,6 @@ jobs:\n       - run: uv run --no-sync docxfoundry doctor\n       - run: uv run --no-sync docxfoundry mcp-config --root examples\n       - run: uv run --no-sync docxfoundry compare examples/aliasing.md --baseline examples/sampling.md\n-      - name: Generate and fill a synthetic Word template\n-        shell: bash\n-        run: |\n-          uv run --no-sync docxfoundry template sample -o scratch/template.docx\n-          revision=$(uv run --no-sync docxfoundry template fields scratch/template.docx | uv run --no-sync python -c 'import json,sys;x=json.load(sys.stdin);assert len(x[\"controls\"])==3;print(x[\"revision\"])')\n-          uv run --no-sync docxfoundry template merge scratch/template.docx --data examples/participants.csv --expect \"$revision\" -o scratch/participants --write\n-          uv run --no-sync docxfoundry read scratch/participants/Example-A.docx --query \"Avery Brooks\" | uv run --no-sync python -c 'import json,sys;assert json.load(sys.stdin)[\"blocks\"]'\n       - name: Discover the single MCP tool and run a linked read\n         shell: bash\n         run: |\n@@ -62,6 +55,13 @@ jobs:\n           PY\n       - run: uv run --no-sync docxfoundry read examples/aliasing.md --kind heading\n       - run: uv run --no-sync docxfoundry demo scratch\n+      - name: Generate and fill a synthetic Word template\n+        shell: bash\n+        run: |\n+          uv run --no-sync docxfoundry template sample -o scratch/template.docx\n+          revision=$(uv run --no-sync docxfoundry template fields scratch/template.docx | uv run --no-sync python -c 'import json,sys;x=json.load(sys.stdin);assert len(x[\"controls\"])==3;print(x[\"revision\"])')\n+          uv run --no-sync docxfoundry template merge scratch/template.docx --data examples/participants.csv --expect \"$revision\" -o scratch/participants --write\n+          uv run --no-sync docxfoundry read scratch/participants/Example-A.docx --query \"Avery Brooks\" | uv run --no-sync python -c 'import json,sys;assert json.load(sys.stdin)[\"blocks\"]'\n       - run: uv run --no-sync docxfoundry apply scratch/input.docx -p scratch/policy.yaml -o scratch/ready.docx\n       - run: uv run --no-sync docxfoundry extract scratch/ready.docx -o scratch/extracted.json\n       - run: uv run --no-sync docxfoundry reference -p scratch/extracted.json -o scratch/reference.docx"
+          }
+        ]
+      }
+    },
+    "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/1c75b10177ed3e4145d26c8cb60b775679ec5349": {
+      "etag": "W/\"9394e8fddb72ae0476e1e37e628bb31af16b5b933027b6995a95903c0e06e792\"",
+      "payload": {
+        "sha": "1c75b10177ed3e4145d26c8cb60b775679ec5349",
+        "node_id": "B_kwDOWaweVNoAKDFjNzViMTAxNzdlZDNlNDE0NWQyNmM4Y2I2MGI3NzU2NzllYzUzNDk",
+        "size": 529,
+        "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/1c75b10177ed3e4145d26c8cb60b775679ec5349",
+        "content": "ewogICJuYW1lIjogImRvY3hmb3VuZHJ5LXN0dWRpbyIsCiAgInZlcnNpb24i\nOiAiMC42LjAiLAogICJwcml2YXRlIjogdHJ1ZSwKICAidHlwZSI6ICJtb2R1\nbGUiLAogICJzY3JpcHRzIjogewogICAgImJ1aWxkIjogInRzYyAtLW5vRW1p\ndCAmJiBub2RlIGJ1aWxkLm1qcyIKICB9LAogICJkZXBlbmRlbmNpZXMiOiB7\nCiAgICAia2F0ZXgiOiAiMC4xNi40NyIsCiAgICAibHVjaWRlLXJlYWN0Ijog\nIjAuNTc3LjAiLAogICAgIm1hcmtkb3duLWl0IjogIjE0LjMuNCIsCiAgICAi\ncmVhY3QiOiAiMTkuMy4xIiwKICAgICJyZWFjdC1kb20iOiAiMTkuMy4xIgog\nIH0sCiAgImRldkRlcGVuZGVuY2llcyI6IHsKICAgICJAdHlwZXMva2F0ZXgi\nOiAiMC4xNi44IiwKICAgICJAdHlwZXMvbWFya2Rvd24taXQiOiAiMTQuMi4w\nIiwKICAgICJAdHlwZXMvcmVhY3QiOiAiMTkuMy40IiwKICAgICJAdHlwZXMv\ncmVhY3QtZG9tIjogIjE5LjMuMCIsCiAgICAiZXNidWlsZCI6ICIwLjI3Ljci\nLAogICAgInR5cGVzY3JpcHQiOiAiNS45LjMiCiAgfQp9Cg==\n",
+        "encoding": "base64"
+      }
+    },
+    "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/e78b62ff96a58e6e9649babbb69efe44d79a17a2": {
+      "etag": "W/\"3ff431335a72373d964d7ef2833a3c3275aebab850d3aca2294808b890a93399\"",
+      "payload": {
+        "sha": "e78b62ff96a58e6e9649babbb69efe44d79a17a2",
+        "node_id": "B_kwDOWaweVNoAKGU3OGI2MmZmOTZhNThlNmU5NjQ5YmFiYmI2OWVmZTQ0ZDc5YTE3YTI",
+        "size": 1087,
+        "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/e78b62ff96a58e6e9649babbb69efe44d79a17a2",
+        "content": "W2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInV2X2J1aWxkPj0wLjksPDAu\nMTQiXQpidWlsZC1iYWNrZW5kID0gInV2X2J1aWxkIgoKW3Byb2plY3RdCm5h\nbWUgPSAiZG9jeGZvdW5kcnkiCnZlcnNpb24gPSAiMC42LjAiCmRlc2NyaXB0\naW9uID0gIlRyYWNlIFdvcmQgbGF5b3V0IGVycm9ycyBmcm9tIHRoZSByZW5k\nZXJlZCBwYWdlIGJhY2sgdG8gdGhlIGVkaXRhYmxlIGRvY3VtZW50LiIKcmVh\nZG1lID0gIlJFQURNRS5tZCIKcmVxdWlyZXMtcHl0aG9uID0gIj49My4xMiw8\nMy4xNSIKZGVwZW5kZW5jaWVzID0gWwogICJjbGljaz49OC4yLDw5IiwKICAi\nbHhtbD49NS4zLDw3IiwKICAibWFya2Rvd24taXQtcHk+PTQsPDUiLAogICJw\naWxsb3c+PTExLDwxNCIsCiAgInB5ZGFudGljPj0yLjExLDwzIiwKICAicHlw\nZGZpdW0yPj01LDw2IiwKICAicHl0aG9uLWRvY3g+PTEuMiw8MiIsCiAgInB5\neWFtbD49Niw8NyIsCiAgInB5d2luMzI+PTMxMDsgc3lzX3BsYXRmb3JtID09\nICd3aW4zMiciLApdCgpbcHJvamVjdC5vcHRpb25hbC1kZXBlbmRlbmNpZXNd\nCmRlc2t0b3AgPSBbInB5dGF1cmktd2hlZWw+PTAuOCw8MC45OyBzeXNfcGxh\ndGZvcm0gPT0gJ3dpbjMyJyBhbmQgcHl0aG9uX3ZlcnNpb24gPCAnMy4xNCci\nXQphZ2VudCA9IFsibWNwPj0xLjE2LDwyIl0KCltkZXBlbmRlbmN5LWdyb3Vw\nc10KZGV2ID0gWyJydWZmPj0wLjE0LDwxIiwgInR5Pj0wLjAuMSw8MSJdCgpb\ncHJvamVjdC5zY3JpcHRzXQpkb2N4Zm91bmRyeSA9ICJkb2N4Zm91bmRyeS5j\nbGk6bWFpbiIKCltwcm9qZWN0Lmd1aS1zY3JpcHRzXQpkb2N4Zm91bmRyeS1z\ndHVkaW8gPSAiZG9jeGZvdW5kcnkuc3R1ZGlvOmRlc2t0b3AiCgpbdG9vbC51\ndi5idWlsZC1iYWNrZW5kXQptb2R1bGUtbmFtZSA9ICJkb2N4Zm91bmRyeSIK\nClt0b29sLnJ1ZmZdCmxpbmUtbGVuZ3RoID0gMTA1CnRhcmdldC12ZXJzaW9u\nID0gInB5MzEyIgoKW3Rvb2wucnVmZi5saW50XQpzZWxlY3QgPSBbIkU0Iiwg\nIkU3IiwgIkU5IiwgIkYiLCAiSSIsICJCIiwgIlVQIiwgIlNJTSIsICJSVUYx\nMDAiXQoKW3Rvb2wudHkuZW52aXJvbm1lbnRdCnB5dGhvbi12ZXJzaW9uID0g\nIjMuMTIiCg==\n",
+        "encoding": "base64"
+      }
+    },
+    "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/3d6d3bb29ac9c235c33cfbe266be11dd4efea403?recursive=1": {
+      "etag": "W/\"e9f6347b016fb6bab34e936b5c40fde72a7eafaabf3d36c78037637696c4313f\"",
+      "payload": {
+        "sha": "3d6d3bb29ac9c235c33cfbe266be11dd4efea403",
+        "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/3d6d3bb29ac9c235c33cfbe266be11dd4efea403",
+        "tree": [
+          {
+            "path": ".gitattributes",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0d60441852643e81890ef72f066d1f63c08c8925",
+            "size": 58,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/0d60441852643e81890ef72f066d1f63c08c8925"
+          },
+          {
+            "path": ".github",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a933d9a6b201832c84e20a65a00ee55881f33fdc",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/a933d9a6b201832c84e20a65a00ee55881f33fdc"
+          },
+          {
+            "path": ".github/workflows",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fc24e81d390e06f68147bf25419340edbd670024",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/fc24e81d390e06f68147bf25419340edbd670024"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "44224f420ba89190c97de690c4332a86c2cea726",
+            "size": 5976,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/44224f420ba89190c97de690c4332a86c2cea726"
+          },
+          {
+            "path": ".gitignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "45c4205e9af3caeeedd9016aafdddbdb4c2d4a31",
+            "size": 220,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/45c4205e9af3caeeedd9016aafdddbdb4c2d4a31"
+          },
+          {
+            "path": ".python-version",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+            "size": 5,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/e4fba2183587225f216eeada4c78dfab6b2e65f5"
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ce384335194fcf4308e39646846c9d2a595218f8",
+            "size": 792,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/ce384335194fcf4308e39646846c9d2a595218f8"
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "707c3130d1effb09d933288233001e0780ada446",
+            "size": 8447,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/707c3130d1effb09d933288233001e0780ada446"
+          },
+          {
+            "path": "README.zh-CN.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e11570dcc7e323d98b7ec3335f4252155669d871",
+            "size": 8745,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/e11570dcc7e323d98b7ec3335f4252155669d871"
+          },
+          {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d727387bdaf8fd127f8dcd17e3fa09d9ec8b2b5d",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/d727387bdaf8fd127f8dcd17e3fa09d9ec8b2b5d"
+          },
+          {
+            "path": "docs/agents.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d7014f2e859a011571908f27a9c4a2519accd295",
+            "size": 8750,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/d7014f2e859a011571908f27a9c4a2519accd295"
+          },
+          {
+            "path": "docs/art",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e83c57927efeb1391dea0754e6cbb892e8e7b0ff",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/e83c57927efeb1391dea0754e6cbb892e8e7b0ff"
+          },
+          {
+            "path": "docs/art/academic.png",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ba77da70cba1980393568025012ff7eaac3aa33f",
+            "size": 147781,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/ba77da70cba1980393568025012ff7eaac3aa33f"
+          },
+          {
+            "path": "docs/art/agent.svg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2b2f2d9a239945042f21025a09b2000832e5a604",
+            "size": 286,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/2b2f2d9a239945042f21025a09b2000832e5a604"
+          },
+          {
+            "path": "docs/art/book.svg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f6f09f233b4eff94f378466b20a28be451aba29b",
+            "size": 264,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/f6f09f233b4eff94f378466b20a28be451aba29b"
+          },
+          {
+            "path": "docs/art/check.svg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ba508b289c1771348a51dd4ab13632190c8730d8",
+            "size": 231,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/ba508b289c1771348a51dd4ab13632190c8730d8"
+          },
+          {
+            "path": "docs/art/convert.svg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "843362e90738f9121521fed951ced59051028b15",
+            "size": 235,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/843362e90738f9121521fed951ced59051028b15"
+          },
+          {
+            "path": "docs/art/cover.svg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "00a49d6f09364290183d1b7d80be2596876f2868",
+            "size": 3717,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/00a49d6f09364290183d1b7d80be2596876f2868"
+          },
+          {
+            "path": "docs/art/page.svg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7f3cb451a3440bab7831b18bd41bf60386578311",
+            "size": 234,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/7f3cb451a3440bab7831b18bd41bf60386578311"
+          },
+          {
+            "path": "docs/art/start.svg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "085e51b9202749b31225c25e2e2f6037cdae979d",
+            "size": 270,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/085e51b9202749b31225c25e2e2f6037cdae979d"
+          },
+          {
+            "path": "docs/conversion.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8506c8aa23abf70bca6807c3774ffa1c24846981",
+            "size": 7091,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/8506c8aa23abf70bca6807c3774ffa1c24846981"
+          },
+          {
+            "path": "docs/policy.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2aacf69c58fe66bbeba4cce908c15fad6d92099b",
+            "size": 7200,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/2aacf69c58fe66bbeba4cce908c15fad6d92099b"
+          },
+          {
+            "path": "docs/recipes.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9895cd2d4ecc799527f1246ab31ce5da82c976bc",
+            "size": 1671,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/9895cd2d4ecc799527f1246ab31ce5da82c976bc"
+          },
+          {
+            "path": "docs/review-en.jpg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d802c94675cc4da33718e90ab0670915653b46b6",
+            "size": 194991,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/d802c94675cc4da33718e90ab0670915653b46b6"
+          },
+          {
+            "path": "docs/review-zh.jpg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "157fa2cabfd05e437693911788351c3187d7a731",
+            "size": 202254,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/157fa2cabfd05e437693911788351c3187d7a731"
+          },
+          {
+            "path": "docs/scope.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1b3faf0717404420a2dc07628aa8b2d9687d9cb2",
+            "size": 4255,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/1b3faf0717404420a2dc07628aa8b2d9687d9cb2"
+          },
+          {
+            "path": "docs/source-notes.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d4226df34f11d60ca4f23a7712a6b63ac5201099",
+            "size": 7211,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/d4226df34f11d60ca4f23a7712a6b63ac5201099"
+          },
+          {
+            "path": "docs/studio-en.jpg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b5d1fae6a01ff7c128046b89d0fce5d1a597ff99",
+            "size": 172727,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/b5d1fae6a01ff7c128046b89d0fce5d1a597ff99"
+          },
+          {
+            "path": "docs/studio-zh.jpg",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d5e55069d4f334ebd01592757a2d179c8f92d9b5",
+            "size": 190159,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/d5e55069d4f334ebd01592757a2d179c8f92d9b5"
+          },
+          {
+            "path": "docs/studio.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2e67a20bbc32ab8712a983a1765b8aa88abc2cd9",
+            "size": 6713,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/2e67a20bbc32ab8712a983a1765b8aa88abc2cd9"
+          },
+          {
+            "path": "docs/workflows.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0051849dac8df538aeee6576ee903dc1895aabbd",
+            "size": 3931,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/0051849dac8df538aeee6576ee903dc1895aabbd"
+          },
+          {
+            "path": "docs/zh.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6feb858ed586e5a6cf636971eb45b85e989e9712",
+            "size": 3366,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/6feb858ed586e5a6cf636971eb45b85e989e9712"
+          },
+          {
+            "path": "examples",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "56745df468ff06bcd3c3138f4c0b3cb6948a56e8",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/56745df468ff06bcd3c3138f4c0b3cb6948a56e8"
+          },
+          {
+            "path": "examples/agent.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d8e14b9a64e5ea02de9602d0ef1daa9a428a99e9",
+            "size": 316,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/d8e14b9a64e5ea02de9602d0ef1daa9a428a99e9"
+          },
+          {
+            "path": "examples/aliasing.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1ba0eb07e76e0a8fd2145e31befff99c6beb1c90",
+            "size": 1136,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/1ba0eb07e76e0a8fd2145e31befff99c6beb1c90"
+          },
+          {
+            "path": "examples/article.yaml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "91ace99b741559f8c9cfee8cec459d5bbc01d623",
+            "size": 146,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/91ace99b741559f8c9cfee8cec459d5bbc01d623"
+          },
+          {
+            "path": "examples/participants.csv",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "04f10a5528b601d3b74cdd3417c05c33c8b2e4cb",
+            "size": 117,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/04f10a5528b601d3b74cdd3417c05c33c8b2e4cb"
+          },
+          {
+            "path": "examples/review.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cd0d613d65664a5563d94188f22d727de90f5d1f",
+            "size": 185,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/cd0d613d65664a5563d94188f22d727de90f5d1f"
+          },
+          {
+            "path": "examples/sampling.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "77bf480d41a5c9cc04c9fb361ac5d6ccd0d8b320",
+            "size": 1712,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/77bf480d41a5c9cc04c9fb361ac5d6ccd0d8b320"
+          },
+          {
+            "path": "examples/sampling.pdf",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cbcce0a094be77d75184f12d4aa37ad9d2d34e31",
+            "size": 50350,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/cbcce0a094be77d75184f12d4aa37ad9d2d34e31"
+          },
+          {
+            "path": "examples/signal-notes-draft.pdf",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "693dfca4c39542e737d4eccfc64ac8a0180e7e9d",
+            "size": 44430,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/693dfca4c39542e737d4eccfc64ac8a0180e7e9d"
+          },
+          {
+            "path": "examples/signal-notes.pdf",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2566c8363a6093b47e20a4da8701906cd46c1902",
+            "size": 44373,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/2566c8363a6093b47e20a4da8701906cd46c1902"
+          },
+          {
+            "path": "examples/signal.yaml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "290d39549bec6d8a102ffb01dec00c5187b1135c",
+            "size": 165,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/290d39549bec6d8a102ffb01dec00c5187b1135c"
+          },
+          {
+            "path": "install.cmd",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "da13478652bac8476664a7cd9eae7504e4e65881",
+            "size": 752,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/da13478652bac8476664a7cd9eae7504e4e65881"
+          },
+          {
+            "path": "pyproject.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e78b62ff96a58e6e9649babbb69efe44d79a17a2",
+            "size": 1087,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/e78b62ff96a58e6e9649babbb69efe44d79a17a2"
+          },
+          {
+            "path": "skills",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2bc74844d81db2563424d2ccaa88b9da52c83dc8",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/2bc74844d81db2563424d2ccaa88b9da52c83dc8"
+          },
+          {
+            "path": "skills/docxfoundry",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c66f438940e2f537c57424071e939c590ab47c62",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/c66f438940e2f537c57424071e939c590ab47c62"
+          },
+          {
+            "path": "skills/docxfoundry/SKILL.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "11dec4a0c17c3333cd67b82cd4a9b0b158e90227",
+            "size": 2920,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/11dec4a0c17c3333cd67b82cd4a9b0b158e90227"
+          },
+          {
+            "path": "src",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9aed647a1cd69a8434ac1fd9f0e44167f9b54089",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/9aed647a1cd69a8434ac1fd9f0e44167f9b54089"
+          },
+          {
+            "path": "src/docxfoundry",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "830bfcdef248e6e0a40b5f80df7b64807e90714e",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/830bfcdef248e6e0a40b5f80df7b64807e90714e"
+          },
+          {
+            "path": "src/docxfoundry/__init__.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f8fb33ea3220faf6889b2d42aa98fe3acf445ea2",
+            "size": 856,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/f8fb33ea3220faf6889b2d42aa98fe3acf445ea2"
+          },
+          {
+            "path": "src/docxfoundry/__main__.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e28416e104515e90fca4b69cc60d0c61fd15d61",
+            "size": 30,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/4e28416e104515e90fca4b69cc60d0c61fd15d61"
+          },
+          {
+            "path": "src/docxfoundry/agent.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "af2eb53067859d37af15ed8015e78dd61f3c652d",
+            "size": 2805,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/af2eb53067859d37af15ed8015e78dd61f3c652d"
+          },
+          {
+            "path": "src/docxfoundry/alignment.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "eeb4df2f421958543f6904ee74c37da08157deef",
+            "size": 3659,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/eeb4df2f421958543f6904ee74c37da08157deef"
+          },
+          {
+            "path": "src/docxfoundry/artifacts.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b6fa0cc6a9bbf31239279de1bbb9810195c359b0",
+            "size": 1155,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/b6fa0cc6a9bbf31239279de1bbb9810195c359b0"
+          },
+          {
+            "path": "src/docxfoundry/assets",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0716dc9a9fb9352bae3eef3bcad20b15cb646dce",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/0716dc9a9fb9352bae3eef3bcad20b15cb646dce"
+          },
+          {
+            "path": "src/docxfoundry/assets/Tauri.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3581d9d2c0aadb67d72401edca453907d692f705",
+            "size": 255,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/3581d9d2c0aadb67d72401edca453907d692f705"
+          },
+          {
+            "path": "src/docxfoundry/assets/equations.lua",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "77d4447ae94f88a2e77f42283a6203372f596048",
+            "size": 808,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/77d4447ae94f88a2e77f42283a6203372f596048"
+          },
+          {
+            "path": "src/docxfoundry/assets/review.css",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ddd9a8ecd28ac87e3404199f494d848b77a6dad8",
+            "size": 10445,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/ddd9a8ecd28ac87e3404199f494d848b77a6dad8"
+          },
+          {
+            "path": "src/docxfoundry/assets/review.html",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8b464e58c56840db1fe7cc39179cefd77b6ad857",
+            "size": 2863,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/8b464e58c56840db1fe7cc39179cefd77b6ad857"
+          },
+          {
+            "path": "src/docxfoundry/assets/review.js",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "722e50b97410bfbe6833deb6d42b8ca77f387e3c",
+            "size": 19508,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/722e50b97410bfbe6833deb6d42b8ca77f387e3c"
+          },
+          {
+            "path": "src/docxfoundry/cli.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b01ff21f981cf30d5c3a2117ed18046e4dd2b065",
+            "size": 18328,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/b01ff21f981cf30d5c3a2117ed18046e4dd2b065"
+          },
+          {
+            "path": "src/docxfoundry/conversion.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "701bdbda745cc29ec787d15b1c434208145062c4",
+            "size": 12114,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/701bdbda745cc29ec787d15b1c434208145062c4"
+          },
+          {
+            "path": "src/docxfoundry/desktop.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c06b0709be3410fc71be7b1b1f89f0793688cb71",
+            "size": 24113,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/c06b0709be3410fc71be7b1b1f89f0793688cb71"
+          },
+          {
+            "path": "src/docxfoundry/document.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "73a7073ec5fb6caa1f0b8c5af4f3fc4386959528",
+            "size": 10715,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/73a7073ec5fb6caa1f0b8c5af4f3fc4386959528"
+          },
+          {
+            "path": "src/docxfoundry/editing.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ab858b1721a26b014d843697efcec86d216d9c3b",
+            "size": 6586,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/ab858b1721a26b014d843697efcec86d216d9c3b"
+          },
+          {
+            "path": "src/docxfoundry/engine.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6968cf101eee5eef9e62da32725de858ded20a79",
+            "size": 7784,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/6968cf101eee5eef9e62da32725de858ded20a79"
+          },
+          {
+            "path": "src/docxfoundry/gateway.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6c857caaf192924ebfc49faf9dd8cf7f4dc773fb",
+            "size": 6927,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/6c857caaf192924ebfc49faf9dd8cf7f4dc773fb"
+          },
+          {
+            "path": "src/docxfoundry/geometry.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "085be58a8127139546ca56a107c62e438191b1bc",
+            "size": 2561,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/085be58a8127139546ca56a107c62e438191b1bc"
+          },
+          {
+            "path": "src/docxfoundry/headers.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2143ed9464a265e215c29370b5e04780dbc4ac25",
+            "size": 6092,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/2143ed9464a265e215c29370b5e04780dbc4ac25"
+          },
+          {
+            "path": "src/docxfoundry/manuscript.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e250d9c6d3d45be33ad7afcebd6434ce8e7485ef",
+            "size": 8963,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/e250d9c6d3d45be33ad7afcebd6434ce8e7485ef"
+          },
+          {
+            "path": "src/docxfoundry/native.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2b3aaabb552faadfeca1870a1547b1c7390686a8",
+            "size": 3592,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/2b3aaabb552faadfeca1870a1547b1c7390686a8"
+          },
+          {
+            "path": "src/docxfoundry/operations.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "351f5d9e135b5d1035ac135fd4f5e2adc385a3fe",
+            "size": 12663,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/351f5d9e135b5d1035ac135fd4f5e2adc385a3fe"
+          },
+          {
+            "path": "src/docxfoundry/pages.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "616e841b2c0f64b100c330aabbfd9a6a0d133381",
+            "size": 9833,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/616e841b2c0f64b100c330aabbfd9a6a0d133381"
+          },
+          {
+            "path": "src/docxfoundry/pdf_import.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "205f9cfa2b376d2beff97efb5f4242ae07d91ea8",
+            "size": 6252,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/205f9cfa2b376d2beff97efb5f4242ae07d91ea8"
+          },
+          {
+            "path": "src/docxfoundry/policy_editor.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "daad311d26f78bba2d3897d9cda1c07696b81073",
+            "size": 4950,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/daad311d26f78bba2d3897d9cda1c07696b81073"
+          },
+          {
+            "path": "src/docxfoundry/profile.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c3ced5c555817710fc2fee264bc4578a4687421e",
+            "size": 4973,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/c3ced5c555817710fc2fee264bc4578a4687421e"
+          },
+          {
+            "path": "src/docxfoundry/publication.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c83ed7963d80b572af7c7bea87840e6fa0b53cdc",
+            "size": 4311,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/c83ed7963d80b572af7c7bea87840e6fa0b53cdc"
+          },
+          {
+            "path": "src/docxfoundry/review.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e5a584dce16e45f3e957c2cf5a7e177b1cbb2994",
+            "size": 797,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/e5a584dce16e45f3e957c2cf5a7e177b1cbb2994"
+          },
+          {
+            "path": "src/docxfoundry/routes.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f1670d3104542a4bb42c8ec407c521234e1292c6",
+            "size": 3182,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/f1670d3104542a4bb42c8ec407c521234e1292c6"
+          },
+          {
+            "path": "src/docxfoundry/sources.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "09bf03887834bbd80f8eadea4c849f29755c1e8a",
+            "size": 1200,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/09bf03887834bbd80f8eadea4c849f29755c1e8a"
+          },
+          {
+            "path": "src/docxfoundry/structure.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b7c317880f2399910f099b97ff15da7a11a3e94b",
+            "size": 7478,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/b7c317880f2399910f099b97ff15da7a11a3e94b"
+          },
+          {
+            "path": "src/docxfoundry/studio.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9193036c7ff2942620ff3fbdaf61391fd97a0188",
+            "size": 12475,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/9193036c7ff2942620ff3fbdaf61391fd97a0188"
+          },
+          {
+            "path": "src/docxfoundry/tables.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "56aacfe793777966e39fe02d90949b67dba20d7f",
+            "size": 3140,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/56aacfe793777966e39fe02d90949b67dba20d7f"
+          },
+          {
+            "path": "src/docxfoundry/templates.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "60a7cbf7bf60910f0fc9ecaefc21a585d92bd341",
+            "size": 8375,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/60a7cbf7bf60910f0fc9ecaefc21a585d92bd341"
+          },
+          {
+            "path": "src/docxfoundry/tools.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a7ef595fe61a4be388c7a85be9e367523e808d53",
+            "size": 914,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/a7ef595fe61a4be388c7a85be9e367523e808d53"
+          },
+          {
+            "path": "src/docxfoundry/word_review.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a9dadd8ae513ccb259d87a563bbecec3f1be730a",
+            "size": 3217,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/a9dadd8ae513ccb259d87a563bbecec3f1be730a"
+          },
+          {
+            "path": "src/docxfoundry/wordml.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7b2445af73599d7ef71e7e2142fac94d1d83857f",
+            "size": 1117,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/7b2445af73599d7ef71e7e2142fac94d1d83857f"
+          },
+          {
+            "path": "start.cmd",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f49069fb779cd70685f6efa3e3c495a06fdb5854",
+            "size": 939,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/f49069fb779cd70685f6efa3e3c495a06fdb5854"
+          },
+          {
+            "path": "studio",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "93fa82b830422d5cdfb0205db5c857daa9bc6ae3",
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/trees/93fa82b830422d5cdfb0205db5c857daa9bc6ae3"
+          },
+          {
+            "path": "studio/api.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0bd833cbdbd0a9334c1a220285d7277c15b78a6c",
+            "size": 2990,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/0bd833cbdbd0a9334c1a220285d7277c15b78a6c"
+          },
+          {
+            "path": "studio/build.mjs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bf5d7f40b9067d99e0e75d3a3f7cb330db4fe55f",
+            "size": 1005,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/bf5d7f40b9067d99e0e75d3a3f7cb330db4fe55f"
+          },
+          {
+            "path": "studio/comparison.tsx",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3e319f962d9550b19f700d090a8b0be349084980",
+            "size": 4055,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/3e319f962d9550b19f700d090a8b0be349084980"
+          },
+          {
+            "path": "studio/findings.tsx",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f168f4512576708ed661c574c4c6b542b6c3d1ae",
+            "size": 1482,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/f168f4512576708ed661c574c4c6b542b6c3d1ae"
+          },
+          {
+            "path": "studio/index.html",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9f0db9d9eab2c8de9187c56f515ab01c84d994e5",
+            "size": 340,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/9f0db9d9eab2c8de9187c56f515ab01c84d994e5"
+          },
+          {
+            "path": "studio/inspector.tsx",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "faf6b4bd11bf5c15b46fa913f28b2e09485fa2a4",
+            "size": 14591,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/faf6b4bd11bf5c15b46fa913f28b2e09485fa2a4"
+          },
+          {
+            "path": "studio/markdown.ts",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e0bc423049713b7ad51314f1fc9f1b388f0edd53",
+            "size": 3529,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/e0bc423049713b7ad51314f1fc9f1b388f0edd53"
+          },
+          {
+            "path": "studio/package-lock.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cbc4e5e7393c15063d8ebdb836bc66bdf5a1fb09",
+            "size": 23023,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/cbc4e5e7393c15063d8ebdb836bc66bdf5a1fb09"
+          },
+          {
+            "path": "studio/package.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1c75b10177ed3e4145d26c8cb60b775679ec5349",
+            "size": 529,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/1c75b10177ed3e4145d26c8cb60b775679ec5349"
+          },
+          {
+            "path": "studio/palette.tsx",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "17d721c9165009f4892f525b08f53edf0cceb73b",
+            "size": 2322,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/17d721c9165009f4892f525b08f53edf0cceb73b"
+          },
+          {
+            "path": "studio/sharing.tsx",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "91cb45d184438320cda5149bcef82c4e4b673c28",
+            "size": 4253,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/91cb45d184438320cda5149bcef82c4e4b673c28"
+          },
+          {
+            "path": "studio/studio.css",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0b3d13db481b956a17321257601461951cc11bcf",
+            "size": 14382,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/0b3d13db481b956a17321257601461951cc11bcf"
+          },
+          {
+            "path": "studio/studio.tsx",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "84aed9b1758287e23f7d953cc46601e2e29edf17",
+            "size": 16921,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/84aed9b1758287e23f7d953cc46601e2e29edf17"
+          },
+          {
+            "path": "studio/template.tsx",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ee4bcf93868eb2a2fc0a0e5ad819af7baaf78f24",
+            "size": 4896,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/ee4bcf93868eb2a2fc0a0e5ad819af7baaf78f24"
+          },
+          {
+            "path": "studio/tsconfig.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0ca8eb82443b80f0820dcc656dbb732741b67737",
+            "size": 263,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/0ca8eb82443b80f0820dcc656dbb732741b67737"
+          },
+          {
+            "path": "studio/widgets.tsx",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d94259ccd7909a4581ae833d91ddc1347ec552bd",
+            "size": 1930,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/d94259ccd7909a4581ae833d91ddc1347ec552bd"
+          },
+          {
+            "path": "studio/word-editor.tsx",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8e603ddd74b50aee16a568087da161635f7a2e09",
+            "size": 5923,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/8e603ddd74b50aee16a568087da161635f7a2e09"
+          },
+          {
+            "path": "uv.lock",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "eecd46bc5a95c0da96ccd0b743cd92128d5e0aae",
+            "size": 184488,
+            "url": "https://api.github.com/repos/Xalzeroph/DocxFoundry/git/blobs/eecd46bc5a95c0da96ccd0b743cd92128d5e0aae"
           }
         ],
         "truncated": false
