@@ -1,7 +1,7 @@
 {
   "version": 6,
   "hubHash": "0c295edd8d46e2d5d38807d590463f1a8ce384c3c449134bf95599495dcd9bde",
-  "sourceHash": "c26407e430b2e05e68f3f4d20a28c7024bacf00b110a51209187eb8ec3bc1b37",
+  "sourceHash": "ee49c4836358ffb647c48da2c2c69447ecc9fef0846ae4bbf6ed0d9509d1479b",
   "snapshot": {
     "workReception": {
       "publication:10.18653/2026.findings-emnlp.625:crossref": {
@@ -21,7 +21,7 @@
         }
       }
     },
-    "date": "2026-12-20",
+    "date": "2026-12-21",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
     "followers": 8,
     "following": 16,
@@ -123,8 +123,8 @@
       "stars": 15,
       "forks": 7,
       "active30": 7,
-      "contributions365": 2234,
-      "activeDays365": 62,
+      "contributions365": 2238,
+      "activeDays365": 63,
       "releases": 6,
       "externalPullRequests": 5
     },
@@ -860,7 +860,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-12-05T19:46:04Z",
-            "pushedAt": "2026-12-20T21:37:34Z",
+            "pushedAt": "2026-12-20T22:55:42Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -4171,7 +4171,7 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Your lightweight open-source personal agent.",
               "language": "Python",
-              "stars": 50896,
+              "stars": 50898,
               "forks": 8833,
               "topics": [
                 "agent-framework",
@@ -4203,8 +4203,8 @@
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 59729,
-              "impactScore": 620.285747
+              "adoptionSignal": 59731,
+              "impactScore": 620.258977
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -4213,7 +4213,7 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 95957,
+              "stars": 95962,
               "forks": 12914,
               "topics": [
                 "agent",
@@ -4227,15 +4227,15 @@
                 "openai"
               ],
               "archived": false,
-              "pushedAt": "2026-12-20T14:14:44Z",
+              "pushedAt": "2026-12-21T00:12:17Z",
               "mergedPullRequests": 1,
               "firstMergedAt": "2026-10-20T15:19:54Z",
               "lastMergedAt": "2026-10-20T15:19:54Z",
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 108871,
-              "impactScore": 541.473951
+              "adoptionSignal": 108876,
+              "impactScore": 541.450521
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -4261,7 +4261,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12985,
-              "impactScore": 460.008657
+              "impactScore": 459.986015
             }
           ]
         },
@@ -4293,7 +4293,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50896,
+            "stars": 50898,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -4304,7 +4304,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 29597,
+            "stars": 29599,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -4326,7 +4326,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 95957,
+            "stars": 95962,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -4337,7 +4337,7 @@
             "url": "https://github.com/zai-org/Open-AutoGLM",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 26817,
+            "stars": 26818,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -4738,19 +4738,15 @@
     },
     "activity": {
       "current": {
-        "from": "2025-12-21T00:00:00.000Z",
-        "to": "2026-12-20T23:59:59.000Z",
+        "from": "2025-12-22T00:00:00.000Z",
+        "to": "2026-12-21T23:59:59.000Z",
         "summary": {
-          "total": 2234,
-          "activeDays": 62,
+          "total": 2238,
+          "activeDays": 63,
           "maxDay": 340,
-          "longestStreak": 19
+          "longestStreak": 20
         },
         "days": [
-          [
-            "2025-12-21",
-            0
-          ],
           [
             "2025-12-22",
             0
@@ -6205,13 +6201,17 @@
           ],
           [
             "2026-12-20",
-            24
+            25
+          ],
+          [
+            "2026-12-21",
+            3
           ]
         ]
       },
       "previous": {
-        "from": "2024-12-21T00:00:00.000Z",
-        "to": "2025-12-20T23:59:59.999Z",
+        "from": "2024-12-22T00:00:00.000Z",
+        "to": "2025-12-21T23:59:59.999Z",
         "summary": {
           "total": 1,
           "activeDays": 1,
@@ -6219,10 +6219,6 @@
           "longestStreak": 1
         },
         "days": [
-          [
-            "2024-12-21",
-            0
-          ],
           [
             "2024-12-22",
             0
@@ -7678,6 +7674,10 @@
           [
             "2025-12-20",
             0
+          ],
+          [
+            "2025-12-21",
+            0
           ]
         ]
       },
@@ -7940,9 +7940,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.7408994523763738,
-            "entropy": 0.9862289050481763,
-            "targetCoverage": 0.9377966248077082
+            "coverage": 0.7408976751202474,
+            "entropy": 0.9862276616955485,
+            "targetCoverage": 0.9377964258712879
           },
           "languages": {
             "count": 2,
@@ -7958,27 +7958,27 @@
           },
           "recentRepositories": {
             "count": 8,
-            "coverage": 0.9871552767862171,
+            "coverage": 0.9871552767862172,
             "entropy": 0.9567002022904102,
             "targetCoverage": 0.9330720323664656
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9933014393242162,
-            "targetCoverage": 0.9389282302918747
+            "entropy": 0.9933011749039489,
+            "targetCoverage": 0.9389281879846318
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9919965657467855,
-            "targetCoverage": 0.9387194505194857
+            "entropy": 0.991996343084461,
+            "targetCoverage": 0.9387194148935138
           },
           "collaborationPullRequests": {
             "count": 5,
-            "coverage": 0.9210687643986488,
-            "entropy": 0.7507076570002363,
-            "targetCoverage": 0.9001132251200379
+            "coverage": 0.9210683341870228,
+            "entropy": 0.7507085525751458,
+            "targetCoverage": 0.9001133684120234
           },
           "releases": {
             "count": 6,
@@ -8121,5 +8121,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-20T22:54:28.325Z"
+  "generatedAt": "2026-12-21T01:15:03.247Z"
 }
