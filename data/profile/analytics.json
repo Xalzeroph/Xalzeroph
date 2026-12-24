@@ -324,14 +324,14 @@
         "current": {
           "from": "2025-12-25",
           "to": "2026-12-24",
-          "total": 2287,
+          "total": 2288,
           "observed": 365,
           "activeDays": 66,
           "activeDayRatio": 0.18082191780821918,
-          "contributionsPerDay": 6.265753424657534,
+          "contributionsPerDay": 6.2684931506849315,
           "activeDayMedian": 12,
           "maxDay": 340,
-          "burstiness": 0.82337096450317,
+          "burstiness": 0.8233079549839458,
           "months": [
             {
               "date": "2025-12",
@@ -407,7 +407,7 @@
             },
             {
               "date": "2026-12",
-              "total": 1023,
+              "total": 1024,
               "observed": 24,
               "active": 23
             }
@@ -433,9 +433,9 @@
             },
             {
               "index": 3,
-              "total": 285,
+              "total": 286,
               "observed": 53,
-              "mean": 5.377358490566038
+              "mean": 5.39622641509434
             },
             {
               "index": 4,
@@ -1349,11 +1349,11 @@
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 6.265753424657534,
+    "contributionDensity": 6.2684931506849315,
     "activeDayRatio": 0.18082191780821918,
-    "burstiness": 0.82337096450317,
+    "burstiness": 0.8233079549839458,
     "activeRepositoryRatio": 0.777778,
-    "medianRepositoryInactivityDays": 16.2
+    "medianRepositoryInactivityDays": 16.218
   },
   "diversity": {
     "languageEntropy": 0.272304,
@@ -1363,7 +1363,7 @@
   "portfolio": {
     "starGini": 0.325926,
     "topRepositoryStarShare": 0.333333,
-    "weightedAgeDays": 70.317,
+    "weightedAgeDays": 70.335,
     "repositories": 9,
     "nextStarMilestone": 25,
     "epochs": [
@@ -1500,39 +1500,39 @@
   "repositoryMomentum": [
     {
       "repository": "Charterion",
-      "score": 0.720861
+      "score": 0.720785
     },
     {
       "repository": "DocxFoundry",
-      "score": 0.701321
+      "score": 0.701238
     },
     {
       "repository": "LivingVillages",
-      "score": 0.683676
+      "score": 0.683595
     },
     {
       "repository": "AnchorBell",
-      "score": 0.682877
+      "score": 0.682802
     },
     {
       "repository": "MilkyFrogs",
-      "score": 0.678214
+      "score": 0.678139
     },
     {
       "repository": "Structologics",
-      "score": 0.607502
+      "score": 0.607429
     },
     {
       "repository": "MCFig",
-      "score": 0.590714
+      "score": 0.590643
     },
     {
       "repository": "Noetrium",
-      "score": 0.475821
+      "score": 0.475774
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.242204
+      "score": 0.24219
     }
   ]
 }
