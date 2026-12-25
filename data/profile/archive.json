@@ -508,7 +508,7 @@
         "stars": 15,
         "forks": 7,
         "active30": 7,
-        "contributions365": 2295,
+        "contributions365": 2297,
         "activeDays365": 67,
         "releases": 6,
         "externalPullRequests": 5,
@@ -755,14 +755,6 @@
             "registry": "crossref",
             "metrics": {
               "citations": 0
-            }
-          },
-          "dataset:Xalzeroph/vehicle-window-restoration-dataset": {
-            "kind": "dataset",
-            "title": "vehicle-window-restoration-dataset",
-            "metrics": {
-              "downloads": 77,
-              "likes": 1
             }
           }
         }
@@ -945,7 +937,7 @@
         "stars": 15,
         "forks": 7,
         "active30": 7,
-        "contributions365": 2295,
+        "contributions365": 2297,
         "activeDays365": 67,
         "releases": 6,
         "externalPullRequests": 5,
@@ -1192,14 +1184,6 @@
             "registry": "crossref",
             "metrics": {
               "citations": 0
-            }
-          },
-          "dataset:Xalzeroph/vehicle-window-restoration-dataset": {
-            "kind": "dataset",
-            "title": "vehicle-window-restoration-dataset",
-            "metrics": {
-              "downloads": 77,
-              "likes": 1
             }
           }
         }
